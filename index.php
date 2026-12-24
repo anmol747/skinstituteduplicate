@@ -179,14 +179,7 @@ $step_imgs  = ['step-consult.jpg', 'step-patch.jpg', 'step-treat.jpg', 'step-aft
     </div>
 
     <div class="n-case-feature" data-reveal>
-      <div class="ba n-ba" data-ba style="--pos:50%">
-        <div class="ba__img ba__img--before"><div class="ph"><?= icon('image') ?><span>Add a "before" photo</span></div></div>
-        <div class="ba__img ba__img--after"><div class="ph ph--after"><?= icon('image') ?><span>Add an "after" photo</span></div></div>
-        <span class="n-ba__chip">Before</span><span class="n-ba__chip n-ba__chip--after">After</span>
-        <span class="n-ba__caption">Acne · add sessions · add weeks</span>
-        <span class="ba__handle" aria-hidden="true"><?= icon('drag') ?></span>
-        <input class="ba__range" type="range" min="0" max="100" value="50" aria-label="Drag to compare before and after">
-      </div>
+      <?= case_media(['photo' => 'aes-peel.jpg', 'before' => null, 'after' => null, 'title' => 'Acne and acne marks', 'alt' => 'Chemical peel being applied for acne at the clinic', 'caption' => 'Acne · peels and medical care'], 'ba n-ba') ?>
       <div class="n-case-feature__info">
         <div>
           <div class="n-case-feature__top"><span class="glass-pill glass-pill--icon"><?= icon('sparkle') ?>Case 01</span><span class="n-counter">01 / 03</span></div>
@@ -201,20 +194,15 @@ $step_imgs  = ['step-consult.jpg', 'step-patch.jpg', 'step-treat.jpg', 'step-aft
         </dl>
         <div class="n-case-feature__foot">
           <?= button('See this treatment', url('treatments/acne-treatment'), 'light') ?>
-          <div class="n-thumbs"><span class="is-active"></span><span></span><span></span><a href="<?= e(url('results')) ?>">Browse all results</a></div>
+          <div class="n-thumbs"><span class="is-active"><img src="<?= e(img('aes-peel.jpg')) ?>" alt="" loading="lazy"></span><span><img src="<?= e(img('treat-laser.jpg')) ?>" alt="" loading="lazy"></span><span><img src="<?= e(img('hair-scalp-exam.jpg')) ?>" alt="" loading="lazy"></span><a href="<?= e(url('results')) ?>">Browse all results</a></div>
         </div>
       </div>
     </div>
 
     <div class="n-cases" data-reveal-group>
-      <?php foreach ([['02', 'Pigmentation', ['Add sessions', 'Laser toning']], ['03', 'Hair loss', ['Add sessions', 'PRP']]] as [$no, $name, $tags]): ?>
+      <?php foreach ([['02', 'Pigmentation', ['Add sessions', 'Laser toning'], 'treat-laser.jpg', 'Laser toning session for pigmentation'], ['03', 'Hair loss', ['Add sessions', 'PRP'], 'hair-scalp-exam.jpg', 'Scalp examination before PRP for hair loss']] as [$no, $name, $tags, $photo, $alt]): ?>
         <a class="n-case" href="<?= e(url('results')) ?>" data-reveal-item>
-          <div class="ba n-ba n-ba--small" style="--pos:50%">
-            <div class="ba__img ba__img--before"><div class="ph"><?= icon('image') ?><span>Before photo</span></div></div>
-            <div class="ba__img ba__img--after"><div class="ph ph--after"><?= icon('image') ?><span>After photo</span></div></div>
-            <span class="n-ba__chip">Before</span><span class="n-ba__chip n-ba__chip--after">After</span>
-            <span class="ba__handle" aria-hidden="true"><?= icon('drag') ?></span>
-          </div>
+          <?= case_media(['photo' => $photo, 'title' => $name, 'alt' => $alt], 'ba n-ba n-ba--small', false) ?>
           <div class="n-case__foot">
             <div>
               <span class="n-case__label">Case <?= $no ?></span>
@@ -226,7 +214,7 @@ $step_imgs  = ['step-consult.jpg', 'step-patch.jpg', 'step-treat.jpg', 'step-aft
         </a>
       <?php endforeach; ?>
     </div>
-    <p class="note-line"><?= icon('shield') ?>Placeholder photos. Add real patient photos only with written consent.</p>
+    <p class="note-line"><?= icon('shield') ?>Treatment photos shown for now. Real before and after photos will be added only with each patient's written consent.</p>
   </div>
 </section>
 

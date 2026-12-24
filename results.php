@@ -16,13 +16,14 @@ $hero = [
 ];
 
 // Placeholder case slots. Replace 'before'/'after' with image file names when real photos are ready.
+// 'photo' shows until both real photos exist in assets/img.
 $cases = [
-    ['Acne and acne marks', 'dermatology', 'Acne treatment and peels'],
-    ['Pigmentation', 'lasers', 'Laser toning'],
-    ['Unwanted hair', 'lasers', 'Laser hair reduction'],
-    ['Hair thinning', 'trichology', 'PRP for hair'],
-    ['Dull, tired skin', 'aesthetics', 'Hydrafacial'],
-    ['Acne scars', 'dermatosurgery', 'Acne scar surgery'],
+    ['Acne and acne marks', 'dermatology', 'Acne treatment and peels', 'aes-peel.jpg', null, null],
+    ['Pigmentation', 'lasers', 'Laser toning', 'treat-laser.jpg', null, null],
+    ['Unwanted hair', 'lasers', 'Laser hair reduction', 'laser-hair.jpg', null, null],
+    ['Hair thinning', 'trichology', 'PRP for hair', 'hair-scalp-exam.jpg', null, null],
+    ['Dull, tired skin', 'aesthetics', 'Hydrafacial', 'aes-hydrafacial.jpg', null, null],
+    ['Acne scars', 'dermatosurgery', 'Acne scar surgery', 'aes-microneedling.jpg', null, null],
 ];
 
 require __DIR__ . '/includes/partials/head.php';
@@ -41,14 +42,7 @@ require __DIR__ . '/includes/partials/page-hero.php';
 
 
     <div class="n-case-feature" data-reveal style="margin-bottom:20px">
-      <div class="ba n-ba" data-ba style="--pos:50%">
-        <div class="ba__img ba__img--before"><div class="ph"><?= icon('image') ?><span>Add a "before" photo</span></div></div>
-        <div class="ba__img ba__img--after"><div class="ph ph--after"><?= icon('image') ?><span>Add an "after" photo</span></div></div>
-        <span class="n-ba__chip">Before</span><span class="n-ba__chip n-ba__chip--after">After</span>
-        <span class="n-ba__caption">Featured case · add details</span>
-        <span class="ba__handle" aria-hidden="true"><?= icon('drag') ?></span>
-        <input class="ba__range" type="range" min="0" max="100" value="50" aria-label="Compare before and after for the featured case">
-      </div>
+      <?= case_media(['photo' => 'treat-calm.jpg', 'title' => 'Acne and acne marks', 'alt' => 'Patient with calm, clear skin', 'caption' => 'Featured case · acne'], 'ba n-ba') ?>
       <div class="n-case-feature__info">
         <div>
           <div class="n-case-feature__top"><span class="glass-pill glass-pill--icon"><?= icon('sparkle') ?>Case 01</span><span class="n-counter">Featured case</span></div>
@@ -65,15 +59,9 @@ require __DIR__ . '/includes/partials/page-hero.php';
       </div>
     </div>
     <div class="cases" id="case-list">
-      <?php foreach ($cases as $n => [$title, $cat, $treat]): ?>
+      <?php foreach ($cases as $n => [$title, $cat, $treat, $photo, $before, $after]): ?>
         <article class="case-card" data-cat="<?= e($cat) ?>">
-          <div class="ba" data-ba style="--pos:50%">
-            <div class="ba__img ba__img--before"><div class="ph"><?= icon('image') ?><span>Before photo</span></div></div>
-            <div class="ba__img ba__img--after"><div class="ph ph--after"><?= icon('image') ?><span>After photo</span></div></div>
-            <span class="ba__tag ba__tag--l">Before</span><span class="ba__tag ba__tag--r">After</span>
-            <span class="ba__handle" aria-hidden="true"><?= icon('drag') ?></span>
-            <input class="ba__range" type="range" min="0" max="100" value="50" aria-label="Compare before and after for <?= e($title) ?>">
-          </div>
+          <?= case_media(['photo' => $photo, 'before' => $before, 'after' => $after, 'title' => $title, 'alt' => $treat . ' at The Skinstitute'], 'ba') ?>
           <div class="case-card__body">
             <span class="chip"><?= e($categories[$cat]['short']) ?></span>
             <h3 style="margin-top:12px"><?= e($title) ?></h3>
@@ -83,7 +71,7 @@ require __DIR__ . '/includes/partials/page-hero.php';
       <?php endforeach; ?>
     </div>
     <p class="empty-note" data-empty hidden>No cases in this group yet.</p>
-    <p class="note-line"><?= icon('shield') ?>Placeholder slots. Add real before and after photos only with the patient's written consent.</p>
+    <p class="note-line"><?= icon('shield') ?>Treatment photos shown for now. Real before and after photos will be added only with each patient's written consent.</p>
   </div>
 </section>
 

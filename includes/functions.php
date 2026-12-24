@@ -178,3 +178,37 @@ function heading_pill(string $file): string
 {
     return '<span class="h-pill" aria-hidden="true"><img src="' . e(img($file)) . '" alt="" width="360" height="164" loading="lazy" decoding="async"></span>';
 }
+
+/**
+ * Picture for a results case. With real 'before' and 'after' photos (files in
+ * assets/img) it draws the drag slider. Until then it shows a treatment photo
+ * marked "Before and after photos coming soon", so no result is implied.
+ *
+ * $c: ['photo' => file, 'before' => file|null, 'after' => file|null,
+ *      'title' => text, 'caption' => text|null]
+ */
+function case_media(array $c, string $class = 'ba', bool $slider = true): string
+{
+    $title = $c['title'] ?? 'this case';
+    $has = !empty($c['before']) && !empty($c['after'])
+        && is_file(__DIR__ . '/../assets/img/' . $c['before'])
+        && is_file(__DIR__ . '/../assets/img/' . $c['after']);
+    $cap = !empty($c['caption']) ? '<span class="n-ba__caption">' . e($c['caption']) . '</span>' : '';
+
+    if ($has) {
+        $h = '<div class="' . e($class) . '"' . ($slider ? ' data-ba' : '') . ' style="--pos:50%">'
+            . '<div class="ba__img ba__img--before"><img src="' . e(img($c['before'])) . '" alt="' . e($title) . ', before treatment" loading="lazy"></div>'
+            . '<div class="ba__img ba__img--after"><img src="' . e(img($c['after'])) . '" alt="' . e($title) . ', after treatment" loading="lazy"></div>'
+            . '<span class="n-ba__chip">Before</span><span class="n-ba__chip n-ba__chip--after">After</span>' . $cap
+            . '<span class="ba__handle" aria-hidden="true">' . icon('drag') . '</span>';
+        if ($slider) {
+            $h .= '<input class="ba__range" type="range" min="0" max="100" value="50" aria-label="Compare before and after for ' . e($title) . '">';
+        }
+        return $h . '</div>';
+    }
+
+    return '<div class="' . e($class) . ' ba--photo">'
+        . '<img class="ba__photo" src="' . e(img($c['photo'])) . '" alt="' . e($c['alt'] ?? $title) . '" loading="lazy">'
+        . '<span class="ba__soon">' . icon('image') . 'Before and after photos coming soon</span>' . $cap
+        . '</div>';
+}

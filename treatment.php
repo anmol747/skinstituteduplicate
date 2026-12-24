@@ -119,13 +119,11 @@ require __DIR__ . '/includes/partials/header.php';
 
 <section class="n-section">
   <div class="container td-result">
-    <div class="ba" data-ba style="--pos:50%">
-      <div class="ba__img ba__img--before"><div class="ph" style="padding-right:52%"><?= icon('image') ?><span>Before photo</span></div></div>
-      <div class="ba__img ba__img--after"><div class="ph ph--after" style="padding-left:52%"><?= icon('image') ?><span>After photo</span></div></div>
-      <span class="n-ba__chip">Before</span><span class="n-ba__chip n-ba__chip--after">After</span>
-      <span class="ba__handle" aria-hidden="true"><?= icon('drag') ?></span>
-      <input class="ba__range" type="range" min="0" max="100" value="50" aria-label="Compare before and after">
-    </div>
+    <?php
+      $alt_photo = $t['image'];
+      foreach ($image_pools[$t['cat']] as $cand) { if ($cand !== $t['image']) { $alt_photo = $cand; break; } }
+    ?>
+    <?= case_media(['photo' => $alt_photo, 'title' => $t['name'], 'alt' => $t['name'] . ' at The Skinstitute'], 'ba') ?>
     <div class="td-result__case" data-reveal>
       <?= eyebrow('Real result') ?>
       <blockquote>Add a real patient's words about this treatment here, with their written permission.</blockquote>
