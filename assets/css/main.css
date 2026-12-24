@@ -1725,3 +1725,11 @@ a:hover .ba__photo, .n-case-feature:hover .ba__photo, .case-card:hover .ba__phot
 /* empty before/after boxes: keep each label in its own half, clear of the handle */
 .ba .ba__img--before .ph { padding-right: 50%; }
 .ba .ba__img--after .ph { padding-left: 50%; }
+
+/* Phone and tablet: inner pages use the same header bar as the home page,
+   logo on the left and the menu button pushed to the right edge. */
+@media (max-width: 991px) {
+  .site-header[data-tone="dark"] .logo { margin-right: auto; }
+  .site-header[data-tone="dark"] .site-header__bar { width: var(--frame-w); padding: 20px 24px; }
+  .site-header[data-tone="dark"].is-scrolled .site-header__bar { width: calc(var(--frame-w) - 16px); padding: 6px 6px 6px 20px; }
+}
