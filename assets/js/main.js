@@ -51,6 +51,15 @@
   let lastY = 0;
   const onScroll = () => {
     const y = window.scrollY;
+    if (header) {
+      header.classList.toggle('is-scrolled', y > 40);
+      const goingDown = y > lastY + 2 && y > 320;
+      const goingUp = y < lastY - 2;
+      if (!document.body.classList.contains('menu-open')) {
+        if (goingDown) header.classList.add('is-hidden');
+        else if (goingUp || y < 320) header.classList.remove('is-hidden');
+      }
+    }
     if (toTop) toTop.classList.toggle('is-visible', y > 900);
     lastY = y;
   };

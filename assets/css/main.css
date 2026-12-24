@@ -954,9 +954,21 @@ input, select, textarea { font: inherit; color: inherit; }
 .n-intro { max-width: 400px; color: var(--muted); font-size: 16px; line-height: 1.6; margin: 0; }
 .display em, .hero__title em { color: var(--rose-deep); }
 
-/* Header: sits inside the top card and scrolls away with it (like Nacre) -- */
-.site-header { position: absolute; inset: clamp(8px, 1.2vw, 20px) 0 auto; transform: none !important; }
-.site-header__bar { width: var(--frame-w); max-width: none; margin-inline: auto; min-height: 0; padding: 32px 40px 24px; gap: 32px; border: 0; border-radius: 0; background: none !important; box-shadow: none !important; -webkit-backdrop-filter: none; backdrop-filter: none; }
+/* Header: inside the top card at first; when you scroll up it comes back as a
+   pill that stays inside the card width ---------------------------------- */
+.site-header { position: fixed; inset: clamp(8px, 1.2vw, 20px) 0 auto; transition: transform .5s var(--ease); }
+.site-header.is-hidden { transform: translateY(calc(-100% - 40px)); }
+.site-header__bar {
+  width: var(--frame-w); max-width: none; margin-inline: auto; min-height: 0; padding: 32px 40px 24px; gap: 32px;
+  border: 1px solid transparent; border-radius: var(--pill);
+  transition: width .5s var(--ease), padding .5s var(--ease), margin .5s var(--ease), background .4s var(--ease), color .4s var(--ease), box-shadow .4s var(--ease), border-color .4s;
+}
+.site-header.is-scrolled .site-header__bar {
+  width: calc(var(--frame-w) - 32px); margin-top: 8px; padding: 8px 8px 8px 28px;
+  background: rgba(255, 253, 250, .9); color: var(--cocoa); border-color: var(--line);
+  -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
+  box-shadow: 0 18px 40px -18px rgba(110, 64, 51, .35);
+}
 .logo__text { font-size: 30px; font-weight: 400; line-height: 1; letter-spacing: -.015em; }
 .logo__mark { width: 30px; height: 30px; }
 .site-nav { gap: 32px; }
@@ -964,7 +976,7 @@ input, select, textarea { font: inherit; color: inherit; }
 .site-nav a:hover, .site-nav a[aria-current="page"] { background-color: transparent; background-size: 100% 1px; }
 .site-nav a[aria-current="page"]::after { display: none; }
 .site-header .btn-light { background: var(--cream); color: var(--cocoa); --dot-bg: var(--rose-deep); }
-.site-header[data-tone="dark"] .btn-light { background: var(--cocoa); color: var(--cream); border-color: var(--cocoa); --dot-bg: var(--rose); }
+.site-header[data-tone="dark"] .btn-light, .site-header.is-scrolled .btn-light { background: var(--cocoa); color: var(--cream); border-color: var(--cocoa); --dot-bg: var(--rose); }
 
 /* Hero -------------------------------------------------------------------- */
 .hero__frame {
@@ -1285,8 +1297,8 @@ a:hover > .n-round, a:hover .n-round { transform: rotate(45deg); }
   .n-cta__photo { right: 48px; width: 340px; height: 420px; }
 }
 @media (max-width: 991px) {
-  .site-header { inset: clamp(8px, 1.2vw, 20px) 0 auto; }
   .site-header__bar { width: var(--frame-w); padding: 20px 24px; }
+  .site-header.is-scrolled .site-header__bar { width: calc(var(--frame-w) - 16px); padding: 6px 6px 6px 20px; }
   .hero__frame { min-height: 0; padding: 96px 0 0; }
   .hero__content { flex-direction: column; align-items: flex-start; gap: 32px; padding: 24px 20px calc(var(--frame-w) * .2 + 24px); }
   .hero__card { display: flex; margin: 0; }
