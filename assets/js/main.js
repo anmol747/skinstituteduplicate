@@ -185,10 +185,12 @@
 
     // Fade-up blocks
     $$('[data-reveal]').forEach((el) => {
-      gsap.from(el, { y: 50, opacity: 0, duration: 1.1, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 88%' } });
+      gsap.fromTo(el, { y: 50, opacity: 0 }, { y: 0, opacity: 1, duration: 1.1, ease: 'power3.out', clearProps: 'transform', scrollTrigger: { trigger: el, start: 'top 88%' } });
     });
     $$('[data-reveal-group]').forEach((group) => {
-      gsap.from($$('[data-reveal-item]', group), { y: 50, opacity: 0, duration: 1, stagger: 0.1, ease: 'power3.out', scrollTrigger: { trigger: group, start: 'top 85%' } });
+      // fromTo with fixed end values: cards with a CSS transform transition would
+      // otherwise be measured mid-transition and stay pushed down.
+      gsap.fromTo($$('[data-reveal-item]', group), { y: 50, opacity: 0 }, { y: 0, opacity: 1, duration: 1, stagger: 0.1, ease: 'power3.out', clearProps: 'transform', scrollTrigger: { trigger: group, start: 'top 85%' } });
     });
 
     // Parallax images
@@ -200,7 +202,7 @@
 
     // Cards that scale in slightly
     $$('.t-card, .post-card, .case-card').forEach((card) => {
-      gsap.from(card, { y: 40, opacity: 0, duration: 0.9, ease: 'power3.out', scrollTrigger: { trigger: card, start: 'top 92%' } });
+      gsap.fromTo(card, { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.9, ease: 'power3.out', clearProps: 'transform', scrollTrigger: { trigger: card, start: 'top 92%' } });
     });
 
     // Footer word

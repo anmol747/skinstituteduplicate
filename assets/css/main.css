@@ -1736,3 +1736,8 @@ a:hover .ba__photo, .n-case-feature:hover .ba__photo, .case-card:hover .ba__phot
 
 /* Home hero: big "Skinstitute" word hidden on request */
 .hero__word { display: none !important; }
+/* Home case cards are no longer one big link (the slider needs to be draggable) */
+.n-case h3 a { color: inherit; text-decoration: none; }
+.n-case h3 a:hover { color: var(--rose-deep); }
+.n-case .n-round:hover { transform: rotate(45deg); }
+.n-case .ba__range { cursor: ew-resize; }

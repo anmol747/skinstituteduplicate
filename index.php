@@ -201,17 +201,17 @@ $step_imgs  = ['step-consult.jpg', 'step-patch.jpg', 'step-treat.jpg', 'step-aft
 
     <div class="n-cases" data-reveal-group>
       <?php foreach ([['02', 'Pigmentation', ['Add sessions', 'Laser toning'], 'treat-laser.jpg', 'ba-pigment'], ['03', 'Hair loss', ['Add sessions', 'PRP'], 'hair-scalp-exam.jpg', 'ba-hairloss']] as [$no, $name, $tags, $photo, $ba]): ?>
-        <a class="n-case" href="<?= e(url('results')) ?>" data-reveal-item>
-          <?= case_media(['photo' => $photo, 'before' => $ba . '-before.jpg', 'after' => $ba . '-after.jpg', 'title' => $name . ' (sample image)'], 'ba n-ba n-ba--small', false) ?>
+        <article class="n-case" data-reveal-item>
+          <?= case_media(['photo' => $photo, 'before' => $ba . '-before.jpg', 'after' => $ba . '-after.jpg', 'title' => $name . ' (sample image)'], 'ba n-ba n-ba--small') ?>
           <div class="n-case__foot">
             <div>
               <span class="n-case__label">Case <?= $no ?></span>
-              <h3><?= e($name) ?></h3>
+              <h3><a href="<?= e(url('results')) ?>"><?= e($name) ?></a></h3>
               <div class="n-tags"><?php foreach ($tags as $t): ?><span class="tag"><?= e($t) ?></span><?php endforeach; ?></div>
             </div>
-            <span class="n-round"><?= icon('arrow-ur') ?></span>
+            <a class="n-round" href="<?= e(url('results')) ?>" aria-label="See <?= e(strtolower($name)) ?> results"><?= icon('arrow-ur') ?></a>
           </div>
-        </a>
+        </article>
       <?php endforeach; ?>
     </div>
     <p class="note-line"><?= icon('shield') ?>Sample images for layout only, not real patient results. Replace them with real before and after photos, shared with each patient's written consent.</p>
