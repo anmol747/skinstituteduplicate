@@ -1741,23 +1741,3 @@ a:hover .ba__photo, .n-case-feature:hover .ba__photo, .case-card:hover .ba__phot
 .n-case h3 a:hover { color: var(--rose-deep); }
 .n-case .n-round:hover { transform: rotate(45deg); }
 .n-case .ba__range { cursor: ew-resize; }
-
-/* ===== One header for every page =====
-   Same pill on home and inner pages, at the top and after scrolling:
-   logo left, links and "Book a visit" on the right. */
-.site-header .site-header__bar,
-.site-header[data-tone="dark"] .site-header__bar,
-.site-header[data-tone="dark"].is-scrolled .site-header__bar {
-  width: calc(var(--frame-w) - 32px); margin-top: 8px; padding: 8px 8px 8px 28px; gap: 32px;
-  background: rgba(255, 253, 250, .9); color: var(--cocoa); border-color: var(--line);
-  -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
-  box-shadow: 0 18px 40px -18px rgba(110, 64, 51, .35);
-}
-.site-header[data-tone="dark"] .logo { margin-right: auto; }
-.site-header[data-tone="dark"] .site-nav { margin-inline: 0; }
-.site-header__phone { display: none !important; }
-@media (max-width: 991px) {
-  .site-header .site-header__bar,
-  .site-header[data-tone="dark"] .site-header__bar,
-  .site-header[data-tone="dark"].is-scrolled .site-header__bar { width: calc(var(--frame-w) - 16px); padding: 6px 6px 6px 20px; }
-}
