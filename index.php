@@ -362,7 +362,7 @@ require __DIR__ . '/includes/partials/header.php';
   <div class="container faq__grid">
     <div class="faq__side">
       <?= eyebrow('Good to know') ?>
-      <h2 id="faq-title" class="display" data-split>Questions, <?= heading_pill('pill-blog-notes.jpg') ?> <em>answered.</em></h2>
+      <h2 id="faq-title" class="display" data-split>Questions, <em>answered.</em></h2>
       <div class="faq__help" data-reveal>
         <div class="faq__faces">
           <img src="<?= e(img('step-consult.jpg')) ?>" alt="" loading="lazy"><img src="<?= e(img('step-patch.jpg')) ?>" alt="" loading="lazy"><img src="<?= e(img('step-treat.jpg')) ?>" alt="" loading="lazy"><img src="<?= e(img('step-aftercare.jpg')) ?>" alt="" loading="lazy">
