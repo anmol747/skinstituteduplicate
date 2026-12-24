@@ -59,7 +59,7 @@ $posts = [
     [
         'slug' => 'hair-fall-when-to-see-a-dermatologist',
         'title' => 'Hair fall or hair loss? When to see a dermatologist',
-        'cat' => 'Hair care', 'date' => '2026-11-20', 'read' => 5, 'image' => 'treat-profile.jpg',
+        'cat' => 'Hair care', 'date' => '2026-11-20', 'read' => 5, 'image' => 'hair-scalp-exam.jpg',
         'excerpt' => 'Losing some hair every day is normal. Here is how to tell when it is time to get your hair and scalp checked.',
         'body' => [
             ['p', 'It is normal to lose some hair every day as part of the natural hair cycle. Hair fall becomes a concern when you notice much more than usual, a wider parting, a receding hairline or thinning at the crown.'],
@@ -74,7 +74,7 @@ $posts = [
     [
         'slug' => 'hydrafacial-step-by-step',
         'title' => 'Inside a Hydrafacial, step by step',
-        'cat' => 'Treatments', 'date' => '2026-11-12', 'read' => 3, 'image' => 'blog-serum.jpg',
+        'cat' => 'Treatments', 'date' => '2026-11-12', 'read' => 3, 'image' => 'aes-hydrafacial.jpg',
         'excerpt' => 'What happens during a Hydrafacial session, how it feels and how to look after your skin afterwards.',
         'body' => [
             ['p', 'A Hydrafacial is one of the gentlest ways to refresh the skin. If you have never had one, here is what to expect.'],

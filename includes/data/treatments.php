@@ -302,11 +302,36 @@ $treatments = [
 
 /** Photo pools so cards in one category do not all share one photo. */
 $image_pools = [
-    'dermatology'    => ['treat-calm.jpg', 'about-skin.jpg', 'step-consult.jpg', 'treat-neck.jpg'],
-    'aesthetics'     => ['treat-complexion.jpg', 'about-glow.jpg', 'treat-renewed.jpg', 'cta-portrait.jpg', 'blog-serum.jpg'],
+    'dermatology'    => ['treat-calm.jpg', 'about-skin.jpg', 'step-consult.jpg', 'treat-neck.jpg', 'clinic-consult-room.jpg'],
+    'aesthetics'     => ['treat-complexion.jpg', 'about-glow.jpg', 'treat-renewed.jpg', 'cta-portrait.jpg', 'blog-serum.jpg', 'aes-tray.jpg'],
     'lasers'         => ['treat-laser.jpg', 'clinic-device.jpg', 'step-treat.jpg', 'about-glow.jpg'],
-    'trichology'     => ['treat-profile.jpg', 'step-consult.jpg', 'about-consult.jpg'],
-    'dermatosurgery' => ['treat-renewed.jpg', 'step-patch.jpg', 'treat-neck.jpg', 'step-aftercare.jpg'],
+    'trichology'     => ['treat-profile.jpg', 'hair-men.jpg', 'about-consult.jpg'],
+    'dermatosurgery' => ['treat-renewed.jpg', 'step-patch.jpg', 'surg-tray.jpg', 'treat-neck.jpg', 'step-aftercare.jpg'],
+];
+
+/** Photos picked for a single treatment. These win over the pools above. */
+$image_map = [
+    'psoriasis-treatment'        => 'treat-neck.jpg',
+    'vitiligo-treatment'         => 'step-consult.jpg',
+    'phototherapy'               => 'derm-phototherapy.jpg',
+    'dermoscopy'                 => 'derm-dermoscopy.jpg',
+    'fungal-infection-treatment' => 'derm-nails.jpg',
+    'venereology'                => 'clinic-consult-room.jpg',
+    'hydrafacial'                => 'aes-hydrafacial.jpg',
+    'chemical-peel'              => 'aes-peel.jpg',
+    'microneedling'              => 'aes-microneedling.jpg',
+    'dermal-fillers'             => 'aes-tray.jpg',
+    'platelet-rich-plasma'       => 'hair-prp.jpg',
+    'laser-hair-removal'         => 'laser-hair.jpg',
+    'laser-tattoo-removal'       => 'laser-tattoo.jpg',
+    'laser-carbon-peel'          => 'laser-carbon-peel.jpg',
+    'prp-hair-treatment'         => 'hair-scalp-exam.jpg',
+    'androgenetic-alopecia'      => 'hair-men.jpg',
+    'exosome-mesotherapy'        => 'hair-prp.jpg',
+    'nail-surgery'               => 'derm-nails.jpg',
+    'mole-removal'               => 'derm-dermoscopy.jpg',
+    'cyst-lipoma-excision'       => 'surg-tray.jpg',
+    'earlobe-repair'             => 'surg-earlobe.jpg',
 ];
 $pool_i = [];
 
@@ -330,5 +355,8 @@ foreach ($treatments as &$t) {
             ['How do I book?', 'Book online, call or send a WhatsApp message, and the clinic will confirm a time with you.'],
         ],
     ];
+    if (isset($image_map[$t['slug']])) {
+        $t['image'] = $image_map[$t['slug']];
+    }
 }
 unset($t);

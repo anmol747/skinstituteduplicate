@@ -256,7 +256,7 @@ $step_imgs  = ['step-consult.jpg', 'step-patch.jpg', 'step-treat.jpg', 'step-aft
       <?php foreach ([
           ['step-consult.jpg', 'Every visit', 'Diagnosis first', 'You are examined before anything is suggested', ['Dermoscopy', 'Patch test']],
           ['clinic-device.jpg', 'Under one roof', 'Medical and aesthetic', 'Lasers, peels, hair care and minor surgery', ['Lasers', 'Dermatosurgery']],
-          ['reception.jpg', 'Clear costs', 'Plans explained upfront', 'Sessions, aftercare and cost shared first', ['No pressure', 'Follow-ups']],
+          ['clinic-lounge.jpg', 'Clear costs', 'Plans explained upfront', 'Sessions, aftercare and cost shared first', ['No pressure', 'Follow-ups']],
       ] as [$im, $lab, $t, $d, $tags]): ?>
         <div class="n-member" data-reveal-item>
           <img class="n-member__img" src="<?= e(img($im)) ?>" alt="" loading="lazy" width="360" height="448">

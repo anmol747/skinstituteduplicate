@@ -27,7 +27,7 @@ $hero = [
 ];
 
 $gallery = [
-    ['reception.jpg', 'Reception and waiting area'],
+    ['clinic-lounge.jpg', 'Waiting lounge'],
     ['clinic-room.jpg', 'Treatment room'],
     ['clinic-device.jpg', 'Laser and aesthetic devices'],
     ['step-treat.jpg', 'A treatment in progress'],
@@ -98,10 +98,10 @@ require __DIR__ . '/includes/partials/page-hero.php';
       <p class="n-intro">Tap a photo to see it larger. Replace these with real photos of the clinic when ready.</p>
     </div>
     <div class="c-gallery" data-reveal>
-      <button type="button" data-lightbox-src="<?= e(img('reception.jpg')) ?>" data-caption="Reception and waiting area" aria-label="View photo: Reception and waiting area"><img src="<?= e(img('reception.jpg')) ?>" alt="Reception and waiting area" loading="lazy"></button>
+      <button type="button" data-lightbox-src="<?= e(img('clinic-lounge.jpg')) ?>" data-caption="Waiting lounge" aria-label="View photo: Waiting lounge"><img src="<?= e(img('clinic-lounge.jpg')) ?>" alt="Waiting lounge" loading="lazy"></button>
       <div class="c-gallery__col">
         <button type="button" data-lightbox-src="<?= e(img('clinic-device.jpg')) ?>" data-caption="Laser and aesthetic devices" aria-label="View photo: Laser and aesthetic devices"><img src="<?= e(img('clinic-device.jpg')) ?>" alt="Laser and aesthetic devices" loading="lazy"></button>
-        <button type="button" data-lightbox-src="<?= e(img('step-consult.jpg')) ?>" data-caption="Consultation room" aria-label="View photo: Consultation room"><img src="<?= e(img('step-consult.jpg')) ?>" alt="Consultation room" loading="lazy"></button>
+        <button type="button" data-lightbox-src="<?= e(img('clinic-consult-room.jpg')) ?>" data-caption="Consultation room" aria-label="View photo: Consultation room"><img src="<?= e(img('clinic-consult-room.jpg')) ?>" alt="Consultation room" loading="lazy"></button>
       </div>
     </div>
   </div>

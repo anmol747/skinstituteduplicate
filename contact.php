@@ -5,7 +5,7 @@ $page['title'] = 'Contact The Skinstitute | Nayapalli, Bhubaneswar';
 $page['description'] = 'Call, WhatsApp or email The Skinstitute in Nayapalli, Bhubaneswar, or send a message to book a consultation with Dr Kumar Abhishek.';
 $page['header'] = 'dark';
 $page['path'] = 'contact';
-$page['image'] = 'reception.jpg';
+$page['image'] = 'clinic-lounge.jpg';
 
 $hero = [
     'eyebrow' => 'Contact',
