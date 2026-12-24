@@ -14,7 +14,7 @@ if (empty($hide_cta)) {
         <span class="logo__text">Skinstitute</span>
       </a>
       <p><?= e($site['tagline']) ?> Dermatology, aesthetics and laser care by <?= e($site['doctor']) ?>.</p>
-      <form class="inline-form inline-form--footer" data-demo-form novalidate>
+      <form class="n-footer-form" data-demo-form novalidate>
         <label class="sr-only" for="news-email">Email address</label>
         <input id="news-email" name="email" type="email" autocomplete="email" placeholder="Your email for skin tips" required>
         <button class="btn btn-rose" type="submit"><span>Subscribe</span></button>

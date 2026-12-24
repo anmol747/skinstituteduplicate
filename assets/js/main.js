@@ -51,11 +51,6 @@
   let lastY = 0;
   const onScroll = () => {
     const y = window.scrollY;
-    if (header) {
-      header.classList.toggle('is-scrolled', y > 40);
-      const goingDown = y > lastY && y > 320;
-      if (!document.body.classList.contains('menu-open')) header.classList.toggle('is-hidden', goingDown);
-    }
     if (toTop) toTop.classList.toggle('is-visible', y > 900);
     lastY = y;
   };
@@ -140,7 +135,7 @@
     const frame = $('.hero__frame');
     if (frame && root.classList.contains('intro')) {
       const titleLines = $$('[data-intro="title"]');
-      const details = [...$$('[data-intro="details"]'), ...$$('.hero__card > *')];
+      const details = $$('[data-intro="details"]');
       const actions = $$('[data-intro="actions"]');
       const chips = $$('[data-intro="chips"]');
       gsap.set(heroImg, { opacity: 0, scale: 1.06 });
@@ -222,12 +217,12 @@
       items.forEach((it, i) => {
         const on = i === idx;
         it.classList.toggle('is-open', on);
-        $('.treat__head', it).setAttribute('aria-expanded', String(on));
+        $('[data-treat-head]', it).setAttribute('aria-expanded', String(on));
       });
       imgs.forEach((im, i) => im.classList.toggle('is-active', i === idx));
     };
     items.forEach((it, i) => {
-      $('.treat__head', it).addEventListener('click', () => open(i));
+      $('[data-treat-head]', it).addEventListener('click', () => open(i));
       it.addEventListener('mouseenter', () => { if (matchMedia('(hover: hover) and (min-width: 992px)').matches) open(i); });
     });
   });
