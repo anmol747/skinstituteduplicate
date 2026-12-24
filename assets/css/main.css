@@ -1722,3 +1722,6 @@ a:hover .ba__photo, .n-case-feature:hover .ba__photo, .case-card:hover .ba__phot
 .ba--photo .n-ba__caption { z-index: 2; }
 .n-thumbs span { position: relative; overflow: hidden; }
 .n-thumbs span img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+/* empty before/after boxes: keep each label in its own half, clear of the handle */
+.ba .ba__img--before .ph { padding-right: 50%; }
+.ba .ba__img--after .ph { padding-left: 50%; }

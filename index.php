@@ -179,7 +179,7 @@ $step_imgs  = ['step-consult.jpg', 'step-patch.jpg', 'step-treat.jpg', 'step-aft
     </div>
 
     <div class="n-case-feature" data-reveal>
-      <?= case_media(['photo' => 'aes-peel.jpg', 'before' => null, 'after' => null, 'title' => 'Acne and acne marks', 'alt' => 'Chemical peel being applied for acne at the clinic', 'caption' => 'Acne · peels and medical care'], 'ba n-ba') ?>
+      <?= case_media(['photo' => 'aes-peel.jpg', 'before' => null, 'after' => null, 'title' => 'Acne and acne marks', 'alt' => 'Chemical peel being applied for acne at the clinic', 'caption' => 'Acne · add sessions · add weeks'], 'ba n-ba') ?>
       <div class="n-case-feature__info">
         <div>
           <div class="n-case-feature__top"><span class="glass-pill glass-pill--icon"><?= icon('sparkle') ?>Case 01</span><span class="n-counter">01 / 03</span></div>
@@ -214,7 +214,7 @@ $step_imgs  = ['step-consult.jpg', 'step-patch.jpg', 'step-treat.jpg', 'step-aft
         </a>
       <?php endforeach; ?>
     </div>
-    <p class="note-line"><?= icon('shield') ?>Treatment photos shown for now. Real before and after photos will be added only with each patient's written consent.</p>
+    <p class="note-line"><?= icon('shield') ?>Placeholder photos. Add real patient photos only with written consent.</p>
   </div>
 </section>
 

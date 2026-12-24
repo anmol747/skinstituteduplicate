@@ -42,7 +42,7 @@ require __DIR__ . '/includes/partials/page-hero.php';
 
 
     <div class="n-case-feature" data-reveal style="margin-bottom:20px">
-      <?= case_media(['photo' => 'treat-calm.jpg', 'title' => 'Acne and acne marks', 'alt' => 'Patient with calm, clear skin', 'caption' => 'Featured case · acne'], 'ba n-ba') ?>
+      <?= case_media(['photo' => 'treat-calm.jpg', 'title' => 'Acne and acne marks', 'alt' => 'Patient with calm, clear skin', 'caption' => 'Featured case · add details'], 'ba n-ba') ?>
       <div class="n-case-feature__info">
         <div>
           <div class="n-case-feature__top"><span class="glass-pill glass-pill--icon"><?= icon('sparkle') ?>Case 01</span><span class="n-counter">Featured case</span></div>
@@ -71,7 +71,7 @@ require __DIR__ . '/includes/partials/page-hero.php';
       <?php endforeach; ?>
     </div>
     <p class="empty-note" data-empty hidden>No cases in this group yet.</p>
-    <p class="note-line"><?= icon('shield') ?>Treatment photos shown for now. Real before and after photos will be added only with each patient's written consent.</p>
+    <p class="note-line"><?= icon('shield') ?>Placeholder slots. Add real before and after photos only with the patient's written consent.</p>
   </div>
 </section>
 

@@ -181,8 +181,8 @@ function heading_pill(string $file): string
 
 /**
  * Picture for a results case. With real 'before' and 'after' photos (files in
- * assets/img) it draws the drag slider. Until then it shows a treatment photo
- * marked "Before and after photos coming soon", so no result is implied.
+ * assets/img) it shows them in the drag slider. Until then the slider shows
+ * empty "before" and "after" boxes.
  *
  * $c: ['photo' => file, 'before' => file|null, 'after' => file|null,
  *      'title' => text, 'caption' => text|null]
@@ -207,8 +207,15 @@ function case_media(array $c, string $class = 'ba', bool $slider = true): string
         return $h . '</div>';
     }
 
-    return '<div class="' . e($class) . ' ba--photo">'
-        . '<img class="ba__photo" src="' . e(img($c['photo'])) . '" alt="' . e($c['alt'] ?? $title) . '" loading="lazy">'
-        . '<span class="ba__soon">' . icon('image') . 'Before and after photos coming soon</span>' . $cap
-        . '</div>';
+    // No real photos yet: the empty before/after slider, as before.
+    $big = strpos($class, 'n-ba') !== false && strpos($class, 'n-ba--small') === false;
+    $h = '<div class="' . e($class) . '"' . ($slider ? ' data-ba' : '') . ' style="--pos:50%">'
+        . '<div class="ba__img ba__img--before"><div class="ph">' . icon('image') . '<span>' . ($big ? 'Add a "before" photo' : 'Before photo') . '</span></div></div>'
+        . '<div class="ba__img ba__img--after"><div class="ph ph--after">' . icon('image') . '<span>' . ($big ? 'Add an "after" photo' : 'After photo') . '</span></div></div>'
+        . '<span class="n-ba__chip">Before</span><span class="n-ba__chip n-ba__chip--after">After</span>' . $cap
+        . '<span class="ba__handle" aria-hidden="true">' . icon('drag') . '</span>';
+    if ($slider) {
+        $h .= '<input class="ba__range" type="range" min="0" max="100" value="50" aria-label="Drag to compare before and after for ' . e($title) . '">';
+    }
+    return $h . '</div>';
 }
