@@ -60,7 +60,7 @@ $clinic_schema = [
 <?php if (!empty($page['preload'])): ?>
 <link rel="preload" as="image" href="<?= e(img($page['preload'])) ?>">
 <?php endif; ?>
-<script>document.documentElement.classList.replace('no-js','js');</script>
+<script>(function(h){h.classList.replace('no-js','js');if(!matchMedia('(prefers-reduced-motion: reduce)').matches){h.classList.add('intro');setTimeout(function(){h.classList.remove('intro');},3000);}})(document.documentElement);</script>
 <?= schema($clinic_schema) ?>
 <?php foreach ($page['schema'] as $s) { echo schema($s), "\n"; } ?>
 </head>

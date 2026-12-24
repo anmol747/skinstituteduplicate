@@ -14,6 +14,8 @@ DirectoryIndex index.php
   # Block direct access to includes and hidden files
   RewriteRule ^includes/ - [F,L]
   RewriteRule (^|/)\. - [F,L]
+  # Block notes and logs (README.md and similar)
+  RewriteRule \.(md|log|sql|lock|sh)$ - [F,L,NC]
 
   # Remove .php from addresses: /about.php -> /about
   RewriteCond %{THE_REQUEST} \s/+(.+?)\.php[\s?] [NC]

@@ -172,3 +172,9 @@ function not_found(): void
     require dirname(__DIR__) . '/404.php';
     exit;
 }
+
+/** Small rounded photo shown inside a heading, Nacre-style. Decorative, so empty alt. */
+function heading_pill(string $file): string
+{
+    return '<span class="h-pill" aria-hidden="true"><img src="' . e(img($file)) . '" alt="" width="360" height="164" loading="lazy" decoding="async"></span>';
+}

@@ -26,25 +26,26 @@ require __DIR__ . '/includes/partials/header.php';
   <div class="hero__frame">
     <img class="hero__img" src="<?= e(img('hero.jpg')) ?>" alt="Woman receiving a gentle laser skin treatment" width="1920" height="1080" fetchpriority="high" data-hero-img>
     <div class="hero__shade" aria-hidden="true"></div>
+    <div class="hero__word" aria-hidden="true">Skinstitute</div>
 
     <div class="hero__body">
       <h1 id="hero-title" class="hero__title">
-        <span class="line"><span data-hero-line>Skin care,</span></span>
-        <span class="line"><span data-hero-line>led by <span class="hero__pill"><img src="<?= e(img('hero-pill.jpg')) ?>" alt="" width="800" height="400"></span> <em>science.</em></span></span>
+        <span class="line"><span data-intro="title">Skin care,</span></span>
+        <span class="line"><span data-intro="title">led by <span class="hero__pill"><img src="<?= e(img('hero-pill.jpg')) ?>" alt="" width="800" height="400"></span> <em>science.</em></span></span>
       </h1>
-      <p class="hero__lead" data-hero-fade>Dermatology, aesthetics, lasers and hair care in Nayapalli, Bhubaneswar. Every plan is made by <?= e($site['doctor']) ?>, after a proper look at your skin.</p>
-      <div class="hero__actions" data-hero-fade>
+      <p class="hero__lead" data-intro="details">Dermatology, aesthetics, lasers and hair care in Nayapalli, Bhubaneswar. Every plan is made by <?= e($site['doctor']) ?>, after a proper look at your skin.</p>
+      <div class="hero__actions" data-intro="actions">
         <?= button('Book a consultation', url('book'), 'light') ?>
         <a class="btn btn-glass" href="<?= e(url('treatments')) ?>"><span>View treatments</span></a>
       </div>
-      <div class="hero__chips" data-hero-fade>
+      <div class="hero__chips" data-intro="chips">
         <span class="hero__chips-label">Under one roof</span>
         <?php foreach ($categories as $c): ?><span class="chip chip--glass"><?= e($c['short']) ?></span><?php endforeach; ?>
       </div>
     </div>
 
     <div class="hero__aside">
-    <div class="hero__card glass" data-hero-card>
+    <div class="hero__card glass">
       <div class="hero__card-top">
         <span class="label">Consultation</span>
         <span class="status"><i></i>Booking open</span>
@@ -54,10 +55,10 @@ require __DIR__ . '/includes/partials/header.php';
       <a href="<?= e(whatsapp_link('Hello, I would like to book a consultation.')) ?>" target="_blank" rel="noopener" class="hero__card-link"><?= icon('whatsapp') ?>Book on WhatsApp</a>
     </div>
 
-    <div class="hero__stat" data-hero-card>
+    <div class="hero__stat">
       <strong><span data-count="1000">1000</span>+</strong>
-      <p>Aesthetic treatments completed at the clinic</p>
-      <span class="hero__stat-note"><?= icon('star') ?>Based on <?= e($site['reviews_count']) ?> patient reviews</span>
+      <p data-intro="details">Aesthetic treatments completed at the clinic</p>
+      <span class="hero__stat-note" data-intro="details"><?= icon('star') ?>Based on <?= e($site['reviews_count']) ?> patient reviews</span>
     </div>
     </div>
   </div>
@@ -70,7 +71,7 @@ require __DIR__ . '/includes/partials/header.php';
       <?= eyebrow('About the clinic') ?>
       <p><?= e($site['name']) ?> is a dermatology clinic in Bhubaneswar where every diagnosis and plan comes from a qualified dermatologist.</p>
     </div>
-    <h2 id="about-title" class="display display--xl about__title" data-split>We treat the skin you live in, with care that is <em>clinical, honest</em> and never rushed.</h2>
+    <h2 id="about-title" class="display display--xl about__title" data-scrub>We treat the skin <?= heading_pill('pill-about-glow.jpg') ?> you live in, with care that is <em>clinical, honest</em> and never rushed.</h2>
 
     <div class="stats" data-reveal-group>
       <?php foreach ($site['stats'] as $s): ?>
@@ -97,7 +98,7 @@ require __DIR__ . '/includes/partials/header.php';
     <div class="section-head">
       <div>
         <?= eyebrow('What we treat') ?>
-        <h2 id="treat-title" class="display" data-split>Five areas of care, <em>one clinic.</em></h2>
+        <h2 id="treat-title" class="display" data-split>Five areas of care, <?= heading_pill('pill-treat-laser.jpg') ?> <em>one clinic.</em></h2>
       </div>
       <?= button('View all treatments', url('treatments'), 'outline') ?>
     </div>
@@ -154,7 +155,7 @@ require __DIR__ . '/includes/partials/header.php';
   <div class="container">
     <div class="section-head section-head--center">
       <?= eyebrow('How it works') ?>
-      <h2 id="steps-title" class="display" data-split>Four steps to <em>clearer skin.</em></h2>
+      <h2 id="steps-title" class="display" data-split>Four steps <?= heading_pill('pill-step-consult.jpg') ?> to <em>clearer skin.</em></h2>
     </div>
     <div class="steps__grid" data-reveal-group>
       <?php foreach ($steps as $n => [$title, $text, $image, $time]): ?>
@@ -361,7 +362,7 @@ require __DIR__ . '/includes/partials/header.php';
   <div class="container faq__grid">
     <div class="faq__side">
       <?= eyebrow('Good to know') ?>
-      <h2 id="faq-title" class="display" data-split>Questions, <em>answered.</em></h2>
+      <h2 id="faq-title" class="display" data-split>Questions, <?= heading_pill('pill-blog-notes.jpg') ?> <em>answered.</em></h2>
       <div class="faq__help" data-reveal>
         <div class="faq__faces">
           <img src="<?= e(img('step-consult.jpg')) ?>" alt="" loading="lazy"><img src="<?= e(img('step-patch.jpg')) ?>" alt="" loading="lazy"><img src="<?= e(img('step-treat.jpg')) ?>" alt="" loading="lazy"><img src="<?= e(img('step-aftercare.jpg')) ?>" alt="" loading="lazy">

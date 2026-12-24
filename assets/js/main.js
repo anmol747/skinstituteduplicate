@@ -134,24 +134,49 @@
     gsap.registerPlugin(ScrollTrigger);
     document.documentElement.classList.add('has-motion');
 
-    // Home hero
+    // Home hero: opening sequence (photo, then title sharpens, then details, then buttons)
+    const root = document.documentElement;
     const heroImg = $('[data-hero-img]');
-    const tl = gsap.timeline({ defaults: { ease: 'power4.out' } });
-    if (heroImg) tl.from(heroImg, { scale: 1.18, duration: 2.2, ease: 'power3.out' }, 0);
-    if ($$('[data-hero-line]').length) tl.from('[data-hero-line]', { yPercent: 110, duration: 1.2, stagger: 0.12 }, 0.15);
-    const heroTitle = $('[data-hero-title]');
-    if (heroTitle) tl.from(splitWords(heroTitle), { yPercent: 110, duration: 1.1, stagger: 0.04 }, 0.15);
-    if ($$('[data-hero-fade]').length) tl.from('[data-hero-fade]', { y: 30, opacity: 0, duration: 1, stagger: 0.1 }, 0.5);
-    if ($$('[data-hero-card]').length) tl.from('[data-hero-card]', { y: 50, opacity: 0, duration: 1.1, stagger: 0.15 }, 0.75);
-    if ($('.hero__pill')) tl.from('.hero__pill', { width: 0, duration: 1.2, ease: 'power3.inOut' }, 0.6);
-    if (heroImg && $('.hero')) {
-      gsap.to(heroImg, { yPercent: 12, ease: 'none', scrollTrigger: { trigger: heroImg.parentElement, start: 'top top', end: 'bottom top', scrub: true } });
+    const frame = $('.hero__frame');
+    if (frame && root.classList.contains('intro')) {
+      const titleLines = $$('[data-intro="title"]');
+      const details = [...$$('[data-intro="details"]'), ...$$('.hero__card > *')];
+      const actions = $$('[data-intro="actions"]');
+      const chips = $$('[data-intro="chips"]');
+      gsap.set(heroImg, { opacity: 0, scale: 1.06 });
+      gsap.set(titleLines, { opacity: 0, filter: 'blur(14px)' });
+      gsap.set([...details, ...actions, ...chips], { opacity: 0, y: 14 });
+      root.classList.remove('intro');
+      const tl = gsap.timeline({ defaults: { ease: 'power2.out' } });
+      tl.to(heroImg, { opacity: 1, duration: 0.45, ease: 'power1.out' }, 0.3)
+        .to(heroImg, { scale: 1, duration: 1.6, ease: 'power3.out' }, 0.3)
+        .to(titleLines, { opacity: 1, filter: 'blur(0px)', duration: 0.6, stagger: 0.08, clearProps: 'filter' }, 0.6)
+        .to(details, { opacity: 1, y: 0, duration: 0.5, stagger: 0.04 }, 1.0)
+        .to(actions, { opacity: 1, y: 0, duration: 0.5 }, 1.3)
+        .to(chips, { opacity: 1, y: 0, duration: 0.5 }, 1.4);
+    } else {
+      root.classList.remove('intro');
+    }
+    if (frame) {
+      // Hero card shrinks inward as you scroll past it
+      gsap.to(frame, { scale: 0.88, borderRadius: 64, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
+      if (heroImg) gsap.to(heroImg, { yPercent: 10, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
     }
 
-    // Headings that rise word by word
+    // Headings that rise word by word (photo pills grow in with them)
     $$('[data-split]').forEach((el) => {
       const words = splitWords(el);
-      gsap.from(words, { yPercent: 110, duration: 1.1, stagger: 0.035, ease: 'power4.out', scrollTrigger: { trigger: el, start: 'top 85%' } });
+      const st = { trigger: el, start: 'top 85%' };
+      gsap.from(words, { yPercent: 110, duration: 1.1, stagger: 0.035, ease: 'power4.out', scrollTrigger: st });
+      const pills = $$('.h-pill', el);
+      if (pills.length) gsap.from(pills, { scale: 0.3, opacity: 0, duration: 0.9, delay: 0.25, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 85%' } });
+    });
+
+    // Big statement headings: words go from pale to full colour as you scroll
+    $$('[data-scrub]').forEach((el) => {
+      splitWords(el);
+      const parts = $$('.split-w > span, .h-pill', el);
+      gsap.fromTo(parts, { opacity: 0.16 }, { opacity: 1, ease: 'none', stagger: 0.1, scrollTrigger: { trigger: el, start: 'top 82%', end: 'bottom 45%', scrub: 0.6 } });
     });
 
     // Fade-up blocks
@@ -185,6 +210,8 @@
     });
 
     addEventListener('load', () => ScrollTrigger.refresh());
+  } else {
+    document.documentElement.classList.remove('intro');
   }
 
   /* ---------- "What we treat" list ---------- */
