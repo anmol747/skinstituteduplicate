@@ -338,9 +338,21 @@ $step_imgs  = ['step-consult.jpg', 'step-patch.jpg', 'step-treat.jpg', 'step-aft
 
     <div class="n-platforms">
       <span class="n-platforms__label">Find us on</span>
-      <a href="<?= e($site['reviews_url']) ?>" target="_blank" rel="noopener"><strong>Google</strong><span><b><?= e($site['reviews_count']) ?></b><small>patient reviews</small></span></a>
-      <a href="<?= e($site['social']['Instagram']) ?>" target="_blank" rel="noopener"><strong>Instagram</strong><span><b>@dr.abhishek</b><small>skin tips and results</small></span></a>
-      <a href="<?= e($site['social']['YouTube']) ?>" target="_blank" rel="noopener"><strong>YouTube</strong><span><b>Videos</b><small>treatment explainers</small></span></a>
+      <a class="n-platform" href="<?= e($site['reviews_url']) ?>" target="_blank" rel="noopener">
+        <strong>Google</strong><i aria-hidden="true"></i>
+        <span><b><?= e($site['reviews_count']) ?></b><small>patient reviews</small></span>
+        <?= icon('arrow-ur', 'n-platform__arrow') ?>
+      </a>
+      <a class="n-platform" href="<?= e($site['social']['Instagram']) ?>" target="_blank" rel="noopener">
+        <strong>Instagram</strong><i aria-hidden="true"></i>
+        <span><b>Skin tips</b><small>and clinic updates</small></span>
+        <?= icon('arrow-ur', 'n-platform__arrow') ?>
+      </a>
+      <a class="n-platform" href="<?= e($site['social']['YouTube']) ?>" target="_blank" rel="noopener">
+        <strong>YouTube</strong><i aria-hidden="true"></i>
+        <span><b>Videos</b><small>treatment explainers</small></span>
+        <?= icon('arrow-ur', 'n-platform__arrow') ?>
+      </a>
     </div>
     <p class="note-line"><?= icon('shield') ?>Placeholder reviews. Copy real reviews with the patient's permission, or embed your Google reviews.</p>
   </div>
