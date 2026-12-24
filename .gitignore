@@ -1,0 +1,6 @@
+.DS_Store
+*.log
+/tmp/
+# never commit server secrets (phase 2)
+includes/secrets.php
+.env
