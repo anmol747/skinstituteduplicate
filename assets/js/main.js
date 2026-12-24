@@ -207,7 +207,8 @@
 
     // Footer word
     const word = $('.site-footer__word');
-    if (word) gsap.from(word, { yPercent: 60, opacity: 0, duration: 1.4, ease: 'power3.out', scrollTrigger: { trigger: word, start: 'top 98%' } });
+    // Triggered by the whole footer, so it always plays even though the word sits at the very bottom of the page.
+    if (word) gsap.fromTo(word, { yPercent: 60, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 1.4, ease: 'power3.out', scrollTrigger: { trigger: word.closest('footer') || word, start: 'top 85%', once: true } });
 
     // Counters on scroll
     $$('[data-count]').forEach((el) => {
