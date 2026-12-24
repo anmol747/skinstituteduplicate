@@ -1733,3 +1733,6 @@ a:hover .ba__photo, .n-case-feature:hover .ba__photo, .case-card:hover .ba__phot
   .site-header[data-tone="dark"] .site-header__bar { width: var(--frame-w); padding: 20px 24px; }
   .site-header[data-tone="dark"].is-scrolled .site-header__bar { width: calc(var(--frame-w) - 16px); padding: 6px 6px 6px 20px; }
 }
+
+/* Home hero: big "Skinstitute" word hidden on request */
+.hero__word { display: none !important; }
