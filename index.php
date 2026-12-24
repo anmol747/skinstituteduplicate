@@ -179,7 +179,7 @@ $step_imgs  = ['step-consult.jpg', 'step-patch.jpg', 'step-treat.jpg', 'step-aft
     </div>
 
     <div class="n-case-feature" data-reveal>
-      <?= case_media(['photo' => 'aes-peel.jpg', 'before' => null, 'after' => null, 'title' => 'Acne and acne marks', 'alt' => 'Chemical peel being applied for acne at the clinic', 'caption' => 'Acne · add sessions · add weeks'], 'ba n-ba') ?>
+      <?= case_media(['photo' => 'aes-peel.jpg', 'before' => 'ba-acne-before.jpg', 'after' => 'ba-acne-after.jpg', 'title' => 'Acne and acne marks (sample image)', 'caption' => 'Sample case · acne'], 'ba n-ba') ?>
       <div class="n-case-feature__info">
         <div>
           <div class="n-case-feature__top"><span class="glass-pill glass-pill--icon"><?= icon('sparkle') ?>Case 01</span><span class="n-counter">01 / 03</span></div>
@@ -200,9 +200,9 @@ $step_imgs  = ['step-consult.jpg', 'step-patch.jpg', 'step-treat.jpg', 'step-aft
     </div>
 
     <div class="n-cases" data-reveal-group>
-      <?php foreach ([['02', 'Pigmentation', ['Add sessions', 'Laser toning'], 'treat-laser.jpg', 'Laser toning session for pigmentation'], ['03', 'Hair loss', ['Add sessions', 'PRP'], 'hair-scalp-exam.jpg', 'Scalp examination before PRP for hair loss']] as [$no, $name, $tags, $photo, $alt]): ?>
+      <?php foreach ([['02', 'Pigmentation', ['Add sessions', 'Laser toning'], 'treat-laser.jpg', 'ba-pigment'], ['03', 'Hair loss', ['Add sessions', 'PRP'], 'hair-scalp-exam.jpg', 'ba-hairloss']] as [$no, $name, $tags, $photo, $ba]): ?>
         <a class="n-case" href="<?= e(url('results')) ?>" data-reveal-item>
-          <?= case_media(['photo' => $photo, 'title' => $name, 'alt' => $alt], 'ba n-ba n-ba--small', false) ?>
+          <?= case_media(['photo' => $photo, 'before' => $ba . '-before.jpg', 'after' => $ba . '-after.jpg', 'title' => $name . ' (sample image)'], 'ba n-ba n-ba--small', false) ?>
           <div class="n-case__foot">
             <div>
               <span class="n-case__label">Case <?= $no ?></span>
@@ -214,7 +214,7 @@ $step_imgs  = ['step-consult.jpg', 'step-patch.jpg', 'step-treat.jpg', 'step-aft
         </a>
       <?php endforeach; ?>
     </div>
-    <p class="note-line"><?= icon('shield') ?>Placeholder photos. Add real patient photos only with written consent.</p>
+    <p class="note-line"><?= icon('shield') ?>Sample images for layout only, not real patient results. Replace them with real before and after photos, shared with each patient's written consent.</p>
   </div>
 </section>
 

@@ -18,12 +18,12 @@ $hero = [
 // Placeholder case slots. Replace 'before'/'after' with image file names when real photos are ready.
 // 'photo' shows until both real photos exist in assets/img.
 $cases = [
-    ['Acne and acne marks', 'dermatology', 'Acne treatment and peels', 'aes-peel.jpg', null, null],
-    ['Pigmentation', 'lasers', 'Laser toning', 'treat-laser.jpg', null, null],
-    ['Unwanted hair', 'lasers', 'Laser hair reduction', 'laser-hair.jpg', null, null],
-    ['Hair thinning', 'trichology', 'PRP for hair', 'hair-scalp-exam.jpg', null, null],
-    ['Dull, tired skin', 'aesthetics', 'Hydrafacial', 'aes-hydrafacial.jpg', null, null],
-    ['Acne scars', 'dermatosurgery', 'Acne scar surgery', 'aes-microneedling.jpg', null, null],
+    ['Acne and acne marks', 'dermatology', 'Acne treatment and peels', 'aes-peel.jpg', 'ba-acne-before.jpg', 'ba-acne-after.jpg'],
+    ['Pigmentation', 'lasers', 'Laser toning', 'treat-laser.jpg', 'ba-pigment-before.jpg', 'ba-pigment-after.jpg'],
+    ['Unwanted hair', 'lasers', 'Laser hair reduction', 'laser-hair.jpg', 'ba-hair-before.jpg', 'ba-hair-after.jpg'],
+    ['Hair thinning', 'trichology', 'PRP for hair', 'hair-scalp-exam.jpg', 'ba-hairloss-before.jpg', 'ba-hairloss-after.jpg'],
+    ['Dull, tired skin', 'aesthetics', 'Hydrafacial', 'aes-hydrafacial.jpg', 'ba-dull-before.jpg', 'ba-dull-after.jpg'],
+    ['Acne scars', 'dermatosurgery', 'Acne scar surgery', 'aes-microneedling.jpg', 'ba-scars-before.jpg', 'ba-scars-after.jpg'],
 ];
 
 require __DIR__ . '/includes/partials/head.php';
@@ -42,7 +42,7 @@ require __DIR__ . '/includes/partials/page-hero.php';
 
 
     <div class="n-case-feature" data-reveal style="margin-bottom:20px">
-      <?= case_media(['photo' => 'treat-calm.jpg', 'title' => 'Acne and acne marks', 'alt' => 'Patient with calm, clear skin', 'caption' => 'Featured case · add details'], 'ba n-ba') ?>
+      <?= case_media(['photo' => 'treat-calm.jpg', 'before' => 'ba-acne-before.jpg', 'after' => 'ba-acne-after.jpg', 'title' => 'Acne and acne marks (sample image)', 'caption' => 'Sample case · acne'], 'ba n-ba') ?>
       <div class="n-case-feature__info">
         <div>
           <div class="n-case-feature__top"><span class="glass-pill glass-pill--icon"><?= icon('sparkle') ?>Case 01</span><span class="n-counter">Featured case</span></div>
@@ -61,7 +61,7 @@ require __DIR__ . '/includes/partials/page-hero.php';
     <div class="cases" id="case-list">
       <?php foreach ($cases as $n => [$title, $cat, $treat, $photo, $before, $after]): ?>
         <article class="case-card" data-cat="<?= e($cat) ?>">
-          <?= case_media(['photo' => $photo, 'before' => $before, 'after' => $after, 'title' => $title, 'alt' => $treat . ' at The Skinstitute'], 'ba') ?>
+          <?= case_media(['photo' => $photo, 'before' => $before, 'after' => $after, 'title' => $title . ' (sample image)'], 'ba') ?>
           <div class="case-card__body">
             <span class="chip"><?= e($categories[$cat]['short']) ?></span>
             <h3 style="margin-top:12px"><?= e($title) ?></h3>
@@ -71,7 +71,7 @@ require __DIR__ . '/includes/partials/page-hero.php';
       <?php endforeach; ?>
     </div>
     <p class="empty-note" data-empty hidden>No cases in this group yet.</p>
-    <p class="note-line"><?= icon('shield') ?>Placeholder slots. Add real before and after photos only with the patient's written consent.</p>
+    <p class="note-line"><?= icon('shield') ?>Sample images for layout only, not real patient results. Replace them with real before and after photos, shared with each patient's written consent.</p>
   </div>
 </section>
 

@@ -123,7 +123,12 @@ require __DIR__ . '/includes/partials/header.php';
       $alt_photo = $t['image'];
       foreach ($image_pools[$t['cat']] as $cand) { if ($cand !== $t['image']) { $alt_photo = $cand; break; } }
     ?>
-    <?= case_media(['photo' => $alt_photo, 'title' => $t['name'], 'alt' => $t['name'] . ' at The Skinstitute'], 'ba') ?>
+    <?php
+      $ba_by_slug = ['laser-hair-removal' => 'ba-hair', 'laser-beard-shaping' => 'ba-hair', 'laser-toning' => 'ba-pigment', 'acne-scar-surgery' => 'ba-scars', 'scar-revision' => 'ba-scars', 'acne-treatment' => 'ba-acne', 'laser-acne-reduction' => 'ba-acne'];
+      $ba_by_cat  = ['dermatology' => 'ba-acne', 'lasers' => 'ba-pigment', 'trichology' => 'ba-hairloss', 'aesthetics' => 'ba-dull', 'dermatosurgery' => 'ba-scars'];
+      $ba = $ba_by_slug[$t['slug']] ?? $ba_by_cat[$t['cat']];
+    ?>
+    <?= case_media(['photo' => $alt_photo, 'before' => $ba . '-before.jpg', 'after' => $ba . '-after.jpg', 'title' => $t['name'] . ' (sample image)', 'caption' => 'Sample image'], 'ba') ?>
     <div class="td-result__case" data-reveal>
       <?= eyebrow('Real result') ?>
       <blockquote>Add a real patient's words about this treatment here, with their written permission.</blockquote>
