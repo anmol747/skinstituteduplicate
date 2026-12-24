@@ -7,12 +7,13 @@ $page['path'] = 'treatments';
 $page['header'] = 'dark';
 
 $hero = [
-    'eyebrow' => 'All treatments',
-    'title' => 'Treatments built',
-    'title_em' => 'around you.',
+    'eyebrow' => 'Treatments',
+    'title' => 'Care for every',
+    'title_em' => 'skin concern.',
+    'pill' => 'pill-treat-laser.jpg',
     'lead' => count($treatments) . ' treatments across five areas of care. Not sure where to start? Book a consultation and Dr Kumar Abhishek will guide you.',
     'crumbs' => [['Treatments', 'treatments']],
-    'actions' => button('Book a consultation', url('book'), 'dark') . button('Ask on WhatsApp', whatsapp_link('Hello, I would like advice on a treatment.'), 'outline', ' target="_blank" rel="noopener"'),
+    'actions' => button('Book a consultation', url('book'), 'dark'),
 ];
 
 require __DIR__ . '/includes/partials/head.php';
@@ -47,14 +48,18 @@ require __DIR__ . '/includes/partials/page-hero.php';
     </div>
     <p class="empty-note" data-empty hidden>No treatments in this group yet.</p>
 
-    <div class="help-band" data-reveal>
-      <span class="help-band__icon"><?= icon('sparkle') ?></span>
+    <div class="i-quiz" data-reveal>
+      <svg class="i-quiz__deco" viewBox="0 0 400 400" aria-hidden="true"><circle cx="200" cy="200" r="199" fill="none" stroke="currentColor"/><circle cx="200" cy="200" r="140" fill="none" stroke="currentColor"/></svg>
       <div>
-        <h2>Not sure which treatment is right for you?</h2>
-        <p>Most concerns can be treated in more than one way. A consultation shows which option suits your skin, goals and budget.</p>
+        <span class="i-quiz__label">Not sure where to start?</span>
+        <h2>One visit tells you which treatment suits your skin.</h2>
+        <p>Most concerns can be treated in more than one way. A consultation with <?= e($site['doctor']) ?> shows which option fits your skin, goals and budget.</p>
+        <?= button('Book a consultation', url('book'), 'light') ?>
       </div>
-      <div class="help-band__actions">
-        <?= button('Book a consultation', url('book'), 'dark') ?>
+      <div class="i-quiz__steps">
+        <div class="i-quiz__step"><b>01</b><span>Tell us what is bothering your skin</span></div>
+        <div class="i-quiz__step"><b>02</b><span>Get examined by the dermatologist</span></div>
+        <div class="i-quiz__step"><b>03</b><span>Leave with a clear plan and cost</span></div>
       </div>
     </div>
   </div>

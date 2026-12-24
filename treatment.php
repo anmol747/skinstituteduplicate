@@ -46,100 +46,119 @@ require __DIR__ . '/includes/partials/head.php';
 require __DIR__ . '/includes/partials/header.php';
 ?>
 
-<section class="detail-hero">
-  <div class="detail-hero__frame">
-    <div class="detail-hero__body">
-      <nav class="crumbs" aria-label="Breadcrumb">
-        <a href="<?= e(url()) ?>">Home</a><span aria-hidden="true">/</span>
-        <a href="<?= e(url('treatments')) ?>">Treatments</a><span aria-hidden="true">/</span>
-        <a href="<?= e(url('treatments?cat=' . $t['cat'])) ?>"><?= e($c['short']) ?></a><span aria-hidden="true">/</span>
-        <span aria-current="page"><?= e($t['name']) ?></span>
-      </nav>
-      <span class="chip"><?= icon($c['icon']) ?><?= e($c['name']) ?></span>
-      <h1 class="display" data-hero-title><?= e($t['name']) ?></h1>
-      <p class="detail-hero__lead" data-hero-fade><?= e($t['lead']) ?></p>
-      <dl class="meta-row" data-hero-fade>
-        <?php foreach ($facts as $k => $v): ?><div><dt><?= e($k) ?></dt><dd><?= e($v) ?></dd></div><?php endforeach; ?>
-      </dl>
-      <div class="detail-hero__actions" data-hero-fade>
-        <?= button('Book a consultation', url('book?concern=' . urlencode($t['name'])), 'dark') ?>
-        <?= button('Ask on WhatsApp', whatsapp_link('Hello, I would like to know more about ' . $t['name'] . '.'), 'outline', ' target="_blank" rel="noopener"') ?>
-      </div>
-    </div>
-    <figure class="detail-hero__media" data-hero-card>
-      <img src="<?= e(img($t['image'])) ?>" alt="<?= e($t['name']) ?> at The Skinstitute" width="960" height="1200" data-hero-img>
-    </figure>
-  </div>
-</section>
-
-<section class="section">
-  <div class="container detail">
-    <div class="prose">
-      <h2>About this treatment</h2>
-      <?php foreach ($t['overview'] as $p): ?><p><?= e($p) ?></p><?php endforeach; ?>
-      <p class="disclaimer">Times and session numbers are typical ranges. Your own plan may differ after your consultation.</p>
-    </div>
-    <aside class="side-card" aria-label="Quick facts">
-      <h2>Quick facts</h2>
-      <dl class="facts">
-        <?php foreach ($facts as $k => $v): ?><div><dt><?= e($k) ?></dt><dd><?= e($v) ?></dd></div><?php endforeach; ?>
-        <div><dt>Consultation</dt><dd><?= e($site['consult_fee']) ?></dd></div>
-      </dl>
-      <?= button('Book this treatment', url('book?concern=' . urlencode($t['name'])), 'dark') ?>
-      <p class="side-card__note"><?= icon('phone') ?> Or call <a href="tel:<?= e($site['phone_raw']) ?>"><?= e($site['phone']) ?></a></p>
-    </aside>
-  </div>
-</section>
-
-<section class="section" style="background:var(--cream)">
+<section class="td-hero">
   <div class="container">
-    <div class="section-head">
-      <div>
-        <?= eyebrow('How it works') ?>
-        <h2 class="display" data-split>From first visit to <em>lasting results.</em></h2>
+    <div class="td-hero__grid">
+      <div class="td-hero__copy">
+        <nav class="td-crumbs" aria-label="Breadcrumb">
+          <a href="<?= e(url('treatments')) ?>">Treatments</a><span aria-hidden="true">/</span>
+          <a href="<?= e(url('treatments?cat=' . $t['cat'])) ?>"><?= e($c['short']) ?></a><span aria-hidden="true">/</span>
+          <span aria-current="page"><?= e($t['name']) ?></span>
+        </nav>
+        <h1 data-split><?= e($t['name']) ?></h1>
+        <p class="td-hero__lead" data-reveal><?= e($t['lead']) ?></p>
+        <div class="td-tags" data-reveal><?php foreach ($facts as $v): ?><span class="tag"><?= e($v) ?></span><?php endforeach; ?></div>
+        <div class="td-price" data-reveal>
+          <small>Consult</small><strong><?= e($site['consult_fee']) ?></strong><span>first visit · treatment cost shared after your exam</span>
+        </div>
+        <?= button('Book this treatment', url('book?concern=' . urlencode($t['name'])), 'dark', ' data-reveal') ?>
       </div>
+      <figure class="td-hero__photo" data-reveal>
+        <img src="<?= e(img($t['image'])) ?>" alt="<?= e($t['name']) ?> at The Skinstitute" width="1400" height="1400">
+        <figcaption class="td-spec">
+          <small><?= e($c['short']) ?></small>
+          <strong><?= e($t['name']) ?></strong>
+          <ul>
+            <?php foreach (array_slice($t['good_for'] ?: ['Planned after a consultation', 'Settings matched to your skin', 'Reviewed at follow-up'], 0, 3) as $g): ?><li><?= icon('check') ?><?= e($g) ?></li><?php endforeach; ?>
+          </ul>
+        </figcaption>
+      </figure>
     </div>
-    <ol class="timeline" data-reveal-group>
-      <?php foreach ($t['steps'] as [$st, $sd]): ?>
-        <li data-reveal-item><h3><?= e($st) ?></h3><p><?= e($sd) ?></p></li>
+
+    <div class="td-facts" data-reveal-group>
+      <?php foreach ($facts as $k => $v): ?>
+        <div class="td-fact" data-reveal-item><strong><?= e($v) ?></strong><span><?= e($k) ?></span></div>
+      <?php endforeach; ?>
+      <div class="td-fact" data-reveal-item><strong><?= e($site['consult_fee']) ?></strong><span>Consultation fee</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="n-section">
+  <div class="container td-steps">
+    <div class="td-steps__left">
+      <?= eyebrow('What to expect') ?>
+      <h2 data-split>From first visit to lasting results.</h2>
+      <?php foreach ($t['overview'] as $p): ?><p><?= e($p) ?></p><?php endforeach; ?>
+    </div>
+    <ol class="td-steps__list" data-reveal-group>
+      <?php foreach ($t['steps'] as $i => [$st, $sd]): ?>
+        <li class="td-step" data-reveal-item><b><?= sprintf('%02d', $i + 1) ?></b><h3><?= e($st) ?></h3><p><?= e($sd) ?></p></li>
       <?php endforeach; ?>
     </ol>
   </div>
 </section>
 
-<?php if ($t['good_for'] || $t['not_for']): ?>
-<section class="section">
-  <div class="container">
-    <div class="section-head">
-      <div>
-        <?= eyebrow('Is it right for you?') ?>
-        <h2 class="display" data-split>Who it <em>suits best.</em></h2>
-      </div>
-      <p class="section-head__text">An honest guide. Your dermatologist will confirm after examining your skin.</p>
+<section class="td-plate" aria-labelledby="cost-title" data-reveal>
+  <div class="td-plate__head">
+    <div>
+      <?= eyebrow('Costs and visits', 'eyebrow--glass') ?>
+      <h2 id="cost-title">Clear costs, explained before you start.</h2>
     </div>
-    <div class="fit" data-reveal-group>
-      <div class="fit__card" data-reveal-item>
-        <h3>Often a good fit for</h3>
-        <ul class="ticks"><?php foreach ($t['good_for'] as $g): ?><li><?= icon('check') ?><?= e($g) ?></li><?php endforeach; ?></ul>
-      </div>
-      <div class="fit__card fit__card--no" data-reveal-item>
-        <h3>We may advise against it when</h3>
-        <ul class="ticks"><?php foreach ($t['not_for'] as $g): ?><li><?= icon('minus') ?><?= e($g) ?></li><?php endforeach; ?></ul>
-      </div>
+    <span class="td-save">No hidden charges</span>
+  </div>
+  <div class="td-table">
+    <div class="td-row td-row--head"><span>Visit</span><span>What happens</span><span>Cost</span><span></span></div>
+    <div class="td-row"><strong>Consultation</strong><span>Examination and diagnosis</span><b><?= e($site['consult_fee']) ?></b><span class="n-round"><?= icon('arrow-ur') ?></span></div>
+    <div class="td-row"><strong><?= e($t['name']) ?></strong><span><?= e(reset($facts)) ?></span><b>After exam</b><span class="n-round"><?= icon('arrow-ur') ?></span></div>
+    <div class="td-row"><strong>Course</strong><span><?= e(count($facts) > 1 ? array_values($facts)[1] : 'As advised') ?></span><b>Shared upfront</b><span class="n-round"><?= icon('arrow-ur') ?></span></div>
+    <div class="td-row"><strong>Follow-up</strong><span>Progress check and plan review</span><b>Ask the clinic</b><span class="n-round"><?= icon('arrow-ur') ?></span></div>
+  </div>
+  <p class="disclaimer" style="color:rgba(255,253,250,.6);margin-top:20px">Times and session numbers are typical ranges. Your own plan may differ after your consultation.</p>
+</section>
+
+<section class="n-section">
+  <div class="container td-result">
+    <div class="ba" data-ba style="--pos:50%">
+      <div class="ba__img ba__img--before"><div class="ph" style="padding-right:52%"><?= icon('image') ?><span>Before photo</span></div></div>
+      <div class="ba__img ba__img--after"><div class="ph ph--after" style="padding-left:52%"><?= icon('image') ?><span>After photo</span></div></div>
+      <span class="n-ba__chip">Before</span><span class="n-ba__chip n-ba__chip--after">After</span>
+      <span class="ba__handle" aria-hidden="true"><?= icon('drag') ?></span>
+      <input class="ba__range" type="range" min="0" max="100" value="50" aria-label="Compare before and after">
+    </div>
+    <div class="td-result__case" data-reveal>
+      <?= eyebrow('Real result') ?>
+      <blockquote>Add a real patient's words about this treatment here, with their written permission.</blockquote>
+      <p><strong>Patient name</strong> <small>· area, sessions, time</small></p>
+    </div>
+  </div>
+</section>
+
+<?php if ($t['good_for'] || $t['not_for']): ?>
+<section class="n-section" style="padding-top:0">
+  <div class="container td-suits" data-reveal-group>
+    <div class="td-suit" data-reveal-item>
+      <h3>Often a good fit for</h3>
+      <ul><?php foreach ($t['good_for'] as $g): ?><li><?= icon('check') ?><?= e($g) ?></li><?php endforeach; ?></ul>
+    </div>
+    <div class="td-suit td-suit--no" data-reveal-item>
+      <h3>We may advise against it when</h3>
+      <ul><?php foreach ($t['not_for'] as $g): ?><li><?= icon('minus') ?><?= e($g) ?></li><?php endforeach; ?></ul>
     </div>
   </div>
 </section>
 <?php endif; ?>
 
-<section class="section faq">
-  <div class="container faq__grid">
-    <div class="faq__side">
+<?php if (!empty($t['faqs'])): ?>
+<section class="n-section n-faq" style="padding-top:0">
+  <div class="container n-faq__grid">
+    <div class="n-faq__side">
       <?= eyebrow('Questions') ?>
-      <h2 class="display" data-split><?= e($t['name']) ?>, <em>answered.</em></h2>
+      <h2 class="display" data-split><span class="n-line"><?= e($t['name']) ?>,</span><span class="n-line"><em>answered.</em></span></h2>
     </div>
-    <div class="accordion" data-accordion>
+    <div class="n-faq__list" data-accordion>
       <?php foreach ($t['faqs'] as $i => [$q, $a]): ?>
-        <div class="accordion__item<?= $i === 0 ? ' is-open' : '' ?>">
+        <div class="accordion__item n-faq__item<?= $i === 0 ? ' is-open' : '' ?>">
           <h3><button class="accordion__btn" type="button" aria-expanded="<?= $i === 0 ? 'true' : 'false' ?>" aria-controls="tq-<?= $i ?>" id="tq-b-<?= $i ?>"><?= e($q) ?><span class="accordion__icon"><?= icon('plus') ?></span></button></h3>
           <div class="accordion__panel" id="tq-<?= $i ?>" role="region" aria-labelledby="tq-b-<?= $i ?>"><div><p><?= e($a) ?></p></div></div>
         </div>
@@ -147,26 +166,21 @@ require __DIR__ . '/includes/partials/header.php';
     </div>
   </div>
 </section>
+<?php endif; ?>
 
 <?php if ($related): ?>
-<section class="section">
+<section class="n-section" style="padding-top:0">
   <div class="container">
-    <div class="section-head">
-      <div>
-        <?= eyebrow('Related') ?>
-        <h2 class="display" data-split>More in <em><?= e(strtolower($c['short'])) ?>.</em></h2>
-      </div>
-      <?= button('All ' . strtolower($c['short']) . ' treatments', url('treatments?cat=' . $t['cat']), 'outline') ?>
+    <div class="n-head n-head--split" style="margin-bottom:40px">
+      <h2 class="display" data-split style="font-size:clamp(40px,2vw + 34px,64px)">Other treatments</h2>
+      <?= button('All ' . strtolower($c['short']) . ' treatments', url('treatments?cat=' . $t['cat']), 'light') ?>
     </div>
-    <div class="t-grid">
+    <div class="td-related" data-reveal-group>
       <?php foreach ($related as $r): ?>
-        <a class="t-card" href="<?= e(url('treatments/' . $r['slug'])) ?>">
-          <div class="t-card__img"><img src="<?= e(img($r['image'])) ?>" alt="" loading="lazy" width="960" height="1200"></div>
-          <div class="t-card__body">
-            <h3><?= e($r['name']) ?></h3>
-            <p><?= e($r['short']) ?></p>
-            <div class="t-card__foot"><span class="chip"><?= icon($c['icon']) ?><?= e($c['short']) ?></span><span class="t-card__arrow"><?= icon('arrow-ur') ?></span></div>
-          </div>
+        <a class="td-rel" href="<?= e(url('treatments/' . $r['slug'])) ?>" data-reveal-item>
+          <img src="<?= e(img($r['image'])) ?>" alt="" loading="lazy" width="250" height="250">
+          <div><strong><?= e($r['name']) ?></strong><span><?= e($categories[$r['cat']]['short']) ?></span></div>
+          <span class="n-round"><?= icon('arrow-ur') ?></span>
         </a>
       <?php endforeach; ?>
     </div>

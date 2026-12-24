@@ -8,10 +8,12 @@ $page['header'] = 'dark';
 
 $hero = [
     'eyebrow' => 'Blog',
-    'title' => 'Skin notes from',
-    'title_em' => 'the clinic.',
+    'title' => 'Advice for',
+    'title_em' => 'healthier skin.',
+    'pill' => 'pill-treat-laser.jpg',
     'lead' => 'Practical advice on skin, hair and aftercare, written to help you understand your skin between visits.',
     'crumbs' => [['Blog', 'blog']],
+    'right' => '<form class="n-footer-form i-subscribe" data-demo-form novalidate><label class="sr-only" for="hero-email">Email address</label><input id="hero-email" name="email" type="email" autocomplete="email" placeholder="Your email for skin tips" required><button class="btn btn-dark" type="submit"><span>Subscribe</span></button><p class="form-msg" role="status" aria-live="polite"></p></form>',
 ];
 
 $featured = $posts[0];
@@ -56,18 +58,6 @@ require __DIR__ . '/includes/partials/page-hero.php';
     </div>
     <p class="empty-note" data-empty hidden>More articles in this topic are coming soon.</p>
 
-    <div class="news-band light-form" data-reveal>
-      <div>
-        <?= eyebrow('Newsletter') ?>
-        <h2>Skin tips once a month, nothing more.</h2>
-      </div>
-      <form class="inline-form" data-demo-form novalidate>
-        <label class="sr-only" for="blog-email">Email address</label>
-        <input id="blog-email" name="email" type="email" autocomplete="email" placeholder="Your email address" required>
-        <button class="btn btn-dark" type="submit"><span>Subscribe</span><span class="btn-dot"><?= icon('arrow-ur') ?></span></button>
-        <p class="form-msg" role="status" aria-live="polite"></p>
-      </form>
-    </div>
   </div>
 </section>
 

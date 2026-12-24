@@ -3,15 +3,16 @@ require __DIR__ . '/includes/bootstrap.php';
 
 $page['title'] = 'Contact The Skinstitute | Nayapalli, Bhubaneswar';
 $page['description'] = 'Call, WhatsApp or email The Skinstitute in Nayapalli, Bhubaneswar, or send a message to book a consultation with Dr Kumar Abhishek.';
+$page['header'] = 'dark';
 $page['path'] = 'contact';
 $page['image'] = 'reception.jpg';
 
 $hero = [
     'eyebrow' => 'Contact',
-    'title' => 'Say',
-    'title_em' => 'hello.',
+    'title' => 'Talk to',
+    'title_em' => 'the clinic.',
+    'pill' => 'pill-step-consult.jpg',
     'lead' => 'Questions about a treatment, a booking or your aftercare? Send a message, call or chat on WhatsApp.',
-    'image' => 'reception.jpg',
     'crumbs' => [['Contact', 'contact']],
 ];
 
@@ -22,6 +23,11 @@ require __DIR__ . '/includes/partials/page-hero.php';
 
 <section class="section">
   <div class="container">
+    <div class="c-info" data-reveal-group>
+      <a class="c-info__card" href="tel:<?= e($site['phone_raw']) ?>" data-reveal-item><span class="c-info__icon"><?= icon('phone') ?></span><h3>Call us</h3><strong><?= e($site['phone']) ?></strong><small>Call to book or ask a question</small></a>
+      <a class="c-info__card" href="<?= e(whatsapp_link('Hello, I have a question.')) ?>" target="_blank" rel="noopener" data-reveal-item><span class="c-info__icon"><?= icon('whatsapp') ?></span><h3>WhatsApp</h3><strong>Message the clinic</strong><small>Replies during clinic hours</small></a>
+      <a class="c-info__card" href="mailto:<?= e($site['email']) ?>" data-reveal-item><span class="c-info__icon"><?= icon('mail') ?></span><h3>Email</h3><strong class="break"><?= e($site['email']) ?></strong><small>We usually reply within one working day</small></a>
+    </div>
     <div class="contact-grid">
       <div class="form-card" data-reveal>
         <h2>Send us a message</h2>
