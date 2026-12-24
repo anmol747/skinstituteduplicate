@@ -1699,3 +1699,14 @@ a:hover > .n-round, a:hover .n-round { transform: rotate(45deg); }
   .n-platforms .n-platform { flex-direction: row; align-items: center; justify-content: space-between; padding: 16px 0; border-left: 0; }
   .n-platforms .n-platform > span { align-items: flex-end; text-align: right; }
 }
+
+/* How it works: the third card is dark by default. Hovering another card
+   makes that card dark and returns the default one to cream. */
+.n-step { transition: transform .5s var(--ease), background-color .45s var(--ease), color .45s var(--ease), border-color .45s var(--ease), box-shadow .45s var(--ease); }
+.n-step .tag { transition: background-color .45s var(--ease), color .45s var(--ease); }
+@media (hover: hover) {
+  .n-process__grid .n-step:hover { background: var(--cocoa); border-color: var(--cocoa); color: var(--cream); box-shadow: 0 22px 44px -10px rgba(110, 64, 51, .22), 0 2px 4px rgba(110, 64, 51, .11); }
+  .n-process__grid .n-step:hover .tag { background: var(--cream); color: var(--cocoa); }
+  .n-process__grid:has(.n-step:hover) .n-step.is-dark:not(:hover) { background: var(--cream); border-color: var(--line); color: var(--cocoa); box-shadow: 0 22px 44px -10px rgba(110, 64, 51, .06), 0 2px 4px rgba(110, 64, 51, .03); }
+  .n-process__grid:has(.n-step:hover) .n-step.is-dark:not(:hover) .tag { background: var(--blush); color: var(--rose-deep); }
+}
