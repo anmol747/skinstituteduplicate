@@ -21,32 +21,47 @@ require __DIR__ . '/includes/partials/header.php';
 require __DIR__ . '/includes/partials/page-hero.php';
 ?>
 
-<section class="section">
+<section class="section ct">
   <div class="container">
-    <div class="c-info" data-reveal-group>
-      <a class="c-info__card" href="tel:<?= e($site['phone_raw']) ?>" data-reveal-item><span class="c-info__icon"><?= icon('phone') ?></span><h3>Call us</h3><strong><?= e($site['phone']) ?></strong><small>Call to book or ask a question</small></a>
-      <a class="c-info__card" href="<?= e(whatsapp_link('Hello, I have a question.')) ?>" target="_blank" rel="noopener" data-reveal-item><span class="c-info__icon"><?= icon('whatsapp') ?></span><h3>WhatsApp</h3><strong>Message the clinic</strong><small>Replies during clinic hours</small></a>
-      <a class="c-info__card" href="mailto:<?= e($site['email']) ?>" data-reveal-item><span class="c-info__icon"><?= icon('mail') ?></span><h3>Email</h3><strong class="break"><?= e($site['email']) ?></strong><small>We usually reply within one working day</small></a>
+    <div class="ct-cards" data-reveal-group>
+      <a class="ct-card" href="tel:<?= e($site['phone_raw']) ?>" data-reveal-item>
+        <span class="ct-card__icon"><?= icon('phone') ?></span>
+        <span class="ct-card__label">Call us</span>
+        <strong class="ct-card__title"><?= e($site['phone']) ?></strong>
+        <span class="ct-card__meta">Call to book or ask a question</span>
+      </a>
+      <a class="ct-card" href="<?= e(whatsapp_link('Hello, I have a question.')) ?>" target="_blank" rel="noopener" data-reveal-item>
+        <span class="ct-card__icon"><?= icon('whatsapp') ?></span>
+        <span class="ct-card__label">WhatsApp</span>
+        <strong class="ct-card__title">Message the clinic</strong>
+        <span class="ct-card__meta">Replies during clinic hours</span>
+      </a>
+      <div class="ct-card" data-reveal-item>
+        <span class="ct-card__icon"><?= icon('pin') ?></span>
+        <span class="ct-card__label">Visit</span>
+        <strong class="ct-card__title"><?= e($site['address_line']) ?>, <?= e($site['city']) ?></strong>
+        <span class="ct-card__meta"><?= e($site['name']) ?>, Odisha <?= e($site['postcode']) ?></span>
+      </div>
     </div>
-    <div class="contact-grid">
-      <div class="form-card" data-reveal>
+
+    <div class="ct-split">
+      <div class="ct-form" data-reveal>
         <h2>Send us a message</h2>
-        <p>We usually reply within one working day.</p>
         <form data-form novalidate>
           <div class="form-grid">
             <div class="field">
               <label for="c-name">Full name</label>
-              <input id="c-name" name="name" autocomplete="name" required>
+              <input id="c-name" name="name" autocomplete="name" placeholder="Your full name" required>
               <span class="field__error" aria-live="polite"></span>
             </div>
             <div class="field">
               <label for="c-phone">Phone</label>
-              <input id="c-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" pattern="[0-9+ ]{10,15}" data-pattern-msg="Please enter a valid phone number." required>
+              <input id="c-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+91 98765 43210" pattern="[0-9+ ]{10,15}" data-pattern-msg="Please enter a valid phone number." required>
               <span class="field__error" aria-live="polite"></span>
             </div>
             <div class="field">
               <label for="c-email">Email <small>(optional)</small></label>
-              <input id="c-email" name="email" type="email" autocomplete="email">
+              <input id="c-email" name="email" type="email" autocomplete="email" placeholder="you@email.com">
               <span class="field__error" aria-live="polite"></span>
             </div>
             <div class="field">
@@ -62,15 +77,12 @@ require __DIR__ . '/includes/partials/page-hero.php';
             </div>
             <div class="field field--full">
               <label for="c-msg">Message</label>
-              <textarea id="c-msg" name="message" required></textarea>
+              <textarea id="c-msg" name="message" placeholder="Tell us how we can help" required></textarea>
               <span class="field__error" aria-live="polite"></span>
             </div>
-            <label class="check field--full"><input type="checkbox" name="consent" required> I agree to be contacted by the clinic about my message.</label>
           </div>
-          <div class="form-actions">
-            <span class="muted">Please do not share urgent medical problems here.</span>
-            <button class="btn btn-dark" type="submit"><span>Send message</span><span class="btn-dot"><?= icon('arrow-ur') ?></span></button>
-          </div>
+          <button class="btn btn-dark ct-form__submit" type="submit"><span>Send message</span></button>
+          <p class="ct-form__note">By sending, you agree to be contacted by the clinic about your message. Please do not share urgent medical problems here. You can also email <a href="mailto:<?= e($site['email']) ?>"><?= e($site['email']) ?></a>.</p>
         </form>
         <div class="success" data-form-done hidden tabindex="-1">
           <div class="success__icon"><?= icon('check') ?></div>
@@ -79,22 +91,24 @@ require __DIR__ . '/includes/partials/page-hero.php';
         </div>
       </div>
 
-      <aside class="info-card" data-reveal>
-        <h2>Visit the clinic</h2>
-        <div class="info-row"><?= icon('pin') ?><div><small>Address</small><?= e($site['name']) ?>, <?= e($site['address_line'] . ', ' . $site['city'] . ' ' . $site['postcode']) ?></div></div>
-        <div class="info-row"><?= icon('phone') ?><div><small>Phone</small><a href="tel:<?= e($site['phone_raw']) ?>"><?= e($site['phone']) ?></a></div></div>
-        <div class="info-row"><?= icon('whatsapp') ?><div><small>WhatsApp</small><a href="<?= e(whatsapp_link('Hello, I would like to book a consultation.')) ?>" target="_blank" rel="noopener">Chat with the clinic</a></div></div>
-        <div class="info-row"><?= icon('mail') ?><div><small>Email</small><a class="break" href="mailto:<?= e($site['email']) ?>"><?= e($site['email']) ?></a></div></div>
-        <div class="hours">
-          <div><strong><?= icon('clock') ?> Opening hours</strong></div>
-          <?php foreach ($site['hours'] as [$d, $h]): ?><div><span><?= e($d) ?></span><span><?= e($h) ?></span></div><?php endforeach; ?>
+      <div class="ct-side">
+        <div class="ct-map" data-reveal>
+          <iframe title="Map to <?= e($site['name']) ?>" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=<?= e(rawurlencode($site['map_query'])) ?>&output=embed"></iframe>
+          <div class="ct-map__tag">
+            <span class="ct-map__mark"><?= icon('pin') ?></span>
+            <span><strong><?= e($site['name']) ?></strong><small><?= e($site['address_line'] . ', ' . $site['city']) ?></small></span>
+          </div>
         </div>
-        <?= button('Book a visit', url('book'), 'light') ?>
-      </aside>
-    </div>
-
-    <div class="map" data-reveal>
-      <iframe title="Map to <?= e($site['name']) ?>" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=<?= e(rawurlencode($site['map_query'])) ?>&output=embed"></iframe>
+        <div class="ct-hours" data-reveal>
+          <div class="ct-hours__head">
+            <h2>Opening hours</h2>
+            <a class="ct-hours__link" href="https://www.google.com/maps/search/?api=1&amp;query=<?= e(rawurlencode($site['map_query'])) ?>" target="_blank" rel="noopener">Get directions</a>
+          </div>
+          <div class="ct-hours__rows">
+            <?php foreach ($site['hours'] as [$d, $h]): ?><div><span><?= e($d) ?></span><strong><?= e($h) ?></strong></div><?php endforeach; ?>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 </section>

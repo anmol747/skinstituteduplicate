@@ -1742,3 +1742,52 @@ a:hover .ba__photo, .n-case-feature:hover .ba__photo, .case-card:hover .ba__phot
 .n-case h3 a:hover { color: var(--rose-deep); }
 .n-case .n-round:hover { transform: rotate(45deg); }
 .n-case .ba__range { cursor: ew-resize; }
+
+/* ===== Contact page (Nacre contact layout) ===== */
+.section.ct { padding-top: 0; }
+.ct-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin-bottom: 20px; }
+.ct-card { display: flex; flex-direction: column; gap: 16px; padding: 34px; border-radius: 22px; background: var(--cream); border: 1px solid var(--line); box-shadow: var(--card-shadow); color: var(--ink); text-decoration: none; transition: transform .4s var(--ease), box-shadow .4s var(--ease); }
+a.ct-card:hover { transform: translateY(-4px); box-shadow: 0 30px 50px -14px rgba(154, 36, 100, .14), 0 2px 4px rgba(154, 36, 100, .05); }
+.ct-card__icon { width: 56px; height: 56px; margin-bottom: 8px; border-radius: 50%; display: grid; place-items: center; background: var(--blush); color: var(--rose-deep); }
+.ct-card__icon .icon { width: 20px; height: 20px; }
+.ct-card__label { font: 600 12px/1.2 var(--sans); letter-spacing: .1em; text-transform: uppercase; color: var(--rose-deep); }
+.ct-card__title { font-family: var(--serif); font-weight: 400; font-size: 30px; line-height: 1.07; letter-spacing: -.01em; color: var(--ink); }
+.ct-card__meta { font-size: 14px; line-height: 1.55; color: var(--muted); }
+
+.ct-split { display: grid; grid-template-columns: minmax(0, 1.13fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+.ct-form { padding: 36px; border-radius: 22px; background: var(--cream); border: 1px solid var(--line); box-shadow: var(--card-shadow); }
+.ct-form > h2 { font-family: var(--serif); font-weight: 300; font-size: clamp(32px, 1vw + 28px, 44px); line-height: 1.1; letter-spacing: -.02em; margin-bottom: 28px; }
+.ct-form .form-grid { gap: 18px 16px; }
+.ct-form .field textarea { min-height: 120px; }
+.ct-form__submit { width: 100%; min-height: 57px; margin-top: 24px; justify-content: center; padding: 6px 24px; }
+.ct-form__note { margin: 18px 0 0; font-size: 14px; line-height: 1.6; color: var(--muted); }
+.ct-form__note a { color: var(--rose-deep); word-break: break-word; }
+
+.ct-side { display: grid; gap: 20px; }
+.ct-map { position: relative; height: 360px; border-radius: 22px; overflow: hidden; background: var(--sand); border: 1px solid var(--line); box-shadow: var(--card-shadow); }
+.ct-map iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; }
+.ct-map__tag { position: absolute; left: 20px; bottom: 20px; z-index: 2; display: flex; align-items: center; gap: 12px; padding: 10px 18px 10px 10px; border-radius: 16px; background: var(--cream); box-shadow: 0 12px 28px -10px rgba(154, 36, 100, .25); }
+.ct-map__mark { width: 38px; height: 38px; flex: none; border-radius: 10px; display: grid; place-items: center; background: var(--blush); color: var(--rose-deep); }
+.ct-map__mark .icon { width: 18px; height: 18px; }
+.ct-map__tag strong { display: block; font: 600 14px/1.3 var(--sans); color: var(--ink); }
+.ct-map__tag small { display: block; font-size: 12px; color: var(--muted); }
+.ct-hours { padding: 34px; border-radius: 22px; background: var(--cream); border: 1px solid var(--line); box-shadow: var(--card-shadow); }
+.ct-hours__head { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-bottom: 22px; }
+.ct-hours__head h2 { font-family: var(--serif); font-weight: 400; font-size: 30px; line-height: 1.07; letter-spacing: -.01em; }
+.ct-hours__link { font: 600 14px/1.2 var(--sans); color: var(--rose-deep); text-underline-offset: 4px; }
+.ct-hours__rows > div { display: flex; justify-content: space-between; gap: 16px; padding: 18px 0; border-top: 1px solid var(--line); font-size: 15px; }
+.ct-hours__rows > div:last-child { padding-bottom: 0; }
+.ct-hours__rows span { color: var(--muted); }
+.ct-hours__rows strong { font-weight: 600; color: var(--ink); text-align: right; }
+
+@media (max-width: 991px) {
+  .ct-split { grid-template-columns: 1fr; }
+  .ct-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 767px) {
+  .ct-cards { grid-template-columns: 1fr; }
+  .ct-card, .ct-form, .ct-hours { padding: 26px; }
+  .ct-card__title, .ct-hours__head h2 { font-size: 26px; }
+  .ct-map { height: 300px; }
+  .ct-form .form-grid { grid-template-columns: 1fr; }
+}
