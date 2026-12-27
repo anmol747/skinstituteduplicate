@@ -43,7 +43,7 @@ function asset(string $path): string
 /** Image path in /assets/img. */
 function img(string $name): string
 {
-    return url('assets/img/' . $name);
+    return asset('img/' . $name);
 }
 
 /** Absolute URL on the live domain (canonical, Open Graph, schema). */
