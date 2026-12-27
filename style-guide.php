@@ -10,7 +10,7 @@ $hero = ['eyebrow' => 'For developers', 'title' => 'Style', 'title_em' => 'guide
 
 $colors = [
     ['Ivory', '--ivory', '#fff7f1'], ['Cream', '--cream', '#ffffff'], ['Blush', '--blush', '#f5efee'], ['Sand', '--sand', '#f5efee'],
-    ['Rose', '--rose', '#cc7d6d'], ['Rose deep', '--rose-deep', '#8a014b'], ['Cocoa', '--cocoa', '#663130'], ['Muted', '--muted', '#707070'],
+    ['Rose', '--rose', '#cc7d6d'], ['Rose deep', '--rose-deep', '#8a014b'], ['Cocoa', '--cocoa', '#9a2464'], ['Muted', '--muted', '#707070'],
     ['Ink', '--ink', '#000000'], ['Gold', '--gold', '#fcc802'],
 ];
 
