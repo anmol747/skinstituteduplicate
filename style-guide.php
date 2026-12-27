@@ -9,8 +9,9 @@ $page['header'] = 'dark';
 $hero = ['eyebrow' => 'For developers', 'title' => 'Style', 'title_em' => 'guide.', 'lead' => 'The colours, type and building blocks this theme uses. Change colours in assets/css/main.css under "Tokens".', 'crumbs' => [['Style guide', 'style-guide']]];
 
 $colors = [
-    ['Ivory', '--ivory', '#f7f1ea'], ['Cream', '--cream', '#fffdfa'], ['Blush', '--blush', '#f2e2d8'], ['Sand', '--sand', '#e9d9cc'],
-    ['Rose', '--rose', '#c48b79'], ['Rose deep', '--rose-deep', '#8a5444'], ['Cocoa', '--cocoa', '#2b1c17'], ['Muted', '--muted', '#76625a'],
+    ['Ivory', '--ivory', '#fff7f1'], ['Cream', '--cream', '#ffffff'], ['Blush', '--blush', '#f5efee'], ['Sand', '--sand', '#f5efee'],
+    ['Rose', '--rose', '#cc7d6d'], ['Rose deep', '--rose-deep', '#8a014b'], ['Cocoa', '--cocoa', '#663130'], ['Muted', '--muted', '#707070'],
+    ['Ink', '--ink', '#000000'], ['Gold', '--gold', '#fcc802'],
 ];
 
 require __DIR__ . '/includes/partials/head.php';

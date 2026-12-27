@@ -39,7 +39,7 @@ $clinic_schema = [
 <meta name="description" content="<?= e($page['description']) ?>">
 <link rel="canonical" href="<?= e($canonical) ?>">
 <meta name="robots" content="index, follow, max-image-preview:large">
-<meta name="theme-color" content="#2b1c17">
+<meta name="theme-color" content="#663130">
 
 <meta property="og:type" content="<?= e($page['og_type'] ?? 'website') ?>">
 <meta property="og:site_name" content="<?= e($site['name']) ?>">

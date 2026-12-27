@@ -114,7 +114,7 @@ require __DIR__ . '/includes/partials/header.php';
     <div class="td-row"><strong>Course</strong><span><?= e(count($facts) > 1 ? array_values($facts)[1] : 'As advised') ?></span><b>Shared upfront</b><span class="n-round"><?= icon('arrow-ur') ?></span></div>
     <div class="td-row"><strong>Follow-up</strong><span>Progress check and plan review</span><b>Ask the clinic</b><span class="n-round"><?= icon('arrow-ur') ?></span></div>
   </div>
-  <p class="disclaimer" style="color:rgba(255,253,250,.6);margin-top:20px">Times and session numbers are typical ranges. Your own plan may differ after your consultation.</p>
+  <p class="disclaimer" style="color:rgba(255, 255, 255, .6);margin-top:20px">Times and session numbers are typical ranges. Your own plan may differ after your consultation.</p>
 </section>
 
 <section class="n-section">
