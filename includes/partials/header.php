@@ -10,7 +10,7 @@
     </a>
     <nav class="site-nav" aria-label="Main">
       <?php foreach ($nav as $item): ?>
-        <a href="<?= e(url($item['href'])) ?>"<?= is_active($item['href']) ? ' aria-current="page"' : '' ?>><?= e($item['label']) ?></a>
+        <a href="<?= $item['href'] === '#' ? '#' : e(url($item['href'])) ?>"<?= $item['href'] !== '#' && is_active($item['href']) ? ' aria-current="page"' : '' ?>><?= e($item['label']) ?></a>
       <?php endforeach; ?>
     </nav>
     <a class="site-header__phone" href="tel:<?= e($site['phone_raw']) ?>" aria-label="Call the clinic on <?= e($site['phone']) ?>">
@@ -28,7 +28,7 @@
 <div class="mobile-menu" id="mobile-menu" data-menu hidden>
   <nav class="mobile-menu__nav" aria-label="Mobile">
     <?php foreach ($nav as $item): ?>
-      <a href="<?= e(url($item['href'])) ?>"><?= e($item['label']) ?></a>
+      <a href="<?= $item['href'] === '#' ? '#' : e(url($item['href'])) ?>"><?= e($item['label']) ?></a>
     <?php endforeach; ?>
     <a href="<?= e(url('book')) ?>">Book a visit</a>
   </nav>
