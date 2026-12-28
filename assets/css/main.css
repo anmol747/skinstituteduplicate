@@ -2267,3 +2267,7 @@ a:hover .ab-go .n-round { transform: rotate(45deg); }
 /* Patient stories: source line under the reviews */
 .n-reviews .note-line { justify-content: center; flex-wrap: wrap; text-align: center; }
 .n-reviews .note-line a { color: var(--rose-deep); font-weight: 600; text-underline-offset: 3px; }
+/* Patient stories: reviewers' Google profile photos */
+.n-avatar--img { object-fit: cover; background: var(--sand); }
+.n-review-photo__who { display: flex; align-items: center; gap: 8px; }
+.n-review-photo .n-avatar--sm { position: static; inset: auto; width: 26px; height: 26px; border: 1.5px solid rgba(255, 255, 255, .7); }

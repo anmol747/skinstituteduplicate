@@ -333,13 +333,13 @@ $c0 = $cases[0];
         <figure class="n-review" data-reveal-item>
           <div class="n-review__top"><span class="stars"><?= str_repeat(icon('star'), 5) ?></span><span class="tag">Google review</span></div>
           <blockquote>I had a very good experience at this clinic. The doctor listened to my problem patiently, gave proper guidance, and did not prescribe unnecessary tests or medicines. The clinic is clean and well-maintained, and the staff is very supportive. Thank you to the doctor and the entire team.</blockquote>
-          <figcaption class="n-review__author"><span class="n-avatar">BM</span><span><strong>Biswajit Mohanty</strong><small>Google review · Dec 2026</small></span><span class="n-verified"><?= icon('check') ?></span></figcaption>
+          <figcaption class="n-review__author"><img class="n-avatar n-avatar--img" src="<?= e(url('assets/img/reviews/biswajit-mohanty.webp')) ?>" alt="" width="48" height="48" loading="lazy"><span><strong>Biswajit Mohanty</strong><small>Google review · Dec 2026</small></span><span class="n-verified"><?= icon('check') ?></span></figcaption>
         </figure>
         <figure class="n-review n-review--rose" data-reveal-item>
           <?= icon('quote', 'n-review__quote') ?>
           <blockquote class="n-review__big">Nice follow up and sustainable results.</blockquote>
           <span class="glass-pill">Google review</span>
-          <figcaption class="n-review__author n-review__author--light"><span class="n-avatar">RN</span><span><strong>Raman Nanda</strong><small>Google review · Dec 2026</small></span><span class="n-verified"><?= icon('check') ?></span></figcaption>
+          <figcaption class="n-review__author n-review__author--light"><img class="n-avatar n-avatar--img" src="<?= e(url('assets/img/reviews/raman-nanda.webp')) ?>" alt="" width="48" height="48" loading="lazy"><span><strong>Raman Nanda</strong><small>Google review · Dec 2026</small></span><span class="n-verified"><?= icon('check') ?></span></figcaption>
         </figure>
       </div>
       <div class="n-reviews__col">
@@ -348,13 +348,13 @@ $c0 = $cases[0];
           <figcaption class="n-review-photo__glass">
             <span class="stars"><?= str_repeat(icon('star'), 5) ?></span>
             <span>Good service by Skinstitute professionals.</span>
-            <small><strong>Krishna Behera</strong> · Google review</small>
+            <small class="n-review-photo__who"><img class="n-avatar n-avatar--img n-avatar--sm" src="<?= e(url('assets/img/reviews/krishna-behera.webp')) ?>" alt="" width="48" height="48" loading="lazy"><span><strong>Krishna Behera</strong> · Google review</span></small>
           </figcaption>
         </figure>
         <figure class="n-review" data-reveal-item>
           <div class="n-review__top"><span class="stars"><?= str_repeat(icon('star'), 5) ?></span><span class="tag">Google review</span></div>
           <blockquote>Dr. Abhishek is genuinely kind, honest, and practical. There were no unnecessary prescriptions or treatments, just clear explanations and genuine advice. The staff is equally courteous, helpful, and welcoming. A refreshing experience....</blockquote>
-          <figcaption class="n-review__author"><span class="n-avatar">SR</span><span><strong>Saina Roy</strong><small>Google review · Dec 2026</small></span><span class="n-verified"><?= icon('check') ?></span></figcaption>
+          <figcaption class="n-review__author"><img class="n-avatar n-avatar--img" src="<?= e(url('assets/img/reviews/saina-roy.webp')) ?>" alt="" width="48" height="48" loading="lazy"><span><strong>Saina Roy</strong><small>Google review · Dec 2026</small></span><span class="n-verified"><?= icon('check') ?></span></figcaption>
         </figure>
       </div>
       <div class="n-reviews__col">
@@ -366,7 +366,7 @@ $c0 = $cases[0];
         <figure class="n-review" data-reveal-item>
           <div class="n-review__top"><span class="stars"><?= str_repeat(icon('star'), 5) ?></span><span class="tag">Google review</span></div>
           <blockquote>I am suffering from a scar problem. Then I visited Dr. Kumar Abhishek's clinic. The doctor is a very kind and humble person, as is the staff.</blockquote>
-          <figcaption class="n-review__author"><span class="n-avatar">R</span><span><strong>Rakesh</strong><small>Google review · Dec 2026</small></span><span class="n-verified"><?= icon('check') ?></span></figcaption>
+          <figcaption class="n-review__author"><img class="n-avatar n-avatar--img" src="<?= e(url('assets/img/reviews/rakesh.webp')) ?>" alt="" width="48" height="48" loading="lazy"><span><strong>Rakesh</strong><small>Google review · Dec 2026</small></span><span class="n-verified"><?= icon('check') ?></span></figcaption>
         </figure>
       </div>
     </div>
