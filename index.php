@@ -406,7 +406,7 @@ $gallery = [
     ['about/gal-2.webp', 'Patients at the clinic reception', 720, 542],
 ];
 ?>
-<section class="n-section n-exp n-gallery" aria-labelledby="gal-title">
+<section class="n-plate n-exp n-gallery n-galbox" aria-labelledby="gal-title">
   <div class="container">
     <div class="n-head n-head--split">
       <div>
@@ -432,11 +432,6 @@ $gallery = [
     </div>
     <div class="n-gal__more"><?= button('View more', url('gallery'), 'dark') ?></div>
 
-    <div class="n-consult" data-reveal>
-      <span class="n-consult__icon"><?= icon('calendar') ?></span>
-      <div><strong>Consultation fee: <?= e($site['consult_fee']) ?>, effective 1st January 2027.</strong><span>Same care, same commitment.</span></div>
-      <?= button('Book appointment', url('book'), 'dark') ?>
-    </div>
   </div>
 </section>
 

@@ -2272,3 +2272,9 @@ a:hover .ab-go .n-round { transform: rotate(45deg); }
 .n-reviews__col > .n-review--fill { flex: 1 1 auto; }
 /* Patient stories: score with short text and Google reviews button */
 .n-score__text { margin: 2px 0 6px; font-size: 14px; line-height: 1.5; color: var(--muted); max-width: 340px; }
+/* Our Gallery inside a soft box */
+.n-gallery.n-galbox { background: #F5EFEE; padding: 64px 48px; }
+.n-galbox > .container { max-width: none; padding-inline: 0; }
+@media (max-width: 767px) {
+  .n-gallery.n-galbox { padding: 40px 20px; }
+}
