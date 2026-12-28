@@ -358,11 +358,11 @@ $c0 = $cases[0];
         </figure>
       </div>
       <div class="n-reviews__col">
-        <div class="n-review-stat" data-reveal-item>
-          <strong><span data-count="1000">1000</span>+</strong>
-          <p>aesthetic treatments completed at the clinic, with <?= e($site['reviews_count']) ?> patient reviews on Google.</p>
-          <span class="n-bar"><i></i></span>
-        </div>
+        <figure class="n-review n-review--fill" data-reveal-item>
+          <div class="n-review__top"><span class="stars"><?= str_repeat(icon('star'), 5) ?></span><span class="tag">Google review</span></div>
+          <blockquote>I visited this clinic for my facial pimples and acne concerns. The staff were polite and welcoming, and the doctor Dr. Kumar Abhishek listened to my concerns carefully. The consultation was good, and I received helpful advice and guidance for my skin care. Overall, I had a good experience and hope to see positive results. Thank you for your service! ❤️</blockquote>
+          <figcaption class="n-review__author"><img class="n-avatar n-avatar--img" src="<?= e(url('assets/img/reviews/payal-nayak.webp')) ?>" alt="" width="48" height="48" loading="lazy"><span><strong>Payal Nayak</strong><small>Google review · Dec 2026</small></span><span class="n-verified"><?= icon('check') ?></span></figcaption>
+        </figure>
         <figure class="n-review" data-reveal-item>
           <div class="n-review__top"><span class="stars"><?= str_repeat(icon('star'), 5) ?></span><span class="tag">Google review</span></div>
           <blockquote>I am suffering from a scar problem. Then I visited Dr. Kumar Abhishek's clinic. The doctor is a very kind and humble person, as is the staff.</blockquote>

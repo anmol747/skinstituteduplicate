@@ -2271,3 +2271,5 @@ a:hover .ab-go .n-round { transform: rotate(45deg); }
 .n-avatar--img { object-fit: cover; background: var(--sand); }
 .n-review-photo__who { display: flex; align-items: center; gap: 8px; }
 .n-review-photo .n-avatar--sm { position: static; inset: auto; width: 26px; height: 26px; border: 1.5px solid rgba(255, 255, 255, .7); }
+/* Patient stories: review card in place of the 1,000+ box fills its column */
+.n-reviews__col > .n-review--fill { flex: 1 1 auto; }
