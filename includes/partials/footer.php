@@ -41,8 +41,8 @@ if (empty($hide_cta)) {
         <h3>Main Menu</h3>
         <a href="<?= e(url()) ?>">Home</a>
         <a href="<?= e(url('treatments')) ?>">Services</a>
-        <a href="<?= e(url('about#doctor')) ?>">Our Doctor</a>
-        <a href="<?= e(url('about')) ?>">About Us</a>
+        <a href="<?= e(url('about-us#mtd')) ?>">Our Doctor</a>
+        <a href="<?= e(url('about-us')) ?>">About Us</a>
       </div>
       <div>
         <h3>Treatments</h3>

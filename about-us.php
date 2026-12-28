@@ -1,10 +1,10 @@
 <?php
 require __DIR__ . '/includes/bootstrap.php';
 
-$page['title'] = 'About The Skinstitute | Dr Kumar Abhishek, Dermatologist in Bhubaneswar';
+$page['title'] = 'About The Skinstitute, Nayapalli, Bhubaneswar';
 $page['description'] = 'Meet Dr Kumar Abhishek and the clinic. Dermatology, aesthetics, lasers, hair care and dermatosurgery in Nayapalli, Bhubaneswar.';
 $page['header'] = 'dark';
-$page['path'] = 'about';
+$page['path'] = 'about-us/';
 $page['image'] = 'clinic-room.jpg';
 $page['schema'][] = [
     '@context' => 'https://schema.org',
@@ -12,7 +12,7 @@ $page['schema'][] = [
     'name' => $site['doctor'],
     'description' => $site['doctor_bio'],
     'medicalSpecialty' => 'Dermatology',
-    'url' => absolute_url('about#doctor'),
+    'url' => absolute_url('about-us/#mtd'),
     'worksFor' => ['@id' => absolute_url('#clinic')],
 ];
 
@@ -22,7 +22,7 @@ $hero = [
     'title_em' => 'for your skin.',
     'pill' => 'pill-step-consult.jpg',
     'lead' => $site['name'] . ' brings clinical dermatology, aesthetics, lasers, hair care and minor skin surgery under one roof in Nayapalli, Bhubaneswar.',
-    'crumbs' => [['Clinic', 'about']],
+    'crumbs' => [['About Us', 'about-us']],
     'actions' => button('Book a visit', url('book'), 'dark'),
 ];
 
@@ -127,7 +127,7 @@ require __DIR__ . '/includes/partials/page-hero.php';
   </div>
 </section>
 
-<section class="n-section" id="doctor">
+<section class="n-section" id="mtd">
   <div class="container c-doc">
     <div class="c-doc__photo" data-reveal>
       <div class="ph ph--portrait"><?= icon('user') ?><span>Add Dr Kumar Abhishek's photo</span></div>

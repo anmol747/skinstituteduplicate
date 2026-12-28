@@ -32,7 +32,7 @@ require __DIR__ . '/includes/partials/header.php';
         <p class="hero__lead" data-intro="details">Embrace tradition with our holistic skincare services, blending ancient wisdom and modern techniques for radiant, rejuvenated skin.</p>
         <div class="hero__actions" data-intro="actions">
           <?= button('Book appointment', url('book'), 'light') ?>
-          <a class="btn btn-glass" href="<?= e(url('about')) ?>"><span>Know More</span></a>
+          <a class="btn btn-glass" href="<?= e(url('about-us')) ?>"><span>Know More</span></a>
         </div>
       </div>
 
@@ -231,7 +231,7 @@ $c0 = $cases[0];
   </div>
 
   <div class="n-team__grid">
-    <a class="n-team__feature n-team__feature--doctor" href="<?= e(url('about#doctor')) ?>" data-reveal>
+    <a class="n-team__feature n-team__feature--doctor" href="<?= e(url('about-us#mtd')) ?>" data-reveal>
       <img src="<?= e(img('home/team-doctor.webp')) ?>" alt="Dr. Kumar Abhishek at DERMACON, the national conference of the IADVL" loading="lazy" width="600" height="857">
       <span class="n-team__shade" aria-hidden="true"></span>
       <span class="glass-pill glass-pill--dark n-team__status">Founder, Skinstitute</span>
@@ -359,11 +359,11 @@ $c0 = $cases[0];
 $exp_cards = [
     ['Aesthetics', '', '15+', 'Aesthetic treatments', 'HydraFacial, botulinum toxin, dark circle treatment and more aesthetic care.', [['HydraFacial', 'treatments/hydrafacial'], ['Botulinum toxin', 'treatments/botulinum-toxin'], ['Dark circle treatment', 'treatments/dark-circle-treatment']], ['Explore aesthetics', url('treatments?cat=aesthetics')]],
     ['Treatments', 'Doctor led', '1000+', 'Aesthetic treatments completed', 'Treatments planned and done by Dr. Kumar Abhishek at the clinic in Nayapalli.', [['Laser hair removal', 'treatments/laser-hair-removal'], ['Carbon peel', 'treatments/laser-carbon-peel'], ['Acne treatment', 'treatments/acne-treatment']], ['Book appointment', url('book')]],
-    ['Patients', '', '500+', 'Satisfied patients', 'Rated Excellent by patients on Google, based on ' . $site['reviews_count'] . ' reviews.', [['Skin doctor', 'treatments?cat=dermatology'], ['Skin specialist', 'treatments?cat=dermatology'], ['Dermatologist', 'about#doctor']], ['Read testimonials', $site['reviews_url']]],
+    ['Patients', '', '500+', 'Satisfied patients', 'Rated Excellent by patients on Google, based on ' . $site['reviews_count'] . ' reviews.', [['Skin doctor', 'treatments?cat=dermatology'], ['Skin specialist', 'treatments?cat=dermatology'], ['Dermatologist', 'about-us#mtd']], ['Read testimonials', $site['reviews_url']]],
 ];
 $why_cards = [
-    ['Our mission', '', 'Mission', 'To promote and provide clinical, aesthetic and paediatric dermatology and dermatosurgery across Odisha, and take part in research and innovation.', ['Clinical dermatology', 'Aesthetic and paediatric care', 'Research and innovation'], ['About Skinstitute', url('about')]],
-    ['Our vision', 'Odisha', 'Vision', 'To provide high quality skin care in Odisha and become a leader in excellence and research in the region.', ['High quality skin care', 'Excellence', 'Research'], ['Meet the doctor', url('about#doctor')]],
+    ['Our mission', '', 'Mission', 'To promote and provide clinical, aesthetic and paediatric dermatology and dermatosurgery across Odisha, and take part in research and innovation.', ['Clinical dermatology', 'Aesthetic and paediatric care', 'Research and innovation'], ['About Skinstitute', url('about-us')]],
+    ['Our vision', 'Odisha', 'Vision', 'To provide high quality skin care in Odisha and become a leader in excellence and research in the region.', ['High quality skin care', 'Excellence', 'Research'], ['Meet the doctor', url('about-us#mtd')]],
     ['Our values', '', 'Values', 'Three values guide every visit, every plan and every treatment at the clinic.', ['Patients first', 'Professional culture', 'Social activity'], ['Contact us', url('contact')]],
 ];
 ?>

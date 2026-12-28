@@ -66,7 +66,7 @@ $site = [
 $nav = [
     ['label' => 'Treatments', 'href' => 'treatments'],
     ['label' => 'Results',    'href' => 'results'],
-    ['label' => 'Clinic',     'href' => 'about'],
+    ['label' => 'Clinic',     'href' => 'about-us'],
     ['label' => 'Blog',       'href' => 'blog'],
     ['label' => 'Contact',    'href' => 'contact'],
 ];

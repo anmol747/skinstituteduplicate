@@ -26,6 +26,9 @@ DirectoryIndex index.php
   RewriteCond %{REQUEST_FILENAME} !-d
   RewriteRule ^(.+)/$ /$1 [R=301,L]
 
+  # Old address of the About page
+  RewriteRule ^about$ /about-us [R=301,L]
+
   # Pretty addresses
   RewriteRule ^treatments/([a-z0-9-]+)$ treatment.php?slug=$1 [L,QSA]
   RewriteRule ^blog/([a-z0-9-]+)$ article.php?slug=$1 [L,QSA]

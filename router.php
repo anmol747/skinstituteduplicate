@@ -14,6 +14,7 @@ if ($path !== '/' && is_file($file)) { return false; } // serve assets as they a
 
 $path = rtrim($path, '/');
 if ($path === '') { require __DIR__ . '/index.php'; return; }
+if ($path === '/about') { header('Location: /about-us', true, 301); return; }
 if ($path === '/sitemap.xml') { require __DIR__ . '/sitemap.php'; return; }
 if (preg_match('#^/treatments/([a-z0-9-]+)$#', $path, $m)) { $_GET['slug'] = $m[1]; require __DIR__ . '/treatment.php'; return; }
 if (preg_match('#^/blog/([a-z0-9-]+)$#', $path, $m)) { $_GET['slug'] = $m[1]; require __DIR__ . '/article.php'; return; }
