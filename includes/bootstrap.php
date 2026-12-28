@@ -16,22 +16,6 @@ require __DIR__ . '/functions.php';
 require __DIR__ . '/data/treatments.php';
 require __DIR__ . '/data/posts.php';
 require __DIR__ . '/data/faqs.php';
-require __DIR__ . '/google-reviews.php';
-
-// Live Google rating and review count, when the reviews feed is set up.
-$google = google_reviews();
-if ($google && !empty($google['count'])) {
-    $site['reviews_count'] = number_format($google['count']);
-    foreach ($site['stats'] as &$st) {
-        if ($st['label'] === 'Patient reviews') {
-            $st['value'] = $google['count'];
-        }
-    }
-    unset($st);
-}
-if ($google && !empty($google['url'])) {
-    $site['reviews_url'] = $google['url'];
-}
 
 // Test site: tell search engines not to index this page or follow its links.
 if (!empty($site['noindex']) && !headers_sent()) {

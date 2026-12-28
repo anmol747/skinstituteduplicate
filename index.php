@@ -324,75 +324,22 @@ $c0 = $cases[0];
       <a class="n-score" href="<?= e($site['reviews_url']) ?>" target="_blank" rel="noopener">
         <strong><?= e($site['reviews_count']) ?></strong>
         <span class="stars"><?= str_repeat(icon('star'), 5) ?></span>
-        <small><?php if (!empty($google['rating'])): ?><b><?= e(number_format($google['rating'], 1)) ?></b> average · <?php endif; ?>patient reviews on Google</small>
+        <small>patient reviews on Google</small>
       </a>
     </div>
 
-    <?php
-    $rv = $google['reviews'] ?? [];
-    $more_url = $site['reviews_url'];
-    $review_author = function (array $r, bool $light = false): string {
-        $avatar = $r['photo'] !== ''
-            ? '<img class="n-avatar n-avatar--img" src="' . e($r['photo']) . '" alt="" width="48" height="48" loading="lazy" referrerpolicy="no-referrer">'
-            : '<span class="n-avatar">' . e(review_initials($r['name'])) . '</span>';
-        $name = $r['author'] !== ''
-            ? '<a href="' . e($r['author']) . '" target="_blank" rel="noopener nofollow">' . e($r['name']) . '</a>'
-            : e($r['name']);
-        return '<figcaption class="n-review__author' . ($light ? ' n-review__author--light' : '') . '">' . $avatar
-            . '<span><strong>' . $name . '</strong><small>' . e($r['when'] !== '' ? $r['when'] : 'Google review') . '</small></span>'
-            . '<span class="n-verified" title="Google review">' . icon('check') . '</span></figcaption>';
-    };
-    $review_more = function (array $r) use ($more_url): string {
-        $href = $r['link'] !== '' ? $r['link'] : $more_url;
-        return mb_strlen($r['text']) > 200 ? '<a class="n-review__more" href="' . e($href) . '" target="_blank" rel="noopener">Read full review on Google</a>' : '';
-    };
-    $review_card = function (array $r) use ($review_author, $review_more): string {
-        return '<figure class="n-review" data-reveal-item><div class="n-review__top"><span class="stars" aria-label="' . $r['rating'] . ' out of 5 stars">' . str_repeat(icon('star'), $r['rating']) . '</span><span class="tag">Google review</span></div>'
-            . '<blockquote class="n-review__text">' . e($r['text']) . '</blockquote>' . $review_more($r) . $review_author($r) . '</figure>';
-    };
-    ?>
-    <?php if ($rv): ?>
     <div class="n-reviews__grid" data-reveal-group>
       <div class="n-reviews__col">
-        <?= $review_card($rv[0]) ?>
-        <?php if (isset($rv[1])): $r = $rv[1]; ?>
-          <figure class="n-review n-review--rose" data-reveal-item>
-            <?= icon('quote', 'n-review__quote') ?>
-            <blockquote class="n-review__big n-review__text n-review__text--big"><?= e($r['text']) ?></blockquote>
-            <span class="glass-pill"><?= str_repeat('★', $r['rating']) ?> Google review</span>
-            <?= $review_author($r, true) ?>
-          </figure>
-        <?php endif; ?>
-      </div>
-      <div class="n-reviews__col">
-        <figure class="n-review-photo" data-reveal-item>
-          <img src="<?= e(img('treat-calm.jpg')) ?>" alt="Patient with calm, even skin" loading="lazy" width="1400" height="1400">
-          <?php if (isset($rv[2])): $r = $rv[2]; ?>
-            <figcaption class="n-review-photo__glass">
-              <span class="stars" aria-label="<?= $r['rating'] ?> out of 5 stars"><?= str_repeat(icon('star'), $r['rating']) ?></span>
-              <span class="n-review__text n-review__text--short"><?= e($r['text']) ?></span>
-              <small><strong><?= e($r['name']) ?></strong> · <?= e($r['when'] !== '' ? $r['when'] : 'Google review') ?></small>
-            </figcaption>
-          <?php endif; ?>
+        <figure class="n-review" data-reveal-item>
+          <div class="n-review__top"><span class="stars"><?= str_repeat(icon('star'), 5) ?></span><span class="tag">Treatment</span></div>
+          <blockquote>Paste a real patient review here, in the patient's own words. Keep it to two or three lines.</blockquote>
+          <figcaption class="n-review__author"><span class="n-avatar">AB</span><span><strong>Patient name</strong><small>Area, Bhubaneswar</small></span><span class="n-verified"><?= icon('check') ?></span></figcaption>
         </figure>
-        <?php if (isset($rv[3])) echo $review_card($rv[3]); ?>
-      </div>
-      <div class="n-reviews__col">
-        <div class="n-review-stat" data-reveal-item>
-          <strong><span data-count="1000">1000</span>+</strong>
-          <p>aesthetic treatments completed at the clinic, with <?= e($site['reviews_count']) ?> patient reviews on Google.</p>
-          <span class="n-bar"><i></i></span>
-        </div>
-        <?php if (isset($rv[4])) echo $review_card($rv[4]); ?>
-      </div>
-    </div>
-    <?php else: ?>
-    <div class="n-reviews__grid" data-reveal-group>
-      <div class="n-reviews__col">
         <figure class="n-review n-review--rose" data-reveal-item>
           <?= icon('quote', 'n-review__quote') ?>
-          <blockquote class="n-review__big">Read what our patients say about their care at Skinstitute.</blockquote>
-          <?= button('Read reviews on Google', $site['reviews_url'], 'light', ' target="_blank" rel="noopener"') ?>
+          <blockquote class="n-review__big">Paste a short, real patient quote here.</blockquote>
+          <span class="glass-pill">Treatment</span>
+          <figcaption class="n-review__author n-review__author--light"><span class="n-avatar">AB</span><span><strong>Patient name</strong><small>Area, Bhubaneswar</small></span><span class="n-verified"><?= icon('check') ?></span></figcaption>
         </figure>
       </div>
       <div class="n-reviews__col">
@@ -400,8 +347,14 @@ $c0 = $cases[0];
           <img src="<?= e(img('treat-calm.jpg')) ?>" alt="Patient with calm, even skin" loading="lazy" width="1400" height="1400">
           <figcaption class="n-review-photo__glass">
             <span class="stars"><?= str_repeat(icon('star'), 5) ?></span>
-            <span><?= e($site['reviews_count']) ?> patient reviews on Google</span>
+            <span>Add a one-line patient review.</span>
+            <small><strong>Patient name</strong> · Treatment</small>
           </figcaption>
+        </figure>
+        <figure class="n-review" data-reveal-item>
+          <div class="n-review__top"><span class="stars"><?= str_repeat(icon('star'), 5) ?></span><span class="tag">Treatment</span></div>
+          <blockquote>Paste a real patient review here, in the patient's own words. Keep it to two or three lines.</blockquote>
+          <figcaption class="n-review__author"><span class="n-avatar">AB</span><span><strong>Patient name</strong><small>Area, Bhubaneswar</small></span><span class="n-verified"><?= icon('check') ?></span></figcaption>
         </figure>
       </div>
       <div class="n-reviews__col">
@@ -410,9 +363,13 @@ $c0 = $cases[0];
           <p>aesthetic treatments completed at the clinic, with <?= e($site['reviews_count']) ?> patient reviews on Google.</p>
           <span class="n-bar"><i></i></span>
         </div>
+        <figure class="n-review" data-reveal-item>
+          <div class="n-review__top"><span class="stars"><?= str_repeat(icon('star'), 5) ?></span><span class="tag">Treatment</span></div>
+          <blockquote>Paste a real patient review here, in the patient's own words. Keep it to two or three lines.</blockquote>
+          <figcaption class="n-review__author"><span class="n-avatar">AB</span><span><strong>Patient name</strong><small>Area, Bhubaneswar</small></span><span class="n-verified"><?= icon('check') ?></span></figcaption>
+        </figure>
       </div>
     </div>
-    <?php endif; ?>
 
     <div class="n-platforms n-platforms--hl">
       <span class="n-platforms__label">Find us on</span>
@@ -432,7 +389,7 @@ $c0 = $cases[0];
         <?= icon('arrow-ur', 'n-platform__arrow') ?>
       </a>
     </div>
-    <?php if (!empty($google['reviews'])): ?><p class="n-reviews__source">Reviews from <span class="n-pasf__google" aria-label="Google"><span class="g-b">G</span><span class="g-r">o</span><span class="g-y">o</span><span class="g-b">g</span><span class="g-g">l</span><span class="g-r">e</span></span></p><?php endif; ?>
+    <p class="note-line"><?= icon('shield') ?>Placeholder reviews. Copy real reviews with the patient's permission, or embed your Google reviews.</p>
   </div>
 </section>
 
