@@ -2264,9 +2264,6 @@ a:hover .ab-go .n-round { transform: rotate(45deg); }
 .n-process + .n-results, .n-section.n-results { padding-top: 0; }
 /* Less space between the hero and About Skinstitute */
 .n-section.n-about { padding-top: clamp(56px, 7.5vw, 108px); }
-/* Patient stories: source line under the reviews */
-.n-reviews .note-line { justify-content: center; flex-wrap: wrap; text-align: center; }
-.n-reviews .note-line a { color: var(--rose-deep); font-weight: 600; text-underline-offset: 3px; }
 /* Patient stories: reviewers' Google profile photos */
 .n-avatar--img { object-fit: cover; background: var(--sand); }
 .n-review-photo__who { display: flex; align-items: center; gap: 8px; }

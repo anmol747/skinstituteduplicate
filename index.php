@@ -390,7 +390,6 @@ $c0 = $cases[0];
         <?= icon('arrow-ur', 'n-platform__arrow') ?>
       </a>
     </div>
-    <p class="note-line"><?= icon('star') ?>Real reviews from the clinic's Google Business Profile. <a href="<?= e($site['reviews_url']) ?>" target="_blank" rel="noopener">Read all <?= e($site['reviews_count']) ?> reviews on Google</a></p>
   </div>
 </section>
 
