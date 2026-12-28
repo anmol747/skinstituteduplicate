@@ -485,6 +485,10 @@ $kw = [
       <div class="n-faq__side">
         <?= eyebrow('Skin doctor in Bhubaneswar') ?>
         <h2 id="why-title" class="display" data-split>Why choose a <em>dermatologist</em> in Bhubaneswar?</h2>
+        <div class="n-why__end n-why__end--side" data-reveal>
+          <p>Trust your skin to the experts. Book your consultation with Bhubaneswar’s leading dermatologist today.</p>
+          <?= button('Book appointment', url('book'), 'dark') ?>
+        </div>
       </div>
 
       <div class="n-why__card" data-reveal>
@@ -500,10 +504,6 @@ $kw = [
           ] as [$t, $d]): ?>
             <div class="n-why__col"><strong><?= e($t) ?></strong><p><?= e($d) ?></p></div>
           <?php endforeach; ?>
-        </div>
-        <div class="n-why__end">
-          <p>Trust your skin to the experts. Book your consultation with Bhubaneswar’s leading dermatologist today.</p>
-          <?= button('Book appointment', url('book'), 'dark') ?>
         </div>
       </div>
     </div>

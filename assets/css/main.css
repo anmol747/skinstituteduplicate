@@ -2184,3 +2184,9 @@ a:hover .ab-go .n-round { transform: rotate(45deg); }
 /* People Also Search For: label and keyword chips centred */
 .n-pasf__label { text-align: center; }
 .n-pasf__chips { justify-content: center; }
+/* Skin doctor in Bhubaneswar: booking line under the heading on the left */
+.n-why__end--side { flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 20px; margin-top: 12px; padding-top: 0; border-top: 0; max-width: 420px; }
+.n-why__end--side p { flex: none; font-size: 18px; line-height: 1.6; color: var(--ink); }
+.n-why__card .n-why__compare:last-child { margin-bottom: 0; }
+@media (max-width: 991px) { .n-why__end--side { max-width: 560px; margin-bottom: 8px; } }
+@media (max-width: 479px) { .n-why__end--side { align-items: stretch; } .n-why__end--side p { font-size: 16px; } }
