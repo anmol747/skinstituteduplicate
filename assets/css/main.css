@@ -2259,3 +2259,4 @@ a:hover .ab-go .n-round { transform: rotate(45deg); }
 @media (max-width: 767px) { .n-blogbox .n-blogbox__title { font-size: clamp(22px, 6.6vw, 40px); } }
 /* Less space between Patient stories and Our Gallery */
 .n-gallery { padding-top: clamp(32px, 3.4vw, 48px); }
+.n-gallery { padding-top: 0; padding-bottom: 0; }
