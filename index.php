@@ -4,6 +4,11 @@ require __DIR__ . '/includes/bootstrap.php';
 $page['title'] = 'The Skinstitute | Dermatologist in Bhubaneswar | Dr Kumar Abhishek';
 $page['body_class'] = 'page-home';
 $page['preload'] = 'hero.jpg';
+$page['schema'][] = [
+    '@context' => 'https://schema.org',
+    '@type' => 'FAQPage',
+    'mainEntity' => array_map(fn ($f) => ['@type' => 'Question', 'name' => $f[0], 'acceptedAnswer' => ['@type' => 'Answer', 'text' => $f[1]]], $faqs),
+];
 $steps = [
     ['Consult', 'A one to one consultation with Dr. Kumar Abhishek to understand your skin, hair or nail concern.', 'home/av-doctor.webp', '₹600 consultation'],
     ['Diagnose', 'A careful examination, with dermoscopy where it helps, and a clear written plan.', 'home/av-diagnose.webp', 'Dermoscopy'],
@@ -480,14 +485,6 @@ $kw = [
       <div class="n-faq__side">
         <?= eyebrow('Skin doctor in Bhubaneswar') ?>
         <h2 id="why-title" class="display" data-split>Why choose a <em>dermatologist</em> in Bhubaneswar?</h2>
-        <div class="n-faq__card" data-reveal>
-          <div class="n-faq__faces">
-            <?php foreach (['fav-1', 'fav-2', 'fav-3', 'fav-4'] as $f): ?><img src="<?= e(img('home/' . $f . '.webp')) ?>" alt="" loading="lazy" width="80" height="80"><?php endforeach; ?>
-          </div>
-          <h3>Still unsure?</h3>
-          <p>Talk to our team on <a href="tel:<?= e($site['phone_raw']) ?>"><?= e($site['phone']) ?></a>, or send us a message on WhatsApp.</p>
-          <?= button('Chat on WhatsApp', whatsapp_link('Hi'), 'light', ' target="_blank" rel="noopener"') ?>
-        </div>
       </div>
 
       <div class="n-why__card" data-reveal>
@@ -520,6 +517,32 @@ $kw = [
       <div class="n-pasf__chips">
         <?php foreach ($kw as [$t, $h]): ?><a href="<?= e(url($h)) ?>" data-kw-item><?= e($t) ?></a><?php endforeach; ?>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= GOOD TO KNOW ================= -->
+<section class="n-section n-faq" aria-labelledby="faq-title">
+  <div class="container n-faq__grid">
+    <div class="n-faq__side">
+      <?= eyebrow('Good to know') ?>
+      <h2 id="faq-title" class="display" data-split><span class="n-line">Questions,</span><span class="n-line"><em>answered.</em></span></h2>
+      <div class="n-faq__card" data-reveal>
+        <div class="n-faq__faces">
+          <?php foreach (['fav-1', 'fav-2', 'fav-3', 'fav-4'] as $f): ?><img src="<?= e(img('home/' . $f . '.webp')) ?>" alt="" loading="lazy" width="80" height="80"><?php endforeach; ?>
+        </div>
+        <h3>Still unsure?</h3>
+        <p>Talk to our team on <a href="tel:<?= e($site['phone_raw']) ?>"><?= e($site['phone']) ?></a>, or send us a message on WhatsApp.</p>
+        <?= button('Chat on WhatsApp', whatsapp_link('Hi'), 'light', ' target="_blank" rel="noopener"') ?>
+      </div>
+    </div>
+    <div class="n-faq__list" data-accordion>
+      <?php foreach ($faqs as $i => [$q, $a]): ?>
+        <div class="accordion__item n-faq__item<?= $i === 0 ? ' is-open' : '' ?>">
+          <h3><button class="accordion__btn" type="button" aria-expanded="<?= $i === 0 ? 'true' : 'false' ?>" aria-controls="faq-<?= $i ?>" id="faq-q-<?= $i ?>"><?= e($q) ?><span class="accordion__icon"><?= icon('plus') ?></span></button></h3>
+          <div class="accordion__panel" id="faq-<?= $i ?>" role="region" aria-labelledby="faq-q-<?= $i ?>"><div><p><?= e($a) ?></p></div></div>
+        </div>
+      <?php endforeach; ?>
     </div>
   </div>
 </section>
