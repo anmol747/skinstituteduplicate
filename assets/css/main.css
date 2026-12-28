@@ -2262,3 +2262,5 @@ a:hover .ab-go .n-round { transform: rotate(45deg); }
 .n-gallery { padding-top: 0; padding-bottom: 0; }
 /* Less space between Our Process and the before and after section */
 .n-process + .n-results, .n-section.n-results { padding-top: 0; }
+/* Less space between the hero and About Skinstitute */
+.n-section.n-about { padding-top: clamp(56px, 7.5vw, 108px); }
