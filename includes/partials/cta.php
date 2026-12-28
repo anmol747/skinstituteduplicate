@@ -17,7 +17,7 @@ $cta = array_merge([
   <div class="n-cta__body">
     <?= eyebrow($cta['eyebrow'], 'eyebrow--glass') ?>
     <h2 id="cta-title" class="display" data-split><span class="n-line"><?= e($cta['line1']) ?></span><span class="n-line"><?= heading_pill($cta['pill']) ?> <em><?= e($cta['line2']) ?></em></span></h2>
-    <form class="n-cta__form" data-demo-form novalidate>
+    <form class="n-cta__form<?= mb_strlen($cta['button']) > 14 ? ' n-cta__form--stack' : '' ?>" data-demo-form novalidate>
       <label class="sr-only" for="cta-phone">Phone number</label>
       <input id="cta-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="Your phone number" required>
       <button class="btn btn-dark" type="submit"><span><?= e($cta['button']) ?></span><span class="btn-dot"><?= icon('arrow-ur') ?></span></button>
