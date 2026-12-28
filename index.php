@@ -490,6 +490,31 @@ $kw = [
   </div>
 </section>
 
+<!-- ================= BLOG ================= -->
+<?php $home_posts = array_slice($posts, 0, 3); ?>
+<section class="n-plate n-treat n-blogbox" aria-labelledby="home-blog-title">
+  <svg class="n-treat__deco n-treat__deco--a" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="99" fill="none" stroke="currentColor"/></svg>
+  <svg class="n-treat__deco n-treat__deco--b" viewBox="0 0 400 400" aria-hidden="true"><circle cx="200" cy="200" r="199" fill="none" stroke="currentColor"/><circle cx="200" cy="200" r="150" fill="none" stroke="currentColor"/></svg>
+  <div class="n-treat__head">
+    <div>
+      <?= eyebrow('Blog', 'eyebrow--glass') ?>
+      <h2 id="home-blog-title" class="n-treat__title"><span class="n-line">Advice for</span><span class="n-line"><em>healthier skin.</em></span></h2>
+    </div>
+    <?= button('View more', url('blog'), 'light') ?>
+  </div>
+  <div class="post-grid n-blogbox__grid">
+    <?php foreach ($home_posts as $p): ?>
+      <a class="post-card" href="<?= e(url('blog/' . $p['slug'])) ?>">
+        <div class="post-card__img"><img src="<?= e(img($p['image'])) ?>" alt="" loading="lazy" width="1200" height="800"></div>
+        <div class="post-meta"><span><?= e($p['cat']) ?></span><span>·</span><span><?= (int) $p['read'] ?> min read</span></div>
+        <h3><?= e($p['title']) ?></h3>
+        <div class="n-blogbox__foot"><span><?= e(date('j M Y', strtotime($p['date']))) ?></span><span class="link-arrow">Read more <?= icon('arrow') ?></span></div>
+      </a>
+    <?php endforeach; ?>
+  </div>
+  <div class="n-blogbox__more"><?= button('View more', url('blog'), 'light') ?></div>
+</section>
+
 <!-- ================= FAQS ================= -->
 <section class="n-section n-faq" aria-labelledby="faq-title">
   <div class="container">
