@@ -223,8 +223,6 @@ h3 { font-family: var(--serif); font-weight: 300; font-size: var(--fs-h3); line-
 
 .site-nav { display: flex; gap: 4px; }
 .site-nav a { position: relative; padding: 10px 14px; text-decoration: none; font-weight: 500; font-size: .95rem; border-radius: var(--pill); transition: background .3s; }
-.site-nav a:hover { background: rgba(255, 255, 255, .14); }
-.site-header.is-scrolled .site-nav a:hover, .site-header[data-tone="dark"] .site-nav a:hover { background: rgba(154, 36, 100, .06); }
 .site-nav a[aria-current="page"]::after { content: ""; position: absolute; left: 50%; bottom: 4px; width: 5px; height: 5px; margin-left: -2.5px; border-radius: 50%; background: var(--rose); }
 
 .menu-toggle { display: none; width: 48px; height: 48px; border-radius: 50%; border: 0; background: var(--cream); color: var(--ink); place-items: center; }
