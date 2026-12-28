@@ -275,76 +275,82 @@ $c0 = $cases[0];
 </section>
 
 <!-- ================= REVIEWS ================= -->
-<?php
-$stars = '<span class="stars">' . str_repeat(icon('star'), 5) . '</span>';
-$review = function (string $text, string $ini, string $name) use ($stars): string {
-    return '<figure class="n-review" data-reveal-item>'
-        . '<div class="n-review__top">' . $stars . '<span class="tag">Google review</span></div>'
-        . '<blockquote>' . e($text) . '</blockquote>'
-        . '<figcaption class="n-review__author"><span class="n-avatar">' . e($ini) . '</span><span><strong>' . e($name) . '</strong><small>Patient</small></span><span class="n-verified">' . icon('check') . '</span></figcaption>'
-        . '</figure>';
-};
-?>
 <section class="n-section n-reviews" aria-labelledby="reviews-title">
   <div class="container">
     <div class="n-head n-head--split">
       <div>
-        <?= eyebrow('What People Say') ?>
-        <h2 id="reviews-title" class="display" data-split><span class="n-line">Kind words from</span><span class="n-line"><?= heading_pill('home/pill-care.webp') ?> <em>our patients.</em></span></h2>
+        <?= eyebrow('Patient stories') ?>
+        <h2 id="reviews-title" class="display" data-split><span class="n-line">Kind words from</span><span class="n-line"><?= heading_pill('pill-about-glow.jpg') ?> <em>our patients.</em></span></h2>
       </div>
       <a class="n-score" href="<?= e($site['reviews_url']) ?>" target="_blank" rel="noopener">
-        <strong><span data-count="1554">1,554</span></strong>
-        <?= $stars ?>
-        <small>Excellent · Based on <?= e($site['reviews_count']) ?> reviews</small>
+        <strong><?= e($site['reviews_count']) ?></strong>
+        <span class="stars"><?= str_repeat(icon('star'), 5) ?></span>
+        <small>patient reviews on Google</small>
       </a>
     </div>
 
     <div class="n-reviews__grid" data-reveal-group>
       <div class="n-reviews__col">
-        <?= $review("Always a great experience, doctor only recommends what's absolutely needed, never more. Trust them!", 'S', 'Shruti') ?>
+        <figure class="n-review" data-reveal-item>
+          <div class="n-review__top"><span class="stars"><?= str_repeat(icon('star'), 5) ?></span><span class="tag">Treatment</span></div>
+          <blockquote>Paste a real patient review here, in the patient's own words. Keep it to two or three lines.</blockquote>
+          <figcaption class="n-review__author"><span class="n-avatar">AB</span><span><strong>Patient name</strong><small>Area, Bhubaneswar</small></span><span class="n-verified"><?= icon('check') ?></span></figcaption>
+        </figure>
         <figure class="n-review n-review--rose" data-reveal-item>
           <?= icon('quote', 'n-review__quote') ?>
-          <blockquote class="n-review__long" id="review-long" data-clamp>Dr Kukar Abhishek 🙏🏻. Respect him. I went with my son 2 months back with his extreme skin infection and the medicine he prescribed just magically cured him within a week. Yesterday I went to him again for myself with exzema and scabies. Within 24 hours I'm feeling so relaxed as if nothing happened. His diagnosis is superb. Very cooperative and helping staff members. will give you detailed medicine routine which you can't forget even if you wish to</blockquote>
-          <button class="n-review__more" type="button" aria-expanded="false" aria-controls="review-long" data-clamp-btn>Read more</button>
-          <span class="glass-pill">Google review</span>
-          <figcaption class="n-review__author n-review__author--light"><span class="n-avatar">SB</span><span><strong>Saikat Bhattacharya</strong><small>Patient</small></span><span class="n-verified"><?= icon('check') ?></span></figcaption>
+          <blockquote class="n-review__big">Paste a short, real patient quote here.</blockquote>
+          <span class="glass-pill">Treatment</span>
+          <figcaption class="n-review__author n-review__author--light"><span class="n-avatar">AB</span><span><strong>Patient name</strong><small>Area, Bhubaneswar</small></span><span class="n-verified"><?= icon('check') ?></span></figcaption>
         </figure>
       </div>
       <div class="n-reviews__col">
         <figure class="n-review-photo" data-reveal-item>
-          <img src="<?= e(img('home/review-photo.webp')) ?>" alt="Patient on a pink background" loading="lazy" width="620" height="560">
+          <img src="<?= e(img('treat-calm.jpg')) ?>" alt="Patient with calm, even skin" loading="lazy" width="1400" height="1400">
           <figcaption class="n-review-photo__glass">
-            <?= $stars ?>
-            <span>Best dermatologist in bhubaneswar</span>
-            <small><strong>Rakesh Nayak</strong> · Google review</small>
+            <span class="stars"><?= str_repeat(icon('star'), 5) ?></span>
+            <span>Add a one-line patient review.</span>
+            <small><strong>Patient name</strong> · Treatment</small>
           </figcaption>
         </figure>
-        <?= $review('Very good service', 'SG', 'Sasmita Gantayat') ?>
+        <figure class="n-review" data-reveal-item>
+          <div class="n-review__top"><span class="stars"><?= str_repeat(icon('star'), 5) ?></span><span class="tag">Treatment</span></div>
+          <blockquote>Paste a real patient review here, in the patient's own words. Keep it to two or three lines.</blockquote>
+          <figcaption class="n-review__author"><span class="n-avatar">AB</span><span><strong>Patient name</strong><small>Area, Bhubaneswar</small></span><span class="n-verified"><?= icon('check') ?></span></figcaption>
+        </figure>
       </div>
       <div class="n-reviews__col">
         <div class="n-review-stat" data-reveal-item>
-          <strong><span data-count="20">20</span>K+</strong>
-          <p>patients have trusted Skinstitute with their skin, hair and nails.</p>
+          <strong><span data-count="1000">1000</span>+</strong>
+          <p>aesthetic treatments completed at the clinic, with <?= e($site['reviews_count']) ?> patient reviews on Google.</p>
           <span class="n-bar"><i></i></span>
         </div>
-        <?= $review('Good Doctor', 'AB', 'ajit behera') ?>
-        <?= $review('Extent', 'JS', 'Jagabandhu sahoo') ?>
+        <figure class="n-review" data-reveal-item>
+          <div class="n-review__top"><span class="stars"><?= str_repeat(icon('star'), 5) ?></span><span class="tag">Treatment</span></div>
+          <blockquote>Paste a real patient review here, in the patient's own words. Keep it to two or three lines.</blockquote>
+          <figcaption class="n-review__author"><span class="n-avatar">AB</span><span><strong>Patient name</strong><small>Area, Bhubaneswar</small></span><span class="n-verified"><?= icon('check') ?></span></figcaption>
+        </figure>
       </div>
     </div>
 
-    <div class="n-platforms n-rated">
-      <span class="n-platforms__label">Rated on</span>
+    <div class="n-platforms">
+      <span class="n-platforms__label">Find us on</span>
       <a class="n-platform" href="<?= e($site['reviews_url']) ?>" target="_blank" rel="noopener">
         <strong>Google</strong><i aria-hidden="true"></i>
-        <span><b>Excellent <?= $stars ?></b><small><?= e($site['reviews_count']) ?> reviews</small></span>
+        <span><b><?= e($site['reviews_count']) ?></b><small>patient reviews</small></span>
         <?= icon('arrow-ur', 'n-platform__arrow') ?>
       </a>
-      <span class="n-platforms__label">More reviews</span>
-      <a class="n-platform n-platform--link" href="<?= e($site['reviews_url']) ?>" target="_blank" rel="noopener">
-        <span><b>Read all testimonials</b></span>
+      <a class="n-platform" href="<?= e($site['social']['Instagram']) ?>" target="_blank" rel="noopener">
+        <strong>Instagram</strong><i aria-hidden="true"></i>
+        <span><b>Skin tips</b><small>and clinic updates</small></span>
+        <?= icon('arrow-ur', 'n-platform__arrow') ?>
+      </a>
+      <a class="n-platform" href="<?= e($site['social']['YouTube']) ?>" target="_blank" rel="noopener">
+        <strong>YouTube</strong><i aria-hidden="true"></i>
+        <span><b>Videos</b><small>treatment explainers</small></span>
         <?= icon('arrow-ur', 'n-platform__arrow') ?>
       </a>
     </div>
+    <p class="note-line"><?= icon('shield') ?>Placeholder reviews. Copy real reviews with the patient's permission, or embed your Google reviews.</p>
   </div>
 </section>
 
@@ -492,8 +498,6 @@ $cta = [
     'line2'   => 'calmer skin?',
     'button'  => 'Book appointment',
     'note'    => 'Nayapalli, Bhubaneswar-751015 · ' . $site['phone'],
-    'photo'   => 'home/cta-photo.webp',
-    'alt'     => 'Patient with calm, clear skin',
 ];
 require __DIR__ . '/includes/partials/footer.php';
 ?>

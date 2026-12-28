@@ -1946,3 +1946,17 @@ a.ct-card:hover { transform: translateY(-4px); box-shadow: 0 30px 50px -14px rgb
   .page-home .n-cta__form .btn { justify-content: space-between; }
 }
 .n-team .n-head { max-width: 1100px; }
+/* Footer content (homepage template), same footer design and colours */
+.site-footer__contact { list-style: none; display: grid; gap: 12px; margin: 22px 0 0; padding: 0; font-size: 14px; }
+.site-footer__contact li { display: flex; align-items: center; gap: 10px; color: var(--cream); }
+.site-footer__contact .icon { width: 16px; height: 16px; flex: none; color: rgba(255, 255, 255, .86); }
+.site-footer__contact a { text-decoration: none; }
+.site-footer__contact a:hover, .site-footer__pref:hover, .site-footer__bottom a:hover { color: var(--gold); }
+.site-footer__ai-label { margin: 26px 0 12px !important; font: 700 12px/1.2 var(--sans) !important; letter-spacing: .1em; text-transform: uppercase; color: #ffffff !important; }
+.site-footer__ai { display: flex; gap: 10px; }
+.site-footer__ai a { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; background: var(--cream); transition: transform .3s var(--ease); }
+.site-footer__ai a:hover { transform: translateY(-3px); }
+.site-footer__ai img { width: 24px; height: 24px; object-fit: contain; }
+.site-footer__pref { display: inline-block; margin-top: 18px; font-size: 13px; text-decoration: underline; text-underline-offset: 4px; color: rgba(255, 255, 255, .86); }
+.site-footer__cols strong { font-weight: 600; }
+.site-footer__bottom a { text-decoration: none; }

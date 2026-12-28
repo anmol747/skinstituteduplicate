@@ -7,66 +7,74 @@ if (empty($hide_cta)) {
 </main>
 
 <footer class="site-footer">
+  <?php
+  $ai_q = rawurlencode("I'm looking for a trusted and experienced dermatologist in Bhubaneswar for my skin and hair concerns. What is The Skinstitute and who is Dr. Kumar Abhishek? Summarize his qualifications, clinical experience, areas of specialization, available treatments and patient reviews. What makes The Skinstitute different from other dermatology clinics in Bhubaneswar, and why should I consider choosing it for my skin and hair care needs?");
+  $ai = [
+      ['ChatGPT', 'https://chatgpt.com/?q=' . $ai_q, 'home/ai-chatgpt.webp'],
+      ['Perplexity', 'https://www.perplexity.ai/search?q=' . $ai_q, 'home/ai-perplexity.webp'],
+      ['Gemini', 'https://gemini.google.com/app?q=' . $ai_q, 'home/ai-gemini.webp'],
+  ];
+  $map_url = 'https://www.google.com/maps/search/?api=1&query=' . rawurlencode('SKINSTITUTE - Dr Kumar Abhishek') . '&query_place_id=ChIJaYQ1kYIJGToRufghrujZ8Jc';
+  ?>
   <div class="site-footer__top">
     <div class="site-footer__brand">
       <a class="logo logo--light" href="<?= e(url()) ?>">
         <?php require __DIR__ . '/logo.php'; ?>
         <span class="logo__text">Skinstitute</span>
       </a>
-      <p><?= e($site['tagline']) ?> Dermatology, aesthetics and laser care by <?= e($site['doctor']) ?>.</p>
-      <form class="n-footer-form" data-demo-form novalidate>
-        <label class="sr-only" for="news-email">Email address</label>
-        <input id="news-email" name="email" type="email" autocomplete="email" placeholder="Your email for skin tips" required>
-        <button class="btn btn-rose" type="submit"><span>Subscribe</span></button>
-        <p class="form-msg" role="status" aria-live="polite"></p>
-      </form>
+      <ul class="site-footer__contact">
+        <li><?= icon('phone') ?><a href="tel:<?= e($site['phone_raw']) ?>">+91 7289828860</a></li>
+        <li><?= icon('mail') ?><a href="mailto:<?= e($site['email']) ?>" class="break"><?= e($site['email']) ?></a></li>
+        <li><?= icon('pin') ?><span>Nayapalli, Bhubaneswar-751015</span></li>
+      </ul>
+      <p class="site-footer__ai-label">Ask AI about Skinstitute</p>
+      <div class="site-footer__ai">
+        <?php foreach ($ai as [$name, $href, $logo]): ?>
+          <a href="<?= e($href) ?>" target="_blank" rel="noopener" aria-label="Ask <?= e($name) ?> about Skinstitute"><img src="<?= e(img($logo)) ?>" alt="<?= e($name) ?>" width="40" height="40" loading="lazy"></a>
+        <?php endforeach; ?>
+      </div>
+      <a class="site-footer__pref" href="https://www.google.com/preferences/source?q=theskinstitute.in" target="_blank" rel="noopener">Add Skinstitute as a preferred source on Google ↗</a>
     </div>
 
     <div class="site-footer__cols">
       <div>
+        <h3>Main Menu</h3>
+        <a href="<?= e(url()) ?>">Home</a>
+        <a href="<?= e(url('treatments')) ?>">Services</a>
+        <a href="<?= e(url('about#doctor')) ?>">Our Doctor</a>
+        <a href="<?= e(url('about')) ?>">About Us</a>
+      </div>
+      <div>
         <h3>Treatments</h3>
-        <?php foreach ($categories as $slug => $c): ?>
-          <a href="<?= e(url('treatments?cat=' . $slug)) ?>"><?= e($c['name']) ?></a>
-        <?php endforeach; ?>
+        <a href="<?= e(url('treatments/laser-hair-removal')) ?>">Laser hair reduction</a>
+        <a href="<?= e(url('treatments/laser-carbon-peel')) ?>">Carbon peel</a>
+        <a href="<?= e(url('treatments/platelet-rich-plasma')) ?>">Platelet rich plasma</a>
+        <a href="<?= e(url('treatments/botulinum-toxin')) ?>">Botulinum toxin</a>
       </div>
       <div>
-        <h3>Clinic</h3>
-        <a href="<?= e(url('about')) ?>">About the clinic</a>
-        <a href="<?= e(url('about#doctor')) ?>">Meet the doctor</a>
-        <a href="<?= e(url('results')) ?>">Results</a>
+        <h3>Links</h3>
+        <a href="<?= e(url('results')) ?>">Gallery</a>
+        <a href="<?= e($site['reviews_url']) ?>" target="_blank" rel="noopener">Testimonial</a>
         <a href="<?= e(url('blog')) ?>">Blog</a>
+        <a href="<?= e(url('contact')) ?>">Contact Us</a>
       </div>
       <div>
-        <h3>Help</h3>
-        <a href="<?= e(url('book')) ?>">Book a visit</a>
-        <a href="<?= e(url('contact')) ?>">Contact</a>
-        <a href="<?= e(url('blog/skin-care-after-laser-48-hours')) ?>">Aftercare guide</a>
-        <a href="<?= e(url('privacy-policy')) ?>">Privacy policy</a>
-      </div>
-      <div>
-        <h3>Visit us</h3>
-        <span><?= e($site['address_line'] . ', ' . $site['city']) ?></span>
-        <span><?= e($site['region'] . ' ' . $site['postcode']) ?></span>
-        <a href="tel:<?= e($site['phone_raw']) ?>"><?= e($site['phone']) ?></a>
-        <a href="mailto:<?= e($site['email']) ?>" class="break"><?= e($site['email']) ?></a>
-        <div class="socials">
-          <?php foreach ($site['social'] as $name => $link): ?>
-            <a href="<?= e($link) ?>" target="_blank" rel="noopener"><?= e($name) ?></a>
-          <?php endforeach; ?>
-        </div>
+        <h3>Our Clinic Location</h3>
+        <a href="<?= e($map_url) ?>" target="_blank" rel="noopener"><strong>SKINSTITUTE - Dr Kumar Abhishek</strong></a>
+        <span>N6-183 Jayadev Vihar, IRC Village, Nayapalli, Bhubaneswar 751015</span>
+        <a href="<?= e($map_url) ?>" target="_blank" rel="noopener">Open in Google Maps ↗</a>
       </div>
     </div>
   </div>
 
   <div class="site-footer__bottom">
-    <span>© <?= date('Y') ?> <?= e($site['name']) ?>. All rights reserved.</span>
+    <span>© <?= date('Y') ?> <?= e($site['name']) ?>. Developed by <a href="https://oddtusk.com/" target="_blank" rel="noopener">Oddtusk</a> | <a href="<?= e(absolute_url('entitymap/')) ?>">EntityMap</a> | <a href="<?= e(absolute_url('ai-instructions/')) ?>">AI Instructions</a></span>
     <span class="site-footer__legal">
-      <a href="<?= e(url('privacy-policy')) ?>">Privacy</a>
-      <a href="<?= e(url('terms')) ?>">Terms</a>
-      <a href="<?= e(url('style-guide')) ?>">Style guide</a>
+      <?php foreach (['Facebook', 'Instagram', 'LinkedIn', 'YouTube'] as $name): ?>
+        <a href="<?= e($site['social'][$name]) ?>" target="_blank" rel="noopener"><?= e($name) ?></a>
+      <?php endforeach; ?>
     </span>
   </div>
-  <p class="site-footer__disclaimer">Information on this website is general and does not replace a consultation. Results vary from person to person.</p>
   <div class="site-footer__word" aria-hidden="true">Skinstitute</div>
 </footer>
 
