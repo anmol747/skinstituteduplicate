@@ -2260,3 +2260,5 @@ a:hover .ab-go .n-round { transform: rotate(45deg); }
 /* Less space between Patient stories and Our Gallery */
 .n-gallery { padding-top: clamp(32px, 3.4vw, 48px); }
 .n-gallery { padding-top: 0; padding-bottom: 0; }
+/* Less space between Our Process and the before and after section */
+.n-process + .n-results, .n-section.n-results { padding-top: 0; }
