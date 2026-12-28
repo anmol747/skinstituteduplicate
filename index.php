@@ -80,58 +80,82 @@ require __DIR__ . '/includes/partials/header.php';
 
 <!-- ================= WHAT WE OFFER ================= -->
 <?php
-$offer = [
-    ['Aesthetics', 'Elevate your beauty with our curated aesthetic treatments designed to enhance your natural features', ['HydraFacial', 'Botulinum toxin'], 'our-services?cat=aesthetics', 'home/offer-aesthetics.webp'],
-    ['Clinical Dermatology', 'Explore the science of skin health with our clinical dermatology services for personalized skincare solutions', ['Acne', 'Psoriasis', 'Vitiligo'], 'our-services?cat=dermatology', 'home/offer-dermatology.webp'],
-    ['Dermatosurgery', "Unlock the artistry of dermatosurgery for precise, transformative results in enhancing your skin's appearance and health.", ['Scar revision', 'Mole removal'], 'our-services?cat=dermatosurgery', 'home/offer-dermatosurgery.webp'],
-    ['Lasers', 'Experience the precision and effectiveness of laser treatments for advanced skincare solutions and rejuvenation', ['Laser hair removal', 'Carbon peel'], 'our-services?cat=lasers', 'home/offer-lasers.webp'],
-    ['Trichology', 'Discover specialized care for your hair and scalp with our expert trichology services.', ['Hair loss', 'PRP for hair'], 'our-services?cat=trichology', 'home/offer-trichology.webp'],
-    ['Venereology', 'Receive comprehensive care for sexually transmitted infections and related conditions through our venereology expertise.', ['Confidential', 'Doctor led'], 'treatments/venereology', 'home/offer-venereology.webp'],
+$offer_tabs = [
+    'skin' => [
+        'label' => 'Skin',
+        'title' => ['Five ways expert care', 'heals your skin'],
+        'flip'  => false,
+        'items' => [
+            ['Aesthetics', 'Elevate your beauty with our curated aesthetic treatments designed to enhance your natural features', ['HydraFacial', 'Botulinum toxin'], 'our-services?cat=aesthetics', 'home/offer-aesthetics.webp'],
+            ['Clinical Dermatology', 'Explore the science of skin health with our clinical dermatology services for personalized skincare solutions', ['Acne', 'Psoriasis', 'Vitiligo'], 'our-services?cat=dermatology', 'home/offer-dermatology.webp'],
+            ['Dermatosurgery', "Unlock the artistry of dermatosurgery for precise, transformative results in enhancing your skin's appearance and health.", ['Scar revision', 'Mole removal'], 'our-services?cat=dermatosurgery', 'home/offer-dermatosurgery.webp'],
+            ['Lasers', 'Experience the precision and effectiveness of laser treatments for advanced skincare solutions and rejuvenation', ['Laser hair removal', 'Carbon peel'], 'our-services?cat=lasers', 'home/offer-lasers.webp'],
+            ['Venereology', 'Receive comprehensive care for sexually transmitted infections and related conditions through our venereology expertise.', ['Confidential', 'Doctor led'], 'treatments/venereology', 'home/offer-venereology.webp'],
+        ],
+    ],
+    'hair' => [
+        'label' => 'Hair',
+        'title' => ['Four ways expert care', 'restores your hair'],
+        'flip'  => true,
+        'items' => [
+            ['Trichology', 'Medically approved care for hair fall, thinning, dandruff and scalp problems, starting with finding the root cause.', ['Hair fall', 'Dandruff', 'Scalp care'], 'our-services/trichology-bhubaneswar', 'home/offer-trichology.webp'],
+            ['Androgenetic Alopecia', 'Treatment for pattern hair loss in men and women, from medicines to PRP and low level laser therapy.', ['Men and women', 'Pattern hair loss'], 'our-services/trichology-bhubaneswar/androgenetic-alopecia', 'home/offer-alopecia.webp'],
+            ['Exosome Mesotherapy', 'Regenerative scalp therapy that calms inflammation and helps thinning hair grow fuller, with minimal downtime.', ['Hair thinning', 'Minimal downtime'], 'our-services/lasers/exosome-mesotherapy', 'home/offer-exosome.webp'],
+            ['PRP for Hair', 'A natural, non surgical treatment that strengthens existing hair and improves its thickness and scalp health.', ['Non surgical', 'Thicker hair'], 'our-services/trichology-bhubaneswar/platelet-rich-plasma-in-hair', 'home/offer-prp-hair.webp'],
+        ],
+    ],
 ];
 ?>
-<section class="n-plate n-treat" aria-labelledby="treat-title">
+<section class="n-plate n-treat" aria-label="What we offer" data-tabs>
   <svg class="n-treat__deco n-treat__deco--a" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="99" fill="none" stroke="currentColor"/></svg>
   <svg class="n-treat__deco n-treat__deco--b" viewBox="0 0 400 400" aria-hidden="true"><circle cx="200" cy="200" r="199" fill="none" stroke="currentColor"/><circle cx="200" cy="200" r="150" fill="none" stroke="currentColor"/></svg>
-  <div class="n-treat__head">
-    <div>
-      <?= eyebrow('What We Offer', 'eyebrow--glass') ?>
-      <h2 id="treat-title" class="n-treat__title"><span class="n-line">Six ways expert care</span><span class="n-line"><em>heals your skin</em></span></h2>
+  <?= eyebrow('What We Offer', 'eyebrow--glass') ?>
+  <div class="n-treat__bar">
+    <div class="n-treat__seg" role="tablist" aria-label="Treatments for">
+      <?php $first = true; foreach ($offer_tabs as $key => $tab): ?>
+        <button class="n-treat__tab" type="button" role="tab" id="tab-<?= e($key) ?>" aria-controls="panel-<?= e($key) ?>" aria-selected="<?= $first ? 'true' : 'false' ?>"<?= $first ? '' : ' tabindex="-1"' ?>><?= e($tab['label']) ?></button>
+      <?php $first = false; endforeach; ?>
     </div>
     <?= button('View all treatments', url('our-services'), 'light') ?>
   </div>
 
-  <div class="n-treat__grid" data-treat>
-    <div class="n-treat__list">
-      <?php foreach ($offer as $i => [$name, $text, $chips, $href, $photo]): ?>
-        <div class="n-treat__item<?= $i === 0 ? ' is-open' : '' ?>" data-treat-item="<?= $i ?>">
-          <button class="n-treat__row" type="button" data-treat-head aria-expanded="<?= $i === 0 ? 'true' : 'false' ?>">
-            <span class="n-treat__num"><?= sprintf('%02d', $i + 1) ?></span>
-            <span class="n-treat__name"><?= e($name) ?></span>
-            <span class="n-treat__arrow"><?= icon('arrow-ur') ?></span>
-          </button>
-          <div class="n-treat__body"><div>
-            <p><?= e($text) ?></p>
-            <div class="n-treat__tags">
-              <?php foreach ($chips as $c): ?><span class="glass-pill"><?= e($c) ?></span><?php endforeach; ?>
-              <a class="n-treat__more" href="<?= e(url($href)) ?>">Know More</a>
+  <?php $first = true; foreach ($offer_tabs as $key => $tab): ?>
+    <div class="n-treat__panel" role="tabpanel" id="panel-<?= e($key) ?>" aria-labelledby="tab-<?= e($key) ?>"<?= $first ? '' : ' hidden' ?>>
+      <h2 class="n-treat__title"><span class="n-line"><?= e($tab['title'][0]) ?></span><span class="n-line"><em><?= e($tab['title'][1]) ?></em></span></h2>
+      <div class="n-treat__grid<?= $tab['flip'] ? ' n-treat__grid--flip' : '' ?>" data-treat>
+        <div class="n-treat__list">
+          <?php foreach ($tab['items'] as $i => [$name, $text, $chips, $href, $photo]): ?>
+            <div class="n-treat__item<?= $i === 0 ? ' is-open' : '' ?>" data-treat-item="<?= $i ?>">
+              <button class="n-treat__row" type="button" data-treat-head aria-expanded="<?= $i === 0 ? 'true' : 'false' ?>">
+                <span class="n-treat__num"><?= sprintf('%02d', $i + 1) ?></span>
+                <span class="n-treat__name"><?= e($name) ?></span>
+                <span class="n-treat__arrow"><?= icon('arrow-ur') ?></span>
+              </button>
+              <div class="n-treat__body"><div>
+                <p><?= e($text) ?></p>
+                <div class="n-treat__tags">
+                  <?php foreach ($chips as $c): ?><span class="glass-pill"><?= e($c) ?></span><?php endforeach; ?>
+                  <a class="n-treat__more" href="<?= e(url($href)) ?>">Know More</a>
+                </div>
+              </div></div>
             </div>
-          </div></div>
+          <?php endforeach; ?>
         </div>
-      <?php endforeach; ?>
-    </div>
 
-    <div class="n-treat__media">
-      <?php foreach ($offer as $i => [$name, , , , $photo]): ?>
-        <figure class="n-treat__photo<?= $i === 0 ? ' is-active' : '' ?>" data-treat-img="<?= $i ?>">
-          <img src="<?= e(img($photo)) ?>" alt="<?= e($name) ?> at Skinstitute" loading="<?= $i === 0 ? 'eager' : 'lazy' ?>" width="640" height="800">
-        </figure>
-      <?php endforeach; ?>
-      <div class="n-treat__chip">
-        <span class="n-treat__chip-icon"><?= icon('calendar') ?></span>
-        <span><strong>Consultation fee <?= e($site['consult_fee']) ?></strong><small>Effective 1st January 2027</small></span>
+        <div class="n-treat__media">
+          <?php foreach ($tab['items'] as $i => [$name, , , , $photo]): ?>
+            <figure class="n-treat__photo<?= $i === 0 ? ' is-active' : '' ?>" data-treat-img="<?= $i ?>">
+              <img src="<?= e(img($photo)) ?>" alt="<?= e($name) ?> at Skinstitute" loading="<?= ($first && $i === 0) ? 'eager' : 'lazy' ?>" width="640" height="800">
+            </figure>
+          <?php endforeach; ?>
+          <div class="n-treat__chip">
+            <span class="n-treat__chip-icon"><?= icon('calendar') ?></span>
+            <span><strong>Consultation fee <?= e($site['consult_fee']) ?></strong><small>Effective 1st January 2027</small></span>
+          </div>
+        </div>
       </div>
     </div>
-  </div>
+  <?php $first = false; endforeach; ?>
 </section>
 
 <!-- ================= OUR PROCESS ================= -->
