@@ -3,7 +3,7 @@ require __DIR__ . '/includes/bootstrap.php';
 
 $page['title'] = 'The Skinstitute | Dermatologist in Bhubaneswar | Dr Kumar Abhishek';
 $page['body_class'] = 'page-home';
-$page['preload'] = 'home/hero.webp';
+$page['preload'] = 'hero.jpg';
 $steps = [
     ['Consult', 'A one to one consultation with Dr. Kumar Abhishek to understand your skin, hair or nail concern.', 'home/av-doctor.webp', '₹600 consultation'],
     ['Diagnose', 'A careful examination, with dermoscopy where it helps, and a clear written plan.', 'home/av-diagnose.webp', 'Dermoscopy'],
@@ -18,7 +18,7 @@ require __DIR__ . '/includes/partials/header.php';
 <!-- ================= HERO ================= -->
 <section class="hero hero--home" aria-labelledby="hero-title">
   <div class="hero__frame">
-    <img class="hero__img" src="<?= e(img('home/hero.webp')) ?>" alt="Patient receiving a laser skin treatment" width="1302" height="868" fetchpriority="high" data-hero-img>
+    <img class="hero__img" src="<?= e(img('hero.jpg')) ?>" alt="Woman receiving a gentle laser skin treatment" width="1920" height="1080" fetchpriority="high" data-hero-img>
     <div class="hero__shade" aria-hidden="true"></div>
 
     <div class="hero__content">
