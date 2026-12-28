@@ -1960,3 +1960,46 @@ a.ct-card:hover { transform: translateY(-4px); box-shadow: 0 30px 50px -14px rgb
 .site-footer__pref { display: inline-block; margin-top: 18px; font-size: 13px; text-decoration: underline; text-underline-offset: 4px; color: rgba(255, 255, 255, .86); }
 .site-footer__cols strong { font-weight: 600; }
 .site-footer__bottom a { text-decoration: none; }
+/* Home reviews: highlighted "Find us on" band (theme plum) */
+.n-reviews .n-platforms--hl { display: grid; grid-template-columns: auto repeat(3, minmax(0, 1fr)); align-items: stretch; gap: 14px; margin-top: 48px; padding: 18px; border: 0; border-radius: var(--r-lg); background: var(--rose-grad); box-shadow: 0 26px 48px -18px rgba(138, 1, 75, .45); }
+.n-reviews .n-platforms--hl .n-platforms__label { align-self: center; padding: 0 14px 0 10px; color: rgba(255, 255, 255, .9); }
+.n-reviews .n-platforms--hl .n-platform { display: flex; align-items: center; gap: 14px; padding: 16px 18px; border: 1px solid rgba(255, 255, 255, .26); border-radius: 20px; background: rgba(255, 255, 255, .1); color: var(--cream); transition: background .3s, transform .4s var(--ease), border-color .3s; }
+.n-reviews .n-platforms--hl .n-platform:hover { background: rgba(255, 255, 255, .2); border-color: rgba(255, 255, 255, .5); transform: translateY(-3px); }
+.n-reviews .n-platforms--hl .n-platform__icon { width: 46px; height: 46px; flex: none; display: grid; place-items: center; border-radius: 50%; background: var(--cream); color: var(--rose-deep); }
+.n-reviews .n-platforms--hl .n-platform__icon svg { width: 22px; height: 22px; }
+.n-reviews .n-platforms--hl .n-platform > strong { color: var(--cream); font-size: 24px; }
+.n-reviews .n-platforms--hl .n-platform:hover > strong { color: var(--cream); }
+.n-reviews .n-platforms--hl .n-platform > i { background: rgba(255, 255, 255, .3); }
+.n-reviews .n-platforms--hl .n-platform b { font-size: 16px; color: var(--cream); }
+.n-reviews .n-platforms--hl .n-platform small { color: rgba(255, 255, 255, .8); }
+.n-reviews .n-platforms--hl .n-platform__arrow { display: block; border-color: transparent; background: var(--cream); color: var(--rose-deep); }
+.n-reviews .n-platforms--hl .n-platform:hover .n-platform__arrow { background: var(--cream); color: var(--rose-deep); border-color: transparent; transform: rotate(45deg); }
+@media (max-width: 1439px) {
+  .n-reviews .n-platforms--hl .n-platform { gap: 12px; padding: 14px; }
+  .n-reviews .n-platforms--hl .n-platform > strong { font-size: 21px; }
+  .n-reviews .n-platforms--hl .n-platform__arrow { display: none; }
+}
+@media (max-width: 1199px) {
+  .n-reviews .n-platforms--hl { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .n-reviews .n-platforms--hl .n-platforms__label { grid-column: 1 / -1; padding: 4px 6px 0; }
+  .n-reviews .n-platforms--hl .n-platform:first-of-type { padding-left: 14px; border-left: 1px solid rgba(255, 255, 255, .26); }
+}
+@media (max-width: 767px) {
+  .n-reviews .n-platforms--hl { grid-template-columns: minmax(0, 1fr); gap: 10px; padding: 14px; }
+  .n-reviews .n-platforms--hl .n-platform, .n-reviews .n-platforms--hl .n-platform:last-of-type { padding: 14px; border: 1px solid rgba(255, 255, 255, .26); }
+  .n-reviews .n-platforms--hl .n-platform__arrow { display: block; }
+}
+/* Highlighted band: keep icon, name and details in one row at every width */
+.n-reviews .n-platforms--hl .n-platform { flex-direction: row; justify-content: flex-start; }
+.n-reviews .n-platforms--hl .n-platform > i { display: block; }
+.n-reviews .n-platforms--hl .n-platform > span:not(.n-platform__icon) { align-items: flex-start; text-align: left; }
+@media (max-width: 1199px) {
+  .n-reviews .n-platforms--hl .n-platform > strong { font-size: 19px; }
+  .n-reviews .n-platforms--hl .n-platform__icon { width: 40px; height: 40px; }
+  .n-reviews .n-platforms--hl .n-platform > i { display: none; }
+}
+@media (max-width: 991px) {
+  .n-reviews .n-platforms--hl { grid-template-columns: minmax(0, 1fr); }
+  .n-reviews .n-platforms--hl .n-platform > i { display: block; }
+  .n-reviews .n-platforms--hl .n-platform__arrow { display: block; }
+}

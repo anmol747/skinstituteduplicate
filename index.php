@@ -332,20 +332,20 @@ $c0 = $cases[0];
       </div>
     </div>
 
-    <div class="n-platforms">
+    <div class="n-platforms n-platforms--hl">
       <span class="n-platforms__label">Find us on</span>
       <a class="n-platform" href="<?= e($site['reviews_url']) ?>" target="_blank" rel="noopener">
-        <strong>Google</strong><i aria-hidden="true"></i>
+        <span class="n-platform__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3.6 2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/></svg></span><strong>Google</strong><i aria-hidden="true"></i>
         <span><b><?= e($site['reviews_count']) ?></b><small>patient reviews</small></span>
         <?= icon('arrow-ur', 'n-platform__arrow') ?>
       </a>
       <a class="n-platform" href="<?= e($site['social']['Instagram']) ?>" target="_blank" rel="noopener">
-        <strong>Instagram</strong><i aria-hidden="true"></i>
+        <span class="n-platform__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor"/></svg></span><strong>Instagram</strong><i aria-hidden="true"></i>
         <span><b>Skin tips</b><small>and clinic updates</small></span>
         <?= icon('arrow-ur', 'n-platform__arrow') ?>
       </a>
       <a class="n-platform" href="<?= e($site['social']['YouTube']) ?>" target="_blank" rel="noopener">
-        <strong>YouTube</strong><i aria-hidden="true"></i>
+        <span class="n-platform__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="m10.2 9.2 4.6 2.8-4.6 2.8z" fill="currentColor"/></svg></span><strong>YouTube</strong><i aria-hidden="true"></i>
         <span><b>Videos</b><small>treatment explainers</small></span>
         <?= icon('arrow-ur', 'n-platform__arrow') ?>
       </a>
