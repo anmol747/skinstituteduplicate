@@ -2221,3 +2221,14 @@ a:hover .ab-go .n-round { transform: rotate(45deg); }
 .n-gal__btn--next { right: 14px; }
 .n-gal__btn--prev .icon { transform: scaleX(-1); }
 @media (max-width: 599px) { .n-gal__btn--prev { left: 10px; } .n-gal__btn--next { right: 10px; } }
+/* Gallery arrows outside the photo frame */
+.n-gal { padding: 0 76px; }
+.n-gal__btn--prev { left: 0; }
+.n-gal__btn--next { right: 0; }
+@media (max-width: 991px) { .n-gal { padding: 0 62px; } .n-gal__btn { width: 48px; height: 48px; } }
+@media (max-width: 599px) {
+  .n-gal { padding: 0 46px; }
+  .n-gal__btn { width: 38px; height: 38px; }
+  .n-gal__btn .icon { width: 16px; height: 16px; }
+  .n-gal__btn--prev { left: 0; } .n-gal__btn--next { right: 0; }
+}
