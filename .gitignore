@@ -4,3 +4,5 @@
 # never commit server secrets (phase 2)
 includes/secrets.php
 .env
+# Google reviews copy, made on the server
+includes/cache/
