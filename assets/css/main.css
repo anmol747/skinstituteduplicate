@@ -2135,3 +2135,10 @@ a:hover .ab-go .n-round { transform: rotate(45deg); }
 /* About Us entrance photo: closed to a small centre shape until the opening animation runs (no flash) */
 .intro .ab-entrance { clip-path: inset(24% 32% 24% 32% round 40px); }
 .intro .ab-entrance .td-spec { opacity: 0; }
+
+/* Home About photos on phones: two side by side, the third full width below */
+@media (max-width: 767px) {
+  .n-photos { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-items: stretch; margin-top: 40px; }
+  .n-photo, .n-photo--tall { height: clamp(200px, 58vw, 280px); border-width: 4px; }
+  .n-photos .n-photo:nth-child(3) { grid-column: 1 / -1; height: clamp(220px, 62vw, 340px); }
+}
