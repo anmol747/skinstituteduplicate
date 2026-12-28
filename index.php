@@ -60,8 +60,8 @@ require __DIR__ . '/includes/partials/header.php';
       <?= eyebrow('About Skinstitute') ?>
     </div>
     <h2 id="about-title" class="display n-about__title" data-scrub>
-      <span class="n-line">We plan every treatment <?= heading_pill('home/pill-device.webp') ?></span>
-      <span class="n-line">around your skin, <?= heading_pill('home/pill-consult.webp') ?> your</span>
+      <span class="n-line">We plan every treatment <?= heading_pill('home/pill-plan.webp') ?></span>
+      <span class="n-line">around your skin, <?= heading_pill('home/pill-goals.webp') ?> your</span>
       <span class="n-line">goals and your <em>comfort.</em></span>
     </h2>
 
@@ -71,9 +71,9 @@ require __DIR__ . '/includes/partials/header.php';
     </div>
 
     <div class="n-photos">
-      <figure class="n-photo" data-reveal><img src="<?= e(img('home/trio-1.webp')) ?>" alt="Dermatologist explaining a treatment plan to a patient" loading="lazy" width="560" height="572"></figure>
-      <figure class="n-photo n-photo--tall" data-reveal><img src="<?= e(img('home/trio-2.webp')) ?>" alt="Patient at the clinic" loading="lazy" width="560" height="709"></figure>
-      <figure class="n-photo" data-reveal><img src="<?= e(img('home/trio-3.webp')) ?>" alt="Patient touching her clear skin" loading="lazy" width="560" height="572"></figure>
+      <figure class="n-photo" data-reveal><img src="<?= e(img('home/about-plan.webp')) ?>" alt="Dermatologist examining a patient's skin with a dermatoscope" loading="lazy" width="800" height="800"></figure>
+      <figure class="n-photo n-photo--tall" data-reveal><img src="<?= e(img('home/about-goals.webp')) ?>" alt="Smiling patient with clear, healthy skin at the clinic" loading="lazy" width="640" height="800"></figure>
+      <figure class="n-photo" data-reveal><img src="<?= e(img('home/about-comfort.webp')) ?>" alt="Patient relaxing during a gentle facial treatment" loading="lazy" width="800" height="800"></figure>
     </div>
   </div>
 </section>
@@ -81,12 +81,12 @@ require __DIR__ . '/includes/partials/header.php';
 <!-- ================= WHAT WE OFFER ================= -->
 <?php
 $offer = [
-    ['Aesthetics', 'Elevate your beauty with our curated aesthetic treatments designed to enhance your natural features', ['HydraFacial', 'Botulinum toxin'], 'treatments?cat=aesthetics', 'home/t-aesth.webp'],
-    ['Clinical Dermatology', 'Explore the science of skin health with our clinical dermatology services for personalized skincare solutions', ['Acne', 'Psoriasis', 'Vitiligo'], 'treatments?cat=dermatology', 'home/t-derm.webp'],
-    ['Dermatosurgery', "Unlock the artistry of dermatosurgery for precise, transformative results in enhancing your skin's appearance and health.", ['Scar revision', 'Mole removal'], 'treatments?cat=dermatosurgery', 'home/t-surgery.webp'],
-    ['Lasers', 'Experience the precision and effectiveness of laser treatments for advanced skincare solutions and rejuvenation', ['Laser hair removal', 'Carbon peel'], 'treatments?cat=lasers', 'home/t-laser.webp'],
-    ['Trichology', 'Discover specialized care for your hair and scalp with our expert trichology services.', ['Hair loss', 'PRP for hair'], 'treatments?cat=trichology', 'home/t-tricho.webp'],
-    ['Venereology', 'Receive comprehensive care for sexually transmitted infections and related conditions through our venereology expertise.', ['Confidential', 'Doctor led'], 'treatments/venereology', 'home/t-vener.webp'],
+    ['Aesthetics', 'Elevate your beauty with our curated aesthetic treatments designed to enhance your natural features', ['HydraFacial', 'Botulinum toxin'], 'treatments?cat=aesthetics', 'home/offer-aesthetics.webp'],
+    ['Clinical Dermatology', 'Explore the science of skin health with our clinical dermatology services for personalized skincare solutions', ['Acne', 'Psoriasis', 'Vitiligo'], 'treatments?cat=dermatology', 'home/offer-dermatology.webp'],
+    ['Dermatosurgery', "Unlock the artistry of dermatosurgery for precise, transformative results in enhancing your skin's appearance and health.", ['Scar revision', 'Mole removal'], 'treatments?cat=dermatosurgery', 'home/offer-dermatosurgery.webp'],
+    ['Lasers', 'Experience the precision and effectiveness of laser treatments for advanced skincare solutions and rejuvenation', ['Laser hair removal', 'Carbon peel'], 'treatments?cat=lasers', 'home/offer-lasers.webp'],
+    ['Trichology', 'Discover specialized care for your hair and scalp with our expert trichology services.', ['Hair loss', 'PRP for hair'], 'treatments?cat=trichology', 'home/offer-trichology.webp'],
+    ['Venereology', 'Receive comprehensive care for sexually transmitted infections and related conditions through our venereology expertise.', ['Confidential', 'Doctor led'], 'treatments/venereology', 'home/offer-venereology.webp'],
 ];
 ?>
 <section class="n-plate n-treat" aria-labelledby="treat-title">
@@ -123,7 +123,7 @@ $offer = [
     <div class="n-treat__media">
       <?php foreach ($offer as $i => [$name, , , , $photo]): ?>
         <figure class="n-treat__photo<?= $i === 0 ? ' is-active' : '' ?>" data-treat-img="<?= $i ?>">
-          <img src="<?= e(img($photo)) ?>" alt="<?= e($name) ?> at Skinstitute" loading="<?= $i === 0 ? 'eager' : 'lazy' ?>" width="640" height="762">
+          <img src="<?= e(img($photo)) ?>" alt="<?= e($name) ?> at Skinstitute" loading="<?= $i === 0 ? 'eager' : 'lazy' ?>" width="640" height="800">
         </figure>
       <?php endforeach; ?>
       <div class="n-treat__chip">
