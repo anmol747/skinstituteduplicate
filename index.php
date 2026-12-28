@@ -507,42 +507,45 @@ $kw = [
         </div>
       </div>
     </div>
+  </div>
+</section>
+
+<!-- ================= FAQS ================= -->
+<section class="n-section n-faq n-faq--flip" aria-labelledby="faq-title">
+  <div class="container">
+    <div class="n-faq__grid">
+      <div class="n-faq__side">
+        <?= eyebrow('FAQs') ?>
+        <h2 id="faq-title" class="display" data-split><span class="n-line">Frequently asked</span><span class="n-line"><em>questions</em></span></h2>
+        <div class="n-faq__card" data-reveal>
+          <div class="n-faq__faces">
+            <?php foreach (['fav-1', 'fav-2', 'fav-3', 'fav-4'] as $f): ?><img src="<?= e(img('home/' . $f . '.webp')) ?>" alt="" loading="lazy" width="80" height="80"><?php endforeach; ?>
+          </div>
+          <h3>Still unsure?</h3>
+          <p>Talk to our team on <a href="tel:<?= e($site['phone_raw']) ?>"><?= e($site['phone']) ?></a>, or send us a message on WhatsApp.</p>
+          <?= button('Chat on WhatsApp', whatsapp_link('Hi'), 'light', ' target="_blank" rel="noopener"') ?>
+        </div>
+      </div>
+      <div class="n-faq__list" data-accordion>
+        <?php foreach ($faqs as $i => [$q, $a]): ?>
+          <div class="accordion__item n-faq__item<?= $i === 0 ? ' is-open' : '' ?>">
+            <h3><button class="accordion__btn" type="button" aria-expanded="<?= $i === 0 ? 'true' : 'false' ?>" aria-controls="faq-<?= $i ?>" id="faq-q-<?= $i ?>"><?= e($q) ?><span class="accordion__icon"><?= icon('plus') ?></span></button></h3>
+            <div class="accordion__panel" id="faq-<?= $i ?>" role="region" aria-labelledby="faq-q-<?= $i ?>"><div><p><?= e($a) ?></p></div></div>
+          </div>
+        <?php endforeach; ?>
+      </div>
+    </div>
 
     <div class="n-pasf" data-reveal data-kw>
       <span class="n-pasf__label">People Also Search For</span>
       <a class="n-pasf__bar" href="<?= e(url($kw[0][1])) ?>" data-kw-link>
+        <span class="n-pasf__google" aria-hidden="true"><span class="g-b">G</span><span class="g-r">o</span><span class="g-y">o</span><span class="g-b">g</span><span class="g-g">l</span><span class="g-r">e</span></span>
         <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
         <span data-kw-text><?= e($kw[0][0]) ?></span><span class="n-pasf__cur" aria-hidden="true">|</span>
       </a>
       <div class="n-pasf__chips">
         <?php foreach ($kw as [$t, $h]): ?><a href="<?= e(url($h)) ?>" data-kw-item><?= e($t) ?></a><?php endforeach; ?>
       </div>
-    </div>
-  </div>
-</section>
-
-<!-- ================= GOOD TO KNOW ================= -->
-<section class="n-section n-faq" aria-labelledby="faq-title">
-  <div class="container n-faq__grid">
-    <div class="n-faq__side">
-      <?= eyebrow('Good to know') ?>
-      <h2 id="faq-title" class="display" data-split><span class="n-line">Questions,</span><span class="n-line"><em>answered.</em></span></h2>
-      <div class="n-faq__card" data-reveal>
-        <div class="n-faq__faces">
-          <?php foreach (['fav-1', 'fav-2', 'fav-3', 'fav-4'] as $f): ?><img src="<?= e(img('home/' . $f . '.webp')) ?>" alt="" loading="lazy" width="80" height="80"><?php endforeach; ?>
-        </div>
-        <h3>Still unsure?</h3>
-        <p>Talk to our team on <a href="tel:<?= e($site['phone_raw']) ?>"><?= e($site['phone']) ?></a>, or send us a message on WhatsApp.</p>
-        <?= button('Chat on WhatsApp', whatsapp_link('Hi'), 'light', ' target="_blank" rel="noopener"') ?>
-      </div>
-    </div>
-    <div class="n-faq__list" data-accordion>
-      <?php foreach ($faqs as $i => [$q, $a]): ?>
-        <div class="accordion__item n-faq__item<?= $i === 0 ? ' is-open' : '' ?>">
-          <h3><button class="accordion__btn" type="button" aria-expanded="<?= $i === 0 ? 'true' : 'false' ?>" aria-controls="faq-<?= $i ?>" id="faq-q-<?= $i ?>"><?= e($q) ?><span class="accordion__icon"><?= icon('plus') ?></span></button></h3>
-          <div class="accordion__panel" id="faq-<?= $i ?>" role="region" aria-labelledby="faq-q-<?= $i ?>"><div><p><?= e($a) ?></p></div></div>
-        </div>
-      <?php endforeach; ?>
     </div>
   </div>
 </section>
