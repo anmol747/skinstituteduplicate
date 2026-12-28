@@ -2278,3 +2278,12 @@ a:hover .ab-go .n-round { transform: rotate(45deg); }
 @media (max-width: 767px) {
   .n-gallery.n-galbox { padding: 40px 20px; }
 }
+/* Our Gallery: arrows sit on the box's left and right edges, half in and half out */
+.n-gallery.n-galbox { overflow: visible; }
+.n-galbox .n-gal { --btn: 52px; --box-pad: 48px; padding: 0; }
+.n-galbox .n-gal__btn { width: var(--btn); height: var(--btn); }
+.n-galbox .n-gal__btn--prev { left: calc(-1 * (var(--box-pad) + min(var(--btn) / 2, var(--frame-inset) - 4px))); }
+.n-galbox .n-gal__btn--next { right: calc(-1 * (var(--box-pad) + min(var(--btn) / 2, var(--frame-inset) - 4px))); }
+@media (max-width: 991px) { .n-galbox .n-gal { --btn: 48px; } }
+@media (max-width: 767px) { .n-galbox .n-gal { --box-pad: 20px; padding: 0 22px; } }
+@media (max-width: 599px) { .n-galbox .n-gal { --btn: 38px; } }
