@@ -511,7 +511,7 @@ $kw = [
 </section>
 
 <!-- ================= FAQS ================= -->
-<section class="n-section n-faq n-faq--flip" aria-labelledby="faq-title">
+<section class="n-section n-faq" aria-labelledby="faq-title">
   <div class="container">
     <div class="n-faq__grid">
       <div class="n-faq__side">

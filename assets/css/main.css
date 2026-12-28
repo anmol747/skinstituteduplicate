@@ -2168,19 +2168,15 @@ a:hover .ab-go .n-round { transform: rotate(45deg); }
   .n-treat__all { margin-top: 32px; }
 }
 
-/* FAQs: questions on the left, heading and card on the right; Google word in the search bar */
-@media (min-width: 992px) {
-  .n-faq--flip .n-faq__grid { grid-template-columns: minmax(0, 1fr) minmax(0, 440px); }
-  .n-faq--flip .n-faq__side { order: 2; }
-}
+/* FAQs heading size; Google word in the search bar */
 .n-pasf__google { flex: none; font: 600 21px/1 var(--sans); letter-spacing: -.01em; }
 .n-pasf__google .g-b { color: #4285F4; }
 .n-pasf__google .g-r { color: #EA4335; }
 .n-pasf__google .g-y { color: #FBBC05; }
 .n-pasf__google .g-g { color: #34A853; }
 @media (max-width: 479px) { .n-pasf__google { font-size: 18px; } }
-.n-faq--flip .n-faq__side .display { font-size: clamp(36px, 2.6vw + 14px, 52px); }
-@media (max-width: 767px) { .n-faq--flip .n-faq__side .display { font-size: clamp(32px, 9.4vw, 44px); } }
+#faq-title { font-size: clamp(36px, 2.6vw + 14px, 52px); }
+@media (max-width: 767px) { #faq-title { font-size: clamp(32px, 9.4vw, 44px); } }
 /* People Also Search For: label and keyword chips centred */
 .n-pasf__label { text-align: center; }
 .n-pasf__chips { justify-content: center; }
