@@ -427,11 +427,8 @@ $gallery = [
           <?php endforeach; ?>
         </ul>
       </div>
-      <div class="n-gal__controls">
-        <div class="n-gal__bar" aria-hidden="true"><span></span></div>
-        <button class="n-gal__btn n-gal__btn--prev" type="button" data-gal-prev aria-label="Previous photos"><?= icon('arrow') ?></button>
-        <button class="n-gal__btn" type="button" data-gal-next aria-label="Next photos"><?= icon('arrow') ?></button>
-      </div>
+      <button class="n-gal__btn n-gal__btn--prev" type="button" data-gal-prev aria-label="Previous photos"><?= icon('arrow') ?></button>
+      <button class="n-gal__btn n-gal__btn--next" type="button" data-gal-next aria-label="Next photos"><?= icon('arrow') ?></button>
     </div>
     <div class="n-gal__more"><?= button('View more', url('gallery'), 'dark') ?></div>
 

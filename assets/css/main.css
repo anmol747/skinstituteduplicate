@@ -2214,3 +2214,10 @@ a:hover .ab-go .n-round { transform: rotate(45deg); }
   .n-gal__more { display: block; margin-top: 20px; }
   .n-gal__more .btn { width: 100%; justify-content: space-between; }
 }
+/* Gallery arrows on the left and right edges of the slider, no progress bar */
+.n-gal { position: relative; }
+.n-gal__btn { position: absolute; z-index: 2; top: calc(50% - 12px); transform: translateY(-50%); box-shadow: 0 10px 24px -8px rgba(154, 36, 100, .3); }
+.n-gal__btn--prev { left: 14px; }
+.n-gal__btn--next { right: 14px; }
+.n-gal__btn--prev .icon { transform: scaleX(-1); }
+@media (max-width: 599px) { .n-gal__btn--prev { left: 10px; } .n-gal__btn--next { right: 10px; } }
