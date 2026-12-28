@@ -2254,3 +2254,6 @@ a:hover .ab-go .n-round { transform: rotate(45deg); }
 .n-blogbox .post-card:hover .n-blogbox__foot .link-arrow .icon { transform: translateX(4px); }
 .n-blogbox .post-card .post-meta { padding-top: 14px; padding-bottom: 0; }
 .n-blogbox .post-card h3 { padding-top: 0; }
+/* Blog box heading on one line */
+.n-blogbox__title { max-width: none; white-space: nowrap; }
+@media (max-width: 767px) { .n-blogbox .n-blogbox__title { font-size: clamp(22px, 6.6vw, 40px); } }

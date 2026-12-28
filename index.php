@@ -498,7 +498,7 @@ $kw = [
   <div class="n-treat__head">
     <div>
       <?= eyebrow('Blog', 'eyebrow--glass') ?>
-      <h2 id="home-blog-title" class="n-treat__title"><span class="n-line">Advice for</span><span class="n-line"><em>healthier skin.</em></span></h2>
+      <h2 id="home-blog-title" class="n-treat__title n-blogbox__title">Advice for <em>healthier skin.</em></h2>
     </div>
     <?= button('View more', url('blog'), 'light') ?>
   </div>
