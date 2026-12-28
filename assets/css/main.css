@@ -2008,3 +2008,11 @@ a.ct-card:hover { transform: translateY(-4px); box-shadow: 0 30px 50px -14px rgb
 .site-footer__logo .logo__mk { width: 42px; }
 .site-footer__logo .logo__wd { display: block; height: 18px; }
 @media (max-width: 600px) { .site-footer__logo .logo__mk { width: 38px; } .site-footer__logo .logo__wd { height: 16px; } }
+/* Desktop: main menu centred on every page (home included) */
+@media (min-width: 992px) {
+  .site-header .site-header__bar { position: relative; }
+  .site-header .logo, .site-header[data-tone="dark"] .logo { margin-right: auto; }
+  .site-header .site-nav { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); margin: 0; }
+  .site-header[data-tone="dark"] .site-header__phone { margin-left: auto; }
+}
+@media (max-width: 1279px) { .site-header[data-tone="dark"] .site-header__phone { display: none; } }
