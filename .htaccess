@@ -30,6 +30,7 @@ DirectoryIndex index.php
   RewriteRule ^treatments/([a-z0-9-]+)$ treatment.php?slug=$1 [L,QSA]
   RewriteRule ^blog/([a-z0-9-]+)$ article.php?slug=$1 [L,QSA]
   RewriteRule ^sitemap\.xml$ sitemap.php [L]
+  RewriteRule ^robots\.txt$ robots.php [L]
 
   # /about -> about.php
   RewriteCond %{REQUEST_FILENAME} !-f
@@ -39,6 +40,15 @@ DirectoryIndex index.php
 </IfModule>
 
 ErrorDocument 404 /404.php
+
+# Test site: every file (pages, images, PDFs) carries noindex, nofollow.
+# Only on the Hostinger test address (*.hostingersite.com), never on theskinstitute.in.
+<IfModule mod_setenvif.c>
+  SetEnvIfNoCase Host "hostingersite\.com$" SKIN_NOINDEX
+</IfModule>
+<IfModule mod_headers.c>
+  Header always set X-Robots-Tag "noindex, nofollow" env=SKIN_NOINDEX
+</IfModule>
 
 # Security headers
 <IfModule mod_headers.c>

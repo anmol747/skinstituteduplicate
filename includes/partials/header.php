@@ -13,7 +13,10 @@
         <a href="<?= e(url($item['href'])) ?>"<?= is_active($item['href']) ? ' aria-current="page"' : '' ?>><?= e($item['label']) ?></a>
       <?php endforeach; ?>
     </nav>
-    <a class="site-header__phone" href="tel:<?= e($site['phone_raw']) ?>"><?= e($site['phone']) ?></a>
+    <a class="site-header__phone" href="tel:<?= e($site['phone_raw']) ?>" aria-label="Call the clinic on <?= e($site['phone']) ?>">
+      <span class="site-header__phone-icon" aria-hidden="true"><?= icon('phone') ?></span>
+      <span class="site-header__phone-text"><?= e($site['phone']) ?></span>
+    </a>
     <?= button('Book a visit', url('book'), 'light', ' data-header-cta') ?>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" data-menu-toggle>
       <span class="sr-only">Open menu</span>

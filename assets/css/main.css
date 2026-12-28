@@ -2016,3 +2016,26 @@ a.ct-card:hover { transform: translateY(-4px); box-shadow: 0 30px 50px -14px rgb
   .site-header[data-tone="dark"] .site-header__phone { margin-left: auto; }
 }
 @media (max-width: 1279px) { .site-header[data-tone="dark"] .site-header__phone { display: none; } }
+/* Header: clinic phone number before "Book a visit" on every page */
+.site-header .site-header__bar > .site-header__phone { display: inline-flex; align-items: center; gap: 10px; margin: 0 -12px 0 auto; color: inherit; font: 500 14px/1.2 var(--sans); text-decoration: none; white-space: nowrap; }
+.site-header__phone-icon { width: 34px; height: 34px; flex: none; display: grid; place-items: center; border-radius: 50%; border: 1px solid currentColor; transition: background .3s, color .3s, border-color .3s; }
+.site-header__phone-icon .icon { width: 15px; height: 15px; }
+.site-header__phone:hover .site-header__phone-icon { background: var(--cream); border-color: var(--cream); color: var(--rose-deep); }
+.site-header[data-tone="dark"] .site-header__phone:hover .site-header__phone-icon, .site-header.is-scrolled .site-header__phone:hover .site-header__phone-icon { background: var(--rose-deep); border-color: var(--rose-deep); color: var(--cream); }
+.site-header .site-header__bar > .site-header__phone + .btn { margin-left: 0; }
+/* Smaller laptops: icon only, so the centred menu keeps its space */
+@media (min-width: 992px) and (max-width: 1199px) { .site-header .site-nav { gap: 18px; } }
+@media (max-width: 1399px) {
+  .site-header .site-header__bar > .site-header__phone { margin-right: -16px; }
+  .site-header__phone-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .site-header__phone-icon { width: 44px; height: 44px; }
+}
+/* Phones and tablets: round call button next to the menu button */
+@media (max-width: 991px) {
+  .site-header .site-header__bar > .site-header__phone { margin: 0 -22px 0 auto; }
+  .site-header__phone-icon { width: 48px; height: 48px; border: 0; background: rgba(255, 255, 255, .18); }
+  .site-header__phone-icon .icon { width: 18px; height: 18px; }
+  .site-header[data-tone="dark"] .site-header__phone-icon, .site-header.is-scrolled .site-header__phone-icon { background: var(--blush); color: var(--rose-deep); }
+  .site-header .logo, .site-header[data-tone="dark"] .logo { margin-right: 0; }
+  .menu-open .site-header__phone-icon { background: rgba(255, 255, 255, .18) !important; color: var(--cream) !important; }
+}

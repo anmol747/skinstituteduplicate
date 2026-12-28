@@ -55,6 +55,10 @@ $site = [
         'LinkedIn'  => 'https://in.linkedin.com/company/skinstitute',
     ],
 
+    // TEST SITE: keep every page out of Google (noindex, nofollow).
+    // Set to false on launch day, when this site goes live on theskinstitute.in.
+    'noindex' => true,
+
     // Live domain, used for canonical links, sitemap and schema
     'domain' => 'https://theskinstitute.in',
 ];

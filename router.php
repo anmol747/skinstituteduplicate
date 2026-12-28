@@ -9,6 +9,7 @@ $path = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH) ?: '/';
 $file = __DIR__ . $path;
 
 if (str_starts_with($path, '/includes/')) { http_response_code(403); exit('Forbidden'); }
+if ($path === '/robots.txt') { require __DIR__ . '/robots.php'; return; }
 if ($path !== '/' && is_file($file)) { return false; } // serve assets as they are
 
 $path = rtrim($path, '/');
