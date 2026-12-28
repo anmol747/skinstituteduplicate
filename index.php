@@ -393,70 +393,47 @@ $c0 = $cases[0];
   </div>
 </section>
 
-<!-- ================= EXPERIENCE ================= -->
+<!-- ================= GALLERY ================= -->
 <?php
-$exp_cards = [
-    ['Aesthetics', '', '15+', 'Aesthetic treatments', 'HydraFacial, botulinum toxin, dark circle treatment and more aesthetic care.', [['HydraFacial', 'treatments/hydrafacial'], ['Botulinum toxin', 'treatments/botulinum-toxin'], ['Dark circle treatment', 'treatments/dark-circle-treatment']], ['Explore aesthetics', url('our-services?cat=aesthetics')]],
-    ['Treatments', 'Doctor led', '1000+', 'Aesthetic treatments completed', 'Treatments planned and done by Dr. Kumar Abhishek at the clinic in Nayapalli.', [['Laser hair removal', 'treatments/laser-hair-removal'], ['Carbon peel', 'treatments/laser-carbon-peel'], ['Acne treatment', 'treatments/acne-treatment']], ['Book appointment', url('book')]],
-    ['Patients', '', '500+', 'Satisfied patients', 'Rated Excellent by patients on Google, based on ' . $site['reviews_count'] . ' reviews.', [['Skin doctor', 'our-services?cat=dermatology'], ['Skin specialist', 'our-services?cat=dermatology'], ['Dermatologist', 'about-us#mtd']], ['Read testimonials', $site['reviews_url']]],
-];
-$why_cards = [
-    ['Our mission', '', 'Mission', 'To promote and provide clinical, aesthetic and paediatric dermatology and dermatosurgery across Odisha, and take part in research and innovation.', ['Clinical dermatology', 'Aesthetic and paediatric care', 'Research and innovation'], ['About Skinstitute', url('about-us')]],
-    ['Our vision', 'Odisha', 'Vision', 'To provide high quality skin care in Odisha and become a leader in excellence and research in the region.', ['High quality skin care', 'Excellence', 'Research'], ['Meet the doctor', url('about-us#mtd')]],
-    ['Our values', '', 'Values', 'Three values guide every visit, every plan and every treatment at the clinic.', ['Patients first', 'Professional culture', 'Social activity'], ['Contact us', url('contact-us')]],
+$gallery = [
+    ['gallery/consult-room-doctor.webp', 'Consultation desk at Skinstitute, Nayapalli', 1000, 667],
+    ['gallery/care-team.webp', 'The Skinstitute care team welcoming patients', 1000, 667],
+    ['gallery/laser-machines.webp', 'Laser and skin treatment machines at the clinic', 1000, 667],
+    ['about/gal-1.webp', 'Laser treatment room at Skinstitute, Bhubaneswar', 1100, 733],
+    ['gallery/reception-desk.webp', 'Reception desk at Skinstitute', 1000, 667],
+    ['gallery/procedure-room.webp', 'Procedure room with treatment table and surgical light', 667, 1000],
+    ['gallery/consult-room.webp', 'Consultation room at Skinstitute', 1000, 667],
+    ['about/gal-2.webp', 'Patients at the clinic reception', 720, 542],
 ];
 ?>
-<section class="n-section n-pricing n-exp" aria-labelledby="exp-title">
+<section class="n-section n-exp n-gallery" aria-labelledby="gal-title">
   <div class="container">
-    <div class="tabs" data-tabs>
-      <div class="n-head n-head--split">
-        <div>
-          <?= eyebrow('Perfect Healthy Skin For You') ?>
-          <h2 id="exp-title" class="display" data-split><span class="n-line">Ten years of</span><span class="n-line"><?= heading_pill('home/pill-clinic.webp') ?> <em>expert care.</em></span></h2>
-        </div>
-        <div class="n-tabs" role="tablist" aria-label="About the clinic">
-          <button class="n-tabs__tab" role="tab" id="tab-exp" aria-controls="panel-exp" aria-selected="true">Our experience</button>
-          <button class="n-tabs__tab" role="tab" id="tab-why" aria-controls="panel-why" aria-selected="false" tabindex="-1">Mission &amp; values <span class="n-save">Our why</span></button>
-        </div>
+    <div class="n-head n-head--split">
+      <div>
+        <?= eyebrow('Our Gallery') ?>
+        <h2 id="gal-title" class="display" data-split><span class="n-line">A look inside</span><span class="n-line"><?= heading_pill('home/pill-clinic.webp') ?> <em>our clinic.</em></span></h2>
       </div>
-      <p class="n-exp__lead" data-reveal>Discover your path to perfect, healthy skin with our tailored treatments at Skinstitute. Our expertise and advanced technology combine to rejuvenate and enhance your natural beauty, ensuring radiant and glowing skin.</p>
+      <?= button('View more', url('gallery'), 'dark') ?>
+    </div>
+    <p class="n-exp__lead" data-reveal>Step inside Skinstitute at Nayapalli, Bhubaneswar. See our consultation rooms, treatment areas and the team who look after your skin.</p>
 
-      <div role="tabpanel" id="panel-exp" aria-labelledby="tab-exp">
-        <div class="n-prices">
-          <?php foreach ($exp_cards as $k => [$label, $badge, $num, $numlabel, $desc, $links, $btn]): $feat = $k === 1; ?>
-            <article class="n-price<?= $feat ? ' n-price--featured' : '' ?>">
-              <div>
-                <div class="n-price__top"><span class="n-price__name"><?= e($label) ?></span><?php if ($badge): ?><span class="glass-pill"><?= e($badge) ?></span><?php endif; ?></div>
-                <p class="n-price__amount"><strong><?= e($num) ?></strong><span><?= e($numlabel) ?></span></p>
-                <p class="n-price__desc"><?= e($desc) ?></p>
-                <ul class="n-price__list">
-                  <?php foreach ($links as [$lt, $lh]): ?><li><?= icon('check') ?><a href="<?= e(url($lh)) ?>"><?= e($lt) ?></a></li><?php endforeach; ?>
-                </ul>
-              </div>
-              <?= button($btn[0], $btn[1], $feat ? 'light' : 'dark', str_starts_with($btn[1], 'http') ? ' target="_blank" rel="noopener"' : '') ?>
-            </article>
+    <div class="n-gal" data-gallery aria-roledescription="carousel" aria-label="Clinic photos">
+      <div class="n-gal__viewport">
+        <ul class="n-gal__track">
+          <?php foreach ($gallery as $k => [$src, $cap, $w, $h]): ?>
+            <li class="n-gal__item" aria-roledescription="slide" aria-label="<?= $k + 1 ?> of <?= count($gallery) ?>">
+              <button type="button" data-lightbox-src="<?= e(img($src)) ?>" data-caption="<?= e($cap) ?>" aria-label="View photo: <?= e($cap) ?>"><img src="<?= e(img($src)) ?>" alt="<?= e($cap) ?>" loading="lazy" width="<?= $w ?>" height="<?= $h ?>"></button>
+            </li>
           <?php endforeach; ?>
-        </div>
+        </ul>
       </div>
-
-      <div role="tabpanel" id="panel-why" aria-labelledby="tab-why" hidden>
-        <div class="n-prices">
-          <?php foreach ($why_cards as $k => [$label, $badge, $big, $desc, $items, $btn]): $feat = $k === 1; ?>
-            <article class="n-price<?= $feat ? ' n-price--featured' : '' ?>">
-              <div>
-                <div class="n-price__top"><span class="n-price__name"><?= e($label) ?></span><?php if ($badge): ?><span class="glass-pill"><?= e($badge) ?></span><?php endif; ?></div>
-                <p class="n-price__amount"><strong><?= e($big) ?></strong></p>
-                <p class="n-price__desc"><?= e($desc) ?></p>
-                <ul class="n-price__list">
-                  <?php foreach ($items as $it): ?><li><?= icon('check') ?><?= e($it) ?></li><?php endforeach; ?>
-                </ul>
-              </div>
-              <?= button($btn[0], $btn[1], $feat ? 'light' : 'dark') ?>
-            </article>
-          <?php endforeach; ?>
-        </div>
+      <div class="n-gal__controls">
+        <div class="n-gal__bar" aria-hidden="true"><span></span></div>
+        <button class="n-gal__btn n-gal__btn--prev" type="button" data-gal-prev aria-label="Previous photos"><?= icon('arrow') ?></button>
+        <button class="n-gal__btn" type="button" data-gal-next aria-label="Next photos"><?= icon('arrow') ?></button>
       </div>
     </div>
+    <div class="n-gal__more"><?= button('View more', url('gallery'), 'dark') ?></div>
 
     <div class="n-consult" data-reveal>
       <span class="n-consult__icon"><?= icon('calendar') ?></span>
@@ -465,6 +442,12 @@ $why_cards = [
     </div>
   </div>
 </section>
+
+<div class="lightbox" data-lightbox hidden role="dialog" aria-modal="true" aria-label="Photo viewer">
+  <button class="lightbox__close" type="button" aria-label="Close"><?= icon('close') ?></button>
+  <img src="" alt="">
+  <p class="lightbox__caption"></p>
+</div>
 
 <!-- ================= WHY CHOOSE ================= -->
 <?php

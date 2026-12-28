@@ -476,6 +476,53 @@
     updateSummary();
   });
 
+  /* ---------- Home gallery slider: whole photos, auto slide, pause on hover ---------- */
+  $$('[data-gallery]').forEach((g) => {
+    const vp = $('.n-gal__viewport', g);
+    const track = $('.n-gal__track', g);
+    const items = $$('.n-gal__item', g);
+    const bar = $('.n-gal__bar span', g);
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let i = 0, timer = null, hold = false, seen = false;
+    const per = () => parseInt(getComputedStyle(g).getPropertyValue('--per'), 10) || 1;
+    const last = () => Math.max(0, items.length - per());
+    const go = (to) => {
+      const m = last();
+      i = to > m ? 0 : to < 0 ? m : to;
+      const step = items.length > 1 ? items[1].offsetLeft - items[0].offsetLeft : 0;
+      track.style.transform = 'translateX(' + (-i * step) + 'px)';
+      if (bar) bar.style.width = Math.min(100, (i + per()) / items.length * 100) + '%';
+      items.forEach((it, k) => {
+        const on = k >= i && k < i + per();
+        it.setAttribute('aria-hidden', String(!on));
+        const b = $('button', it); if (b) b.tabIndex = on ? 0 : -1;
+      });
+    };
+    const stop = () => { if (timer) clearInterval(timer); timer = null; };
+    const start = () => { stop(); if (!reduce && !hold && seen && last() > 0) timer = setInterval(() => go(i + 1), 3500); };
+    $('[data-gal-prev]', g).addEventListener('click', () => { go(i - 1); start(); });
+    $('[data-gal-next]', g).addEventListener('click', () => { go(i + 1); start(); });
+    g.addEventListener('mouseenter', () => { hold = true; stop(); });
+    g.addEventListener('mouseleave', () => { hold = false; start(); });
+    g.addEventListener('focusin', () => { hold = true; stop(); });
+    g.addEventListener('focusout', (e) => { if (!g.contains(e.relatedTarget)) { hold = false; start(); } });
+    let x0 = null, moved = false;
+    vp.addEventListener('pointerdown', (e) => { x0 = e.clientX; moved = false; });
+    vp.addEventListener('pointerup', (e) => {
+      if (x0 === null) return;
+      const dx = e.clientX - x0; x0 = null;
+      if (Math.abs(dx) > 40) { moved = true; go(i + (dx < 0 ? 1 : -1)); start(); }
+    });
+    vp.addEventListener('pointercancel', () => { x0 = null; });
+    vp.addEventListener('click', (e) => { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
+    let rz = null;
+    addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => go(Math.min(i, last())), 120); });
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(([en]) => { seen = en.isIntersecting; if (seen) start(); else stop(); }, { threshold: 0.3 }).observe(g);
+    } else { seen = true; start(); }
+    go(0);
+  });
+
   /* ---------- Gallery lightbox ---------- */
   const lb = $('[data-lightbox]');
   if (lb) {
