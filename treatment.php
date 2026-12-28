@@ -32,7 +32,7 @@ $page['schema'][] = [
     '@type' => 'BreadcrumbList',
     'itemListElement' => [
         ['@type' => 'ListItem', 'position' => 1, 'name' => 'Home', 'item' => absolute_url()],
-        ['@type' => 'ListItem', 'position' => 2, 'name' => 'Treatments', 'item' => absolute_url('treatments')],
+        ['@type' => 'ListItem', 'position' => 2, 'name' => 'Our Services', 'item' => absolute_url('our-services/')],
         ['@type' => 'ListItem', 'position' => 3, 'name' => $t['name'], 'item' => absolute_url($page['path'])],
     ],
 ];
@@ -51,8 +51,8 @@ require __DIR__ . '/includes/partials/header.php';
     <div class="td-hero__grid">
       <div class="td-hero__copy">
         <nav class="td-crumbs" aria-label="Breadcrumb">
-          <a href="<?= e(url('treatments')) ?>">Treatments</a><span aria-hidden="true">/</span>
-          <a href="<?= e(url('treatments?cat=' . $t['cat'])) ?>"><?= e($c['short']) ?></a><span aria-hidden="true">/</span>
+          <a href="<?= e(url('our-services')) ?>">Our Services</a><span aria-hidden="true">/</span>
+          <a href="<?= e(url('our-services?cat=' . $t['cat'])) ?>"><?= e($c['short']) ?></a><span aria-hidden="true">/</span>
           <span aria-current="page"><?= e($t['name']) ?></span>
         </nav>
         <h1 data-split><?= e($t['name']) ?></h1>
@@ -176,7 +176,7 @@ require __DIR__ . '/includes/partials/header.php';
   <div class="container">
     <div class="n-head n-head--split" style="margin-bottom:40px">
       <h2 class="display" data-split style="font-size:clamp(40px,2vw + 34px,64px)">Other treatments</h2>
-      <?= button('All ' . strtolower($c['short']) . ' treatments', url('treatments?cat=' . $t['cat']), 'light') ?>
+      <?= button('All ' . strtolower($c['short']) . ' treatments', url('our-services?cat=' . $t['cat']), 'light') ?>
     </div>
     <div class="td-related" data-reveal-group>
       <?php foreach ($related as $r): ?>

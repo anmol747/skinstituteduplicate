@@ -3,7 +3,7 @@ require __DIR__ . '/includes/bootstrap.php';
 
 $page['title'] = 'Skin, Hair & Laser Treatments in Bhubaneswar | The Skinstitute';
 $page['description'] = 'Dermatology, aesthetics, lasers, trichology and dermatosurgery treatments at The Skinstitute, Nayapalli, Bhubaneswar. Every plan starts with a consultation.';
-$page['path'] = 'treatments';
+$page['path'] = 'our-services/';
 $page['header'] = 'dark';
 
 $hero = [
@@ -12,7 +12,7 @@ $hero = [
     'title_em' => 'skin concern.',
     'pill' => 'pill-treat-laser.jpg',
     'lead' => count($treatments) . ' treatments across five areas of care. Not sure where to start? Book a consultation and Dr Kumar Abhishek will guide you.',
-    'crumbs' => [['Treatments', 'treatments']],
+    'crumbs' => [['Our Services', 'our-services']],
     'actions' => button('Book a consultation', url('book'), 'dark'),
 ];
 

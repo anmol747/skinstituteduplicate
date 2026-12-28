@@ -63,10 +63,14 @@ $site = [
     'domain' => 'https://theskinstitute.in',
 ];
 
+// Header menu. Skin, Hair and Laser use the live site's addresses; those pages are built later.
 $nav = [
-    ['label' => 'Treatments', 'href' => 'treatments'],
-    ['label' => 'Results',    'href' => 'results'],
-    ['label' => 'Clinic',     'href' => 'about-us'],
-    ['label' => 'Blog',       'href' => 'blog'],
-    ['label' => 'Contact',    'href' => 'contact'],
+    ['label' => 'Skin',         'href' => 'our-services/dermatologist-bhubaneswar'],
+    ['label' => 'Hair',         'href' => 'our-services/trichology-bhubaneswar'],
+    ['label' => 'Laser',        'href' => 'our-services/lasers'],
+    ['label' => 'About Us',     'href' => 'about-us'],
+    ['label' => 'Our Services', 'href' => 'our-services'],
+    ['label' => 'Results',      'href' => 'results'],
+    ['label' => 'Blog',         'href' => 'blog'],
+    ['label' => 'Contact',      'href' => 'contact-us'],
 ];

@@ -138,8 +138,26 @@
     gsap.registerPlugin(ScrollTrigger);
     document.documentElement.classList.add('has-motion');
 
-    // Home hero: opening sequence (photo, then title sharpens, then details, then buttons)
     const root = document.documentElement;
+
+    // About Us: the entrance photo opens out from the centre, then its address box slides up
+    const entrance = $('.ab-entrance');
+    if (entrance) {
+      const pic = $('img', entrance);
+      const box = $('.td-spec', entrance);
+      // The clip is drawn from one number (1 = small centre shape, 0 = fully open)
+      const shape = { v: 1 };
+      const draw = () => { const t = shape.v; entrance.style.clipPath = 'inset(' + 24 * t + '% ' + 32 * t + '% ' + 24 * t + '% ' + 32 * t + '% round ' + 40 * t + 'px)'; };
+      draw();
+      gsap.set(pic, { scale: 1.3 });
+      if (box) gsap.set(box, { opacity: 0, y: 36 });
+      const open = gsap.timeline({ delay: 0.45 });
+      open.to(shape, { v: 0, duration: 1.5, ease: 'power3.inOut', onUpdate: draw, onComplete: () => { entrance.style.clipPath = ''; } })
+        .to(pic, { scale: 1, duration: 1.8, ease: 'power3.out' }, 0);
+      if (box) open.to(box, { opacity: 1, y: 0, duration: 0.8, ease: 'power3.out', clearProps: 'transform' }, '>-0.15');
+    }
+
+    // Home hero: opening sequence (photo, then title sharpens, then details, then buttons)
     const heroImg = $('[data-hero-img]');
     const frame = $('.hero__frame');
     if (frame && root.classList.contains('intro')) {

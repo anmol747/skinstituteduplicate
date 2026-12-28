@@ -40,7 +40,7 @@ if (empty($hide_cta)) {
       <div>
         <h3>Main Menu</h3>
         <a href="<?= e(url()) ?>">Home</a>
-        <a href="<?= e(url('treatments')) ?>">Services</a>
+        <a href="<?= e(url('our-services')) ?>">Services</a>
         <a href="<?= e(url('about-us#mtd')) ?>">Our Doctor</a>
         <a href="<?= e(url('about-us')) ?>">About Us</a>
       </div>
@@ -56,7 +56,7 @@ if (empty($hide_cta)) {
         <a href="<?= e(url('results')) ?>">Gallery</a>
         <a href="<?= e($site['reviews_url']) ?>" target="_blank" rel="noopener">Testimonial</a>
         <a href="<?= e(url('blog')) ?>">Blog</a>
-        <a href="<?= e(url('contact')) ?>">Contact Us</a>
+        <a href="<?= e(url('contact-us')) ?>">Contact Us</a>
       </div>
       <div>
         <h3>Our Clinic Location</h3>

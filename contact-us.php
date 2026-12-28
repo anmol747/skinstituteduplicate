@@ -4,7 +4,7 @@ require __DIR__ . '/includes/bootstrap.php';
 $page['title'] = 'Contact The Skinstitute | Nayapalli, Bhubaneswar';
 $page['description'] = 'Call, WhatsApp or email The Skinstitute in Nayapalli, Bhubaneswar, or send a message to book a consultation with Dr Kumar Abhishek.';
 $page['header'] = 'dark';
-$page['path'] = 'contact';
+$page['path'] = 'contact-us/';
 $page['image'] = 'clinic-lounge.jpg';
 
 $hero = [
@@ -13,7 +13,7 @@ $hero = [
     'title_em' => 'the clinic.',
     'pill' => 'pill-step-consult.jpg',
     'lead' => 'Questions about a treatment, a booking or your aftercare? Send a message, call or chat on WhatsApp.',
-    'crumbs' => [['Contact', 'contact']],
+    'crumbs' => [['Contact', 'contact-us']],
 ];
 
 require __DIR__ . '/includes/partials/head.php';

@@ -35,7 +35,7 @@ require __DIR__ . '/includes/partials/page-hero.php';
 ?>
 
 <!-- ================= CLINIC ENTRANCE ================= -->
-<figure class="c-wide ab-entrance" data-reveal>
+<figure class="c-wide ab-entrance">
   <img src="<?= e(img('about/hero-entrance.webp')) ?>" alt="Entrance of Skinstitute, Dr. Kumar Abhishek's skin clinic in Nayapalli, Bhubaneswar" width="1380" height="680" data-parallax="0.06">
   <figcaption class="td-spec">
     <small><span class="dot"></span>Mon to Sat, 9 am to 12 pm and 4 pm to 8 pm</small>
@@ -117,11 +117,11 @@ require __DIR__ . '/includes/partials/page-hero.php';
       <?= eyebrow('Under one roof', 'eyebrow--glass') ?>
       <h2 id="care-title">Five areas of care, one clinic.</h2>
     </div>
-    <?= button('All treatments', url('treatments'), 'light') ?>
+    <?= button('All treatments', url('our-services'), 'light') ?>
   </div>
   <div class="c-tech__grid">
     <?php foreach ($categories as $slug => $cat): ?>
-      <a class="c-tech" href="<?= e(url('treatments?cat=' . $slug)) ?>" style="text-decoration:none">
+      <a class="c-tech" href="<?= e(url('our-services?cat=' . $slug)) ?>" style="text-decoration:none">
         <span class="c-tech__icon"><?= icon($cat['icon']) ?></span>
         <h3><?= e($cat['short']) ?></h3>
         <small><?= count(treatments_in($slug)) ?> treatments</small>

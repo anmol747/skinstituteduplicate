@@ -81,11 +81,11 @@ require __DIR__ . '/includes/partials/header.php';
 <!-- ================= WHAT WE OFFER ================= -->
 <?php
 $offer = [
-    ['Aesthetics', 'Elevate your beauty with our curated aesthetic treatments designed to enhance your natural features', ['HydraFacial', 'Botulinum toxin'], 'treatments?cat=aesthetics', 'home/offer-aesthetics.webp'],
-    ['Clinical Dermatology', 'Explore the science of skin health with our clinical dermatology services for personalized skincare solutions', ['Acne', 'Psoriasis', 'Vitiligo'], 'treatments?cat=dermatology', 'home/offer-dermatology.webp'],
-    ['Dermatosurgery', "Unlock the artistry of dermatosurgery for precise, transformative results in enhancing your skin's appearance and health.", ['Scar revision', 'Mole removal'], 'treatments?cat=dermatosurgery', 'home/offer-dermatosurgery.webp'],
-    ['Lasers', 'Experience the precision and effectiveness of laser treatments for advanced skincare solutions and rejuvenation', ['Laser hair removal', 'Carbon peel'], 'treatments?cat=lasers', 'home/offer-lasers.webp'],
-    ['Trichology', 'Discover specialized care for your hair and scalp with our expert trichology services.', ['Hair loss', 'PRP for hair'], 'treatments?cat=trichology', 'home/offer-trichology.webp'],
+    ['Aesthetics', 'Elevate your beauty with our curated aesthetic treatments designed to enhance your natural features', ['HydraFacial', 'Botulinum toxin'], 'our-services?cat=aesthetics', 'home/offer-aesthetics.webp'],
+    ['Clinical Dermatology', 'Explore the science of skin health with our clinical dermatology services for personalized skincare solutions', ['Acne', 'Psoriasis', 'Vitiligo'], 'our-services?cat=dermatology', 'home/offer-dermatology.webp'],
+    ['Dermatosurgery', "Unlock the artistry of dermatosurgery for precise, transformative results in enhancing your skin's appearance and health.", ['Scar revision', 'Mole removal'], 'our-services?cat=dermatosurgery', 'home/offer-dermatosurgery.webp'],
+    ['Lasers', 'Experience the precision and effectiveness of laser treatments for advanced skincare solutions and rejuvenation', ['Laser hair removal', 'Carbon peel'], 'our-services?cat=lasers', 'home/offer-lasers.webp'],
+    ['Trichology', 'Discover specialized care for your hair and scalp with our expert trichology services.', ['Hair loss', 'PRP for hair'], 'our-services?cat=trichology', 'home/offer-trichology.webp'],
     ['Venereology', 'Receive comprehensive care for sexually transmitted infections and related conditions through our venereology expertise.', ['Confidential', 'Doctor led'], 'treatments/venereology', 'home/offer-venereology.webp'],
 ];
 ?>
@@ -97,7 +97,7 @@ $offer = [
       <?= eyebrow('What We Offer', 'eyebrow--glass') ?>
       <h2 id="treat-title" class="n-treat__title"><span class="n-line">Six ways expert care</span><span class="n-line"><em>heals your skin</em></span></h2>
     </div>
-    <?= button('View all treatments', url('treatments'), 'light') ?>
+    <?= button('View all treatments', url('our-services'), 'light') ?>
   </div>
 
   <div class="n-treat__grid" data-treat>
@@ -163,7 +163,7 @@ $doc = 'Dr. Kumar Abhishek';
 $cases = [
     ['b' => 'home/case1-before.webp', 'a' => 'home/case1-after.webp', 'cap' => 'Lentigines · Q-switched laser', 't' => 'Lentigines and sun spots', 'p' => 'Dense lentigines across the forehead, eyelids and nose, treated with Q-switched laser at Skinstitute.', 'rows' => [['Concern', 'Lentigines'], ['Treatment', 'Q-switched laser'], ['Treated by', $doc], ['Clinic', 'Skinstitute, Bhubaneswar']], 'h' => url('treatments/freckles-lentigines-removal'), 'thumb' => 'home/thumb1.webp'],
     ['b' => 'home/case2-before.webp', 'a' => 'home/case2-after.webp', 'cap' => 'Acne and pigmentation', 't' => 'Acne and pigmentation', 'p' => 'Active acne and uneven pigmentation on the cheek, cleared with a doctor led acne plan at Skinstitute.', 'rows' => [['Concern', 'Acne, pigmentation'], ['Treatment', 'Acne treatment plan'], ['Treated by', $doc], ['Clinic', 'Skinstitute, Bhubaneswar']], 'h' => url('treatments/acne-treatment'), 'thumb' => 'home/thumb2.webp'],
-    ['b' => 'home/case3-before.webp', 'a' => 'home/case3-after.webp', 'cap' => 'Xanthelasma · Surgical removal', 't' => 'Xanthelasma removal', 'p' => 'A yellowish xanthelasma plaque on the upper eyelid, surgically removed at Skinstitute.', 'rows' => [['Concern', 'Xanthelasma'], ['Treatment', 'Surgical removal'], ['Treated by', $doc], ['Clinic', 'Skinstitute, Bhubaneswar']], 'h' => url('treatments?cat=dermatosurgery'), 'thumb' => 'home/thumb3.webp'],
+    ['b' => 'home/case3-before.webp', 'a' => 'home/case3-after.webp', 'cap' => 'Xanthelasma · Surgical removal', 't' => 'Xanthelasma removal', 'p' => 'A yellowish xanthelasma plaque on the upper eyelid, surgically removed at Skinstitute.', 'rows' => [['Concern', 'Xanthelasma'], ['Treatment', 'Surgical removal'], ['Treated by', $doc], ['Clinic', 'Skinstitute, Bhubaneswar']], 'h' => url('our-services?cat=dermatosurgery'), 'thumb' => 'home/thumb3.webp'],
 ];
 $case_js = array_map(fn ($c) => ['b' => img($c['b']), 'a' => img($c['a']), 'cap' => $c['cap'], 't' => $c['t'], 'p' => $c['p'], 'rows' => $c['rows'], 'h' => $c['h']], $cases);
 $c0 = $cases[0];
@@ -204,7 +204,7 @@ $c0 = $cases[0];
     <div class="n-cases" data-reveal-group>
       <?php foreach ([
           ['04', 'Hair thinning', ['4 sessions', 'PRP for hair'], 'home/prp', 'PRP hair result', url('treatments/prp-hair-treatment')],
-          ['05', 'Hair density', ['3 sessions', 'Growth Factor Concentrate'], 'home/gfc', 'GFC hair result', url('treatments?cat=trichology')],
+          ['05', 'Hair density', ['3 sessions', 'Growth Factor Concentrate'], 'home/gfc', 'GFC hair result', url('our-services?cat=trichology')],
       ] as [$no, $name, $tags, $ba, $alt, $href]): ?>
         <article class="n-case" data-reveal-item>
           <?= case_media(['before' => $ba . '-before.webp', 'after' => $ba . '-after.webp', 'title' => $alt], 'ba n-ba n-ba--small') ?>
@@ -247,8 +247,8 @@ $c0 = $cases[0];
     <div class="n-team__list" data-reveal-group>
       <?php foreach ([
           ['home/team-room.webp', 'Dr. Kumar Abhishek in his consultation room', 'Consultation room', 'Diagnosis first', 'Dr. Kumar Abhishek', 'Skin, hair and nail concerns assessed and planned with the doctor.', ['Consultation', 'Dermoscopy'], url('treatments/dermoscopy'), 'Dermoscopy'],
-          ['home/team-laser.webp', 'Dr. Kumar Abhishek beside a laser device at Skinstitute', 'Laser suite', 'Advanced lasers', 'Q-switched and CO₂ lasers', 'Hair reduction, toning, carbon peel, tattoo removal and resurfacing.', ['Laser toning', 'CO₂ laser'], url('treatments?cat=lasers'), 'Laser treatments'],
-          ['home/team-staff.webp', 'Skinstitute clinic team', 'Care team', 'The Skinstitute team', 'Nayapalli, Bhubaneswar', 'Our team supports you from booking to follow up.', ['Booking', 'Aftercare'], url('contact'), 'Contact the clinic'],
+          ['home/team-laser.webp', 'Dr. Kumar Abhishek beside a laser device at Skinstitute', 'Laser suite', 'Advanced lasers', 'Q-switched and CO₂ lasers', 'Hair reduction, toning, carbon peel, tattoo removal and resurfacing.', ['Laser toning', 'CO₂ laser'], url('our-services?cat=lasers'), 'Laser treatments'],
+          ['home/team-staff.webp', 'Skinstitute clinic team', 'Care team', 'The Skinstitute team', 'Nayapalli, Bhubaneswar', 'Our team supports you from booking to follow up.', ['Booking', 'Aftercare'], url('contact-us'), 'Contact the clinic'],
       ] as [$im, $alt, $lab, $t, $role, $d, $tags, $href, $aria]): ?>
         <div class="n-member" data-reveal-item>
           <picture class="n-member__pic">
@@ -357,14 +357,14 @@ $c0 = $cases[0];
 <!-- ================= EXPERIENCE ================= -->
 <?php
 $exp_cards = [
-    ['Aesthetics', '', '15+', 'Aesthetic treatments', 'HydraFacial, botulinum toxin, dark circle treatment and more aesthetic care.', [['HydraFacial', 'treatments/hydrafacial'], ['Botulinum toxin', 'treatments/botulinum-toxin'], ['Dark circle treatment', 'treatments/dark-circle-treatment']], ['Explore aesthetics', url('treatments?cat=aesthetics')]],
+    ['Aesthetics', '', '15+', 'Aesthetic treatments', 'HydraFacial, botulinum toxin, dark circle treatment and more aesthetic care.', [['HydraFacial', 'treatments/hydrafacial'], ['Botulinum toxin', 'treatments/botulinum-toxin'], ['Dark circle treatment', 'treatments/dark-circle-treatment']], ['Explore aesthetics', url('our-services?cat=aesthetics')]],
     ['Treatments', 'Doctor led', '1000+', 'Aesthetic treatments completed', 'Treatments planned and done by Dr. Kumar Abhishek at the clinic in Nayapalli.', [['Laser hair removal', 'treatments/laser-hair-removal'], ['Carbon peel', 'treatments/laser-carbon-peel'], ['Acne treatment', 'treatments/acne-treatment']], ['Book appointment', url('book')]],
-    ['Patients', '', '500+', 'Satisfied patients', 'Rated Excellent by patients on Google, based on ' . $site['reviews_count'] . ' reviews.', [['Skin doctor', 'treatments?cat=dermatology'], ['Skin specialist', 'treatments?cat=dermatology'], ['Dermatologist', 'about-us#mtd']], ['Read testimonials', $site['reviews_url']]],
+    ['Patients', '', '500+', 'Satisfied patients', 'Rated Excellent by patients on Google, based on ' . $site['reviews_count'] . ' reviews.', [['Skin doctor', 'our-services?cat=dermatology'], ['Skin specialist', 'our-services?cat=dermatology'], ['Dermatologist', 'about-us#mtd']], ['Read testimonials', $site['reviews_url']]],
 ];
 $why_cards = [
     ['Our mission', '', 'Mission', 'To promote and provide clinical, aesthetic and paediatric dermatology and dermatosurgery across Odisha, and take part in research and innovation.', ['Clinical dermatology', 'Aesthetic and paediatric care', 'Research and innovation'], ['About Skinstitute', url('about-us')]],
     ['Our vision', 'Odisha', 'Vision', 'To provide high quality skin care in Odisha and become a leader in excellence and research in the region.', ['High quality skin care', 'Excellence', 'Research'], ['Meet the doctor', url('about-us#mtd')]],
-    ['Our values', '', 'Values', 'Three values guide every visit, every plan and every treatment at the clinic.', ['Patients first', 'Professional culture', 'Social activity'], ['Contact us', url('contact')]],
+    ['Our values', '', 'Values', 'Three values guide every visit, every plan and every treatment at the clinic.', ['Patients first', 'Professional culture', 'Social activity'], ['Contact us', url('contact-us')]],
 ];
 ?>
 <section class="n-section n-pricing n-exp" aria-labelledby="exp-title">
@@ -430,14 +430,14 @@ $why_cards = [
 <!-- ================= WHY CHOOSE ================= -->
 <?php
 $kw = [
-    ['Dermatologist Treatment In Bhubaneswar', 'treatments?cat=dermatology'],
+    ['Dermatologist Treatment In Bhubaneswar', 'our-services?cat=dermatology'],
     ['Botulinum Toxin Treatment In Bhubaneswar', 'treatments/botulinum-toxin'],
     ['Laser Hair Removal Treatment In Bhubaneswar', 'treatments/laser-hair-removal'],
     ['Hydrafacial Treatment In Bhubaneswar', 'treatments/hydrafacial'],
     ['Dark Circle Treatment In Bhubaneswar', 'treatments/dark-circle-treatment'],
     ['Acne Treatment In Bhubaneswar', 'treatments/acne-treatment'],
-    ['Skin Doctor In Bhubaneswar', 'treatments?cat=dermatology'],
-    ['Skin Specialist In Bhubaneswar', 'treatments?cat=dermatology'],
+    ['Skin Doctor In Bhubaneswar', 'our-services?cat=dermatology'],
+    ['Skin Specialist In Bhubaneswar', 'our-services?cat=dermatology'],
 ];
 ?>
 <section class="n-section n-why" aria-labelledby="why-title">

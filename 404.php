@@ -20,8 +20,8 @@ require __DIR__ . '/includes/partials/header.php';
     <p data-hero-fade>The link may be old, or the page may have a new address. Try one of these instead.</p>
     <div class="sg-row" data-hero-fade>
       <?= button('Go to home', url(), 'dark') ?>
-      <?= button('See treatments', url('treatments'), 'outline') ?>
-      <?= button('Contact the clinic', url('contact'), 'outline') ?>
+      <?= button('See treatments', url('our-services'), 'outline') ?>
+      <?= button('Contact the clinic', url('contact-us'), 'outline') ?>
     </div>
   </div>
 </section>

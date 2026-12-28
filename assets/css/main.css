@@ -2024,7 +2024,7 @@ a.ct-card:hover { transform: translateY(-4px); box-shadow: 0 30px 50px -14px rgb
 .site-header[data-tone="dark"] .site-header__phone:hover .site-header__phone-icon, .site-header.is-scrolled .site-header__phone:hover .site-header__phone-icon { background: var(--rose-deep); border-color: var(--rose-deep); color: var(--cream); }
 .site-header .site-header__bar > .site-header__phone + .btn { margin-left: 0; }
 /* Smaller laptops: icon only, so the centred menu keeps its space */
-@media (min-width: 992px) and (max-width: 1199px) { .site-header .site-nav { gap: 18px; } }
+
 @media (max-width: 1399px) {
   .site-header .site-header__bar > .site-header__phone { margin-right: -16px; }
   .site-header__phone-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
@@ -2124,3 +2124,16 @@ a:hover .ab-go .n-round { transform: rotate(45deg); }
 }
 
 .ab-entrance .td-spec { width: 400px; }
+
+/* Header menu with 8 items (Skin, Hair, Laser, About Us, Our Services, Results, Blog, Contact) */
+@media (min-width: 1200px) { .site-header .site-nav { gap: 20px; } }
+/* Small laptops: the full menu does not fit, so it moves into the menu button */
+@media (min-width: 992px) and (max-width: 1199px) {
+  .site-header .site-nav { display: none; }
+  .site-header .menu-toggle { display: grid; }
+}
+.mobile-menu__nav a { font-size: clamp(2rem, 7.5vw, 2.8rem); }
+
+/* About Us entrance photo: closed to a small centre shape until the opening animation runs (no flash) */
+.intro .ab-entrance { clip-path: inset(24% 32% 24% 32% round 40px); }
+.intro .ab-entrance .td-spec { opacity: 0; }

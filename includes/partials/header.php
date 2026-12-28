@@ -27,7 +27,6 @@
 
 <div class="mobile-menu" id="mobile-menu" data-menu hidden>
   <nav class="mobile-menu__nav" aria-label="Mobile">
-    <a href="<?= e(url()) ?>">Home</a>
     <?php foreach ($nav as $item): ?>
       <a href="<?= e(url($item['href'])) ?>"><?= e($item['label']) ?></a>
     <?php endforeach; ?>
