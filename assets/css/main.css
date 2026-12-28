@@ -2264,3 +2264,6 @@ a:hover .ab-go .n-round { transform: rotate(45deg); }
 .n-process + .n-results, .n-section.n-results { padding-top: 0; }
 /* Less space between the hero and About Skinstitute */
 .n-section.n-about { padding-top: clamp(56px, 7.5vw, 108px); }
+/* Patient stories: source line under the reviews */
+.n-reviews .note-line { justify-content: center; flex-wrap: wrap; text-align: center; }
+.n-reviews .note-line a { color: var(--rose-deep); font-weight: 600; text-underline-offset: 3px; }

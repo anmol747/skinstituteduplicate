@@ -43,9 +43,9 @@ $site = [
         ['value' => 15,   'suffix' => '+', 'label' => 'Aesthetic treatments offered'],
         ['value' => 1000, 'suffix' => '+', 'label' => 'Aesthetic treatments completed'],
         ['value' => 500,  'suffix' => '+', 'label' => 'Satisfied patients'],
-        ['value' => 1554, 'suffix' => '',  'label' => 'Patient reviews'],
+        ['value' => 1611, 'suffix' => '',  'label' => 'Patient reviews'],
     ],
-    'reviews_count' => '1,554',
+    'reviews_count' => '1,611',
     'reviews_url'   => 'https://www.google.com/search?q=The+Skinstitute+Dr+Kumar+Abhishek+Bhubaneswar+reviews',
 
     'social' => [
