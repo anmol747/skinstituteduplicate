@@ -2273,3 +2273,5 @@ a:hover .ab-go .n-round { transform: rotate(45deg); }
 .n-review-photo .n-avatar--sm { position: static; inset: auto; width: 26px; height: 26px; border: 1.5px solid rgba(255, 255, 255, .7); }
 /* Patient stories: review card in place of the 1,000+ box fills its column */
 .n-reviews__col > .n-review--fill { flex: 1 1 auto; }
+/* Patient stories: score with short text and Google reviews button */
+.n-score__text { margin: 2px 0 6px; font-size: 14px; line-height: 1.5; color: var(--muted); max-width: 340px; }

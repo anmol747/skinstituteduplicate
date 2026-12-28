@@ -321,11 +321,12 @@ $c0 = $cases[0];
         <?= eyebrow('Patient stories') ?>
         <h2 id="reviews-title" class="display" data-split><span class="n-line">Kind words from</span><span class="n-line"><?= heading_pill('pill-about-glow.jpg') ?> <em>our patients.</em></span></h2>
       </div>
-      <a class="n-score" href="<?= e($site['reviews_url']) ?>" target="_blank" rel="noopener">
+      <div class="n-score">
         <strong><?= e($site['reviews_count']) ?></strong>
         <span class="stars"><?= str_repeat(icon('star'), 5) ?></span>
-        <small>patient reviews on Google</small>
-      </a>
+        <p class="n-score__text">Rated <?= e($site['reviews_rating']) ?> out of 5 by our patients on Google.</p>
+        <?= button('Read Google reviews', $site['gmb_reviews_url'], 'dark', ' target="_blank" rel="noopener"') ?>
+      </div>
     </div>
 
     <div class="n-reviews__grid" data-reveal-group>

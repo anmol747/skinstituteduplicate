@@ -46,6 +46,9 @@ $site = [
         ['value' => 1611, 'suffix' => '',  'label' => 'Patient reviews'],
     ],
     'reviews_count' => '1,611',
+    'reviews_rating' => '4.8',
+    // Google Business Profile: list of all reviews (place_id ChIJaYQ1kYIJGToRufghrujZ8Jc)
+    'gmb_reviews_url' => 'https://search.google.com/local/reviews?placeid=ChIJaYQ1kYIJGToRufghrujZ8Jc',
     'reviews_url'   => 'https://www.google.com/search?q=The+Skinstitute+Dr+Kumar+Abhishek+Bhubaneswar+reviews',
 
     'social' => [
