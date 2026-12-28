@@ -2181,3 +2181,6 @@ a:hover .ab-go .n-round { transform: rotate(45deg); }
 @media (max-width: 479px) { .n-pasf__google { font-size: 18px; } }
 .n-faq--flip .n-faq__side .display { font-size: clamp(36px, 2.6vw + 14px, 52px); }
 @media (max-width: 767px) { .n-faq--flip .n-faq__side .display { font-size: clamp(32px, 9.4vw, 44px); } }
+/* People Also Search For: label and keyword chips centred */
+.n-pasf__label { text-align: center; }
+.n-pasf__chips { justify-content: center; }
