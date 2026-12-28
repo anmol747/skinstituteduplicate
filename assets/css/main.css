@@ -2003,3 +2003,8 @@ a.ct-card:hover { transform: translateY(-4px); box-shadow: 0 30px 50px -14px rgb
   .n-reviews .n-platforms--hl .n-platform > i { display: block; }
   .n-reviews .n-platforms--hl .n-platform__arrow { display: block; }
 }
+/* Footer logo: image mark + white wordmark */
+.site-footer__logo { gap: 12px; }
+.site-footer__logo .logo__mk { width: 42px; }
+.site-footer__logo .logo__wd { display: block; height: 18px; }
+@media (max-width: 600px) { .site-footer__logo .logo__mk { width: 38px; } .site-footer__logo .logo__wd { height: 16px; } }

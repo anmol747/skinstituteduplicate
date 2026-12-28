@@ -18,9 +18,9 @@ if (empty($hide_cta)) {
   ?>
   <div class="site-footer__top">
     <div class="site-footer__brand">
-      <a class="logo logo--light" href="<?= e(url()) ?>">
-        <?php require __DIR__ . '/logo.php'; ?>
-        <span class="logo__text">Skinstitute</span>
+      <a class="logo logo--brand site-footer__logo" href="<?= e(url()) ?>" aria-label="<?= e($site['name']) ?> home">
+        <img class="logo__mk" src="<?= e(img('logo-mark.png')) ?>" alt="" width="153" height="160" loading="lazy">
+        <img class="logo__wd" src="<?= e(img('logo-word-light.png')) ?>" alt="Skinstitute" width="389" height="48" loading="lazy">
       </a>
       <ul class="site-footer__contact">
         <li><?= icon('phone') ?><a href="tel:<?= e($site['phone_raw']) ?>">+91 7289828860</a></li>
