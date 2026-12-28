@@ -43,6 +43,11 @@ function asset(string $path): string
 /** Image path in /assets/img. */
 function img(string $name): string
 {
+    // Serve the WebP copy when one sits next to the JPG/PNG (originals are kept as a fallback source).
+    $webp = preg_replace('/\.(jpe?g|png)$/i', '.webp', $name);
+    if ($webp !== $name && is_file(dirname(__DIR__) . '/assets/img/' . $webp)) {
+        return asset('img/' . $webp);
+    }
     return asset('img/' . $name);
 }
 

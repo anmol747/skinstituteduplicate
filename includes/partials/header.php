@@ -3,9 +3,10 @@
 ?>
 <header class="site-header" data-header data-tone="<?= e($page['header']) ?>">
   <div class="site-header__bar">
-    <a class="logo" href="<?= e(url()) ?>" aria-label="<?= e($site['name']) ?> home">
-      <?php require __DIR__ . '/logo.php'; ?>
-      <span class="logo__text">Skinstitute</span>
+    <a class="logo logo--brand" href="<?= e(url()) ?>" aria-label="<?= e($site['name']) ?> home">
+      <img class="logo__mk" src="<?= e(img('logo-mark.png')) ?>" alt="" width="153" height="160">
+      <img class="logo__wd logo__wd--light" src="<?= e(img('logo-word-light.png')) ?>" alt="Skinstitute" width="389" height="48">
+      <img class="logo__wd logo__wd--dark" src="<?= e(img('logo-word-dark.png')) ?>" alt="" width="389" height="48" aria-hidden="true">
     </a>
     <nav class="site-nav" aria-label="Main">
       <?php foreach ($nav as $item): ?>

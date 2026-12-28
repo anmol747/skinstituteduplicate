@@ -3,68 +3,51 @@ require __DIR__ . '/includes/bootstrap.php';
 
 $page['title'] = 'The Skinstitute | Dermatologist in Bhubaneswar | Dr Kumar Abhishek';
 $page['body_class'] = 'page-home';
-$page['preload'] = 'hero.jpg';
-$page['schema'][] = [
-    '@context' => 'https://schema.org',
-    '@type' => 'FAQPage',
-    'mainEntity' => array_map(fn ($f) => ['@type' => 'Question', 'name' => $f[0], 'acceptedAnswer' => ['@type' => 'Answer', 'text' => $f[1]]], $faqs),
-];
-
+$page['preload'] = 'home/hero.webp';
 $steps = [
-    ['Consult', 'A full skin, hair or nail check with ' . $site['doctor'] . '. We listen first, then examine.', 'step-consult.jpg', 'About 20 min'],
-    ['Diagnose', 'Dermoscopy, a patch test or lab tests when needed, so the plan rests on a clear diagnosis.', 'step-patch.jpg', 'When needed'],
-    ['Treat', 'Medicines, procedures or lasers, matched to your skin type and done with care.', 'step-treat.jpg', 'Per your plan'],
-    ['Follow up', 'Review visits and simple aftercare, so results last and your plan keeps up with your skin.', 'step-aftercare.jpg', 'Ongoing'],
+    ['Consult', 'A one to one consultation with Dr. Kumar Abhishek to understand your skin, hair or nail concern.', 'home/av-doctor.webp', '₹600 consultation'],
+    ['Diagnose', 'A careful examination, with dermoscopy where it helps, and a clear written plan.', 'home/av-diagnose.webp', 'Dermoscopy'],
+    ['Treat', 'Clinical, laser, aesthetic or surgical treatment, done in the clinic at Nayapalli.', 'home/av-treat.webp', 'Doctor led'],
+    ['Follow up', 'Review visits and a home care routine so your results last.', 'home/av-care.webp', 'Aftercare'],
 ];
 
 require __DIR__ . '/includes/partials/head.php';
 require __DIR__ . '/includes/partials/header.php';
 ?>
 
-<?php
-$treat_imgs = ['treat-complexion.jpg', 'treat-calm.jpg', 'treat-laser.jpg', 'treat-profile.jpg', 'treat-renewed.jpg'];
-$step_imgs  = ['step-consult.jpg', 'step-patch.jpg', 'step-treat.jpg', 'step-aftercare.jpg'];
-?>
-
 <!-- ================= HERO ================= -->
-<section class="hero" aria-labelledby="hero-title">
+<section class="hero hero--home" aria-labelledby="hero-title">
   <div class="hero__frame">
-    <img class="hero__img" src="<?= e(img('hero.jpg')) ?>" alt="Woman receiving a gentle laser skin treatment" width="1920" height="1080" fetchpriority="high" data-hero-img>
+    <img class="hero__img" src="<?= e(img('home/hero.webp')) ?>" alt="Patient receiving a laser skin treatment" width="1302" height="868" fetchpriority="high" data-hero-img>
     <div class="hero__shade" aria-hidden="true"></div>
-    <div class="hero__word" aria-hidden="true">Skinstitute</div>
 
     <div class="hero__content">
       <div class="hero__body">
+        <span data-intro="details"><?= eyebrow('Healthy Skin', 'eyebrow--glass') ?></span>
         <h1 id="hero-title" class="hero__title">
-          <span class="line"><span data-intro="title">Skin, treated</span></span>
-          <span class="line"><span data-intro="title">with <span class="h-pill h-pill--hero"><img src="<?= e(img('hero-pill.jpg')) ?>" alt="" width="800" height="400"></span> <em>care.</em></span></span>
+          <span class="line"><span data-intro="title">Find out a new way</span></span>
+          <span class="line"><span data-intro="title">to <span class="h-pill h-pill--hero"><img src="<?= e(img('home/pill-hero.webp')) ?>" alt="" width="460" height="200"></span> <em>traditional</em></span></span>
+          <span class="line"><span data-intro="title"><em>skin care</em></span></span>
         </h1>
-        <p class="hero__lead" data-intro="details">Dermatology, aesthetics, lasers and hair care in Nayapalli, Bhubaneswar. Every plan is made by <?= e($site['doctor']) ?>, after a proper look at your skin.</p>
+        <p class="hero__lead" data-intro="details">Embrace tradition with our holistic skincare services, blending ancient wisdom and modern techniques for radiant, rejuvenated skin.</p>
         <div class="hero__actions" data-intro="actions">
-          <?= button('Book a consultation', url('book'), 'light') ?>
-          <a class="btn btn-glass" href="<?= e(url('treatments')) ?>"><span>View treatments</span></a>
-        </div>
-        <div class="hero__chips" data-intro="chips">
-          <span class="hero__chips-label">Under one roof</span>
-          <?php foreach ($categories as $c): ?><span class="glass-pill"><?= e($c['short']) ?></span><?php endforeach; ?>
+          <?= button('Book appointment', url('book'), 'light') ?>
+          <a class="btn btn-glass" href="<?= e(url('about')) ?>"><span>Know More</span></a>
         </div>
       </div>
 
-      <div class="hero__card glass">
-        <div class="hero__card-top" data-intro="details">
-          <span class="label">First visit</span>
-          <span class="status"><i></i>Booking open</span>
+      <div class="hero__bottom" data-intro="chips">
+        <div class="hero__stats">
+          <?php foreach ([[1254, 'Surgeries'], [20000, 'Patients'], [4000, 'laser treatments']] as [$n, $l]): ?>
+            <div class="hero__stat-item"><strong><span data-count="<?= $n ?>"><?= number_format($n) ?></span>+</strong><span><?= e($l) ?></span></div>
+          <?php endforeach; ?>
         </div>
-        <strong class="hero__card-title" data-intro="details">Consultation <?= e($site['consult_fee']) ?></strong>
-        <p class="hero__card-meta" data-intro="details"><?= e($site['consult_fee_note']) ?>, with <?= e($site['doctor']) ?></p>
-        <div class="hero__bars" data-intro="details"><i class="is-on"></i><i></i><i></i><i></i></div>
-        <p class="hero__card-meta" data-intro="details">Step 1 of 4 · Consult</p>
-      </div>
-
-      <div class="hero__stat">
-        <strong><span data-count="1000">1000</span>+</strong>
-        <p data-intro="details">Aesthetic treatments completed at the clinic</p>
-        <span class="hero__stat-note" data-intro="details"><span class="stars"><?= str_repeat(icon('star'), 5) ?></span><?= e($site['reviews_count']) ?> patient reviews</span>
+        <a class="hero__rating" href="<?= e($site['reviews_url']) ?>" target="_blank" rel="noopener">
+          <span class="hero__faces" aria-hidden="true"><?php foreach (['fav-2', 'fav-3', 'fav-4'] as $f): ?><img src="<?= e(img('home/' . $f . '.webp')) ?>" alt="" width="80" height="80"><?php endforeach; ?></span>
+          <span class="hero__rating-main"><strong>Excellent</strong><small>Based on <?= e($site['reviews_count']) ?> reviews</small></span>
+          <span class="hero__rating-sep" aria-hidden="true"></span>
+          <span class="hero__rating-google"><span class="stars"><?= str_repeat(icon('star'), 5) ?></span><small>Google reviews</small></span>
+        </a>
       </div>
     </div>
   </div>
@@ -74,93 +57,100 @@ $step_imgs  = ['step-consult.jpg', 'step-patch.jpg', 'step-treat.jpg', 'step-aft
 <section class="n-section n-about" aria-labelledby="about-title">
   <div class="container">
     <div class="n-about__top" data-reveal>
-      <?= eyebrow('About the clinic') ?>
-      <p class="n-intro"><?= e($site['name']) ?> is a dermatology clinic in Bhubaneswar where every diagnosis and plan comes from a qualified dermatologist.</p>
+      <?= eyebrow('About Skinstitute') ?>
     </div>
     <h2 id="about-title" class="display n-about__title" data-scrub>
-      <span class="n-line">We treat the skin <?= heading_pill('pill-about-glow.jpg') ?></span>
-      <span class="n-line">you live in, with care <?= heading_pill('pill-treat-laser.jpg') ?></span>
-      <span class="n-line">that is clinical, <em>never rushed.</em></span>
+      <span class="n-line">We plan every treatment <?= heading_pill('home/pill-device.webp') ?></span>
+      <span class="n-line">around your skin, <?= heading_pill('home/pill-consult.webp') ?> your</span>
+      <span class="n-line">goals and your <em>comfort.</em></span>
     </h2>
 
-    <div class="n-stats" data-reveal-group>
-      <?php foreach ($site['stats'] as $s): ?>
-        <div class="n-stat" data-reveal-item>
-          <strong><span data-count="<?= (int) $s['value'] ?>"><?= number_format($s['value']) ?></span><?= e($s['suffix']) ?></strong>
-          <span><?= e($s['label']) ?></span>
-        </div>
-      <?php endforeach; ?>
+    <div class="n-about__row" data-reveal>
+      <p>At Skinstitute, we offer personalized skincare solutions using advanced technology and expert care. Our goal is to enhance your skin's health and beauty, ensuring satisfaction and delivering exceptional results.</p>
+      <?= button('Book appointment', url('book'), 'dark') ?>
     </div>
 
     <div class="n-photos">
-      <figure class="n-photo" data-reveal><img src="<?= e(img('about-consult.jpg')) ?>" alt="Dermatologist reviewing a treatment plan with a patient" loading="lazy" width="900" height="1200"></figure>
-      <figure class="n-photo n-photo--tall" data-reveal><img src="<?= e(img('about-skin.jpg')) ?>" alt="Close up of smooth, even skin on the neck and shoulder" loading="lazy" width="900" height="1200"></figure>
-      <figure class="n-photo" data-reveal><img src="<?= e(img('about-glow.jpg')) ?>" alt="Patient with clear, glowing skin after a facial" loading="lazy" width="900" height="1200"></figure>
+      <figure class="n-photo" data-reveal><img src="<?= e(img('home/trio-1.webp')) ?>" alt="Dermatologist explaining a treatment plan to a patient" loading="lazy" width="560" height="572"></figure>
+      <figure class="n-photo n-photo--tall" data-reveal><img src="<?= e(img('home/trio-2.webp')) ?>" alt="Patient at the clinic" loading="lazy" width="560" height="709"></figure>
+      <figure class="n-photo" data-reveal><img src="<?= e(img('home/trio-3.webp')) ?>" alt="Patient touching her clear skin" loading="lazy" width="560" height="572"></figure>
     </div>
   </div>
 </section>
 
-<!-- ================= WHAT WE TREAT ================= -->
+<!-- ================= WHAT WE OFFER ================= -->
+<?php
+$offer = [
+    ['Aesthetics', 'Elevate your beauty with our curated aesthetic treatments designed to enhance your natural features', ['HydraFacial', 'Botulinum toxin'], 'treatments?cat=aesthetics', 'home/t-aesth.webp'],
+    ['Clinical Dermatology', 'Explore the science of skin health with our clinical dermatology services for personalized skincare solutions', ['Acne', 'Psoriasis', 'Vitiligo'], 'treatments?cat=dermatology', 'home/t-derm.webp'],
+    ['Dermatosurgery', "Unlock the artistry of dermatosurgery for precise, transformative results in enhancing your skin's appearance and health.", ['Scar revision', 'Mole removal'], 'treatments?cat=dermatosurgery', 'home/t-surgery.webp'],
+    ['Lasers', 'Experience the precision and effectiveness of laser treatments for advanced skincare solutions and rejuvenation', ['Laser hair removal', 'Carbon peel'], 'treatments?cat=lasers', 'home/t-laser.webp'],
+    ['Trichology', 'Discover specialized care for your hair and scalp with our expert trichology services.', ['Hair loss', 'PRP for hair'], 'treatments?cat=trichology', 'home/t-tricho.webp'],
+    ['Venereology', 'Receive comprehensive care for sexually transmitted infections and related conditions through our venereology expertise.', ['Confidential', 'Doctor led'], 'treatments/venereology', 'home/t-vener.webp'],
+];
+?>
 <section class="n-plate n-treat" aria-labelledby="treat-title">
   <svg class="n-treat__deco n-treat__deco--a" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="99" fill="none" stroke="currentColor"/></svg>
   <svg class="n-treat__deco n-treat__deco--b" viewBox="0 0 400 400" aria-hidden="true"><circle cx="200" cy="200" r="199" fill="none" stroke="currentColor"/><circle cx="200" cy="200" r="150" fill="none" stroke="currentColor"/></svg>
   <div class="n-treat__head">
     <div>
-      <?= eyebrow('What we treat', 'eyebrow--glass') ?>
-      <h2 id="treat-title" class="n-treat__title"><span class="n-line">Five areas of care,</span><span class="n-line">one clinic</span></h2>
+      <?= eyebrow('What We Offer', 'eyebrow--glass') ?>
+      <h2 id="treat-title" class="n-treat__title"><span class="n-line">Six ways expert care</span><span class="n-line"><em>heals your skin</em></span></h2>
     </div>
     <?= button('View all treatments', url('treatments'), 'light') ?>
   </div>
 
   <div class="n-treat__grid" data-treat>
     <div class="n-treat__list">
-      <?php $i = 0; foreach ($categories as $slug => $c): $list = treatments_in($slug); ?>
+      <?php foreach ($offer as $i => [$name, $text, $chips, $href, $photo]): ?>
         <div class="n-treat__item<?= $i === 0 ? ' is-open' : '' ?>" data-treat-item="<?= $i ?>">
           <button class="n-treat__row" type="button" data-treat-head aria-expanded="<?= $i === 0 ? 'true' : 'false' ?>">
             <span class="n-treat__num"><?= sprintf('%02d', $i + 1) ?></span>
-            <span class="n-treat__name"><?= e($c['name']) ?></span>
+            <span class="n-treat__name"><?= e($name) ?></span>
             <span class="n-treat__arrow"><?= icon('arrow-ur') ?></span>
           </button>
           <div class="n-treat__body"><div>
-            <p><?= e($c['intro']) ?></p>
-            <div class="n-treat__tags"><span class="glass-pill"><?= count($list) ?> treatments</span><span class="glass-pill">Doctor-led</span></div>
-            <a class="n-treat__link" href="<?= e(url('treatments?cat=' . $slug)) ?>">See <?= e(strtolower($c['short'])) ?> treatments <?= icon('arrow') ?></a>
+            <p><?= e($text) ?></p>
+            <div class="n-treat__tags">
+              <?php foreach ($chips as $c): ?><span class="glass-pill"><?= e($c) ?></span><?php endforeach; ?>
+              <a class="n-treat__more" href="<?= e(url($href)) ?>">Know More</a>
+            </div>
           </div></div>
         </div>
-      <?php $i++; endforeach; ?>
+      <?php endforeach; ?>
     </div>
 
-    <div class="n-treat__media" aria-hidden="true">
-      <?php $i = 0; foreach ($categories as $slug => $c): $list = treatments_in($slug); ?>
+    <div class="n-treat__media">
+      <?php foreach ($offer as $i => [$name, , , , $photo]): ?>
         <figure class="n-treat__photo<?= $i === 0 ? ' is-active' : '' ?>" data-treat-img="<?= $i ?>">
-          <img src="<?= e(img($treat_imgs[$i] ?? $c['image'])) ?>" alt="" loading="lazy" width="1400" height="1400">
-          <figcaption class="n-treat__chip">
-            <span class="n-treat__chip-icon"><?= icon($c['icon']) ?></span>
-            <span><strong><?= e($list[0]['name']) ?>, <?= e($list[1]['name']) ?></strong><small>and <?= count($list) - 2 ?> more</small></span>
-          </figcaption>
+          <img src="<?= e(img($photo)) ?>" alt="<?= e($name) ?> at Skinstitute" loading="<?= $i === 0 ? 'eager' : 'lazy' ?>" width="640" height="762">
         </figure>
-      <?php $i++; endforeach; ?>
+      <?php endforeach; ?>
+      <div class="n-treat__chip">
+        <span class="n-treat__chip-icon"><?= icon('calendar') ?></span>
+        <span><strong>Consultation fee <?= e($site['consult_fee']) ?></strong><small>Effective 1st January 2027</small></span>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- ================= HOW IT WORKS ================= -->
+<!-- ================= OUR PROCESS ================= -->
 <section class="n-section n-process" aria-labelledby="steps-title">
   <div class="container">
     <div class="n-head n-head--center">
-      <?= eyebrow('How it works') ?>
-      <h2 id="steps-title" class="display" data-split>Four steps to <?= heading_pill('pill-step-consult.jpg') ?> clearer <em>skin.</em></h2>
+      <?= eyebrow('Our process') ?>
+      <h2 id="steps-title" class="display" data-split>Four visits to <?= heading_pill('home/pill-steps.webp') ?> clearer <em>skin.</em></h2>
     </div>
     <div class="n-process__grid" data-reveal-group>
-      <?php foreach ($steps as $n => [$title, $text, $image, $time]): ?>
+      <?php foreach ($steps as $n => [$title, $text, $image, $tag]): ?>
         <article class="n-step<?= $n === 2 ? ' is-dark' : '' ?>" data-reveal-item>
           <div class="n-step__top">
             <span class="n-step__num"><?= sprintf('%02d', $n + 1) ?></span>
-            <img class="n-step__avatar" src="<?= e(img($step_imgs[$n])) ?>" alt="" loading="lazy" width="130" height="130">
+            <img class="n-step__avatar" src="<?= e(img($image)) ?>" alt="" loading="lazy" width="120" height="120">
           </div>
           <h3><?= e($title) ?></h3>
           <p><?= e($text) ?></p>
-          <span class="tag"><?= e($time) ?></span>
+          <span class="tag"><?= e($tag) ?></span>
         </article>
       <?php endforeach; ?>
     </div>
@@ -168,53 +158,67 @@ $step_imgs  = ['step-consult.jpg', 'step-patch.jpg', 'step-treat.jpg', 'step-aft
 </section>
 
 <!-- ================= RESULTS ================= -->
+<?php
+$doc = 'Dr. Kumar Abhishek';
+$cases = [
+    ['b' => 'home/case1-before.webp', 'a' => 'home/case1-after.webp', 'cap' => 'Lentigines · Q-switched laser', 't' => 'Lentigines and sun spots', 'p' => 'Dense lentigines across the forehead, eyelids and nose, treated with Q-switched laser at Skinstitute.', 'rows' => [['Concern', 'Lentigines'], ['Treatment', 'Q-switched laser'], ['Treated by', $doc], ['Clinic', 'Skinstitute, Bhubaneswar']], 'h' => url('treatments/freckles-lentigines-removal'), 'thumb' => 'home/thumb1.webp'],
+    ['b' => 'home/case2-before.webp', 'a' => 'home/case2-after.webp', 'cap' => 'Acne and pigmentation', 't' => 'Acne and pigmentation', 'p' => 'Active acne and uneven pigmentation on the cheek, cleared with a doctor led acne plan at Skinstitute.', 'rows' => [['Concern', 'Acne, pigmentation'], ['Treatment', 'Acne treatment plan'], ['Treated by', $doc], ['Clinic', 'Skinstitute, Bhubaneswar']], 'h' => url('treatments/acne-treatment'), 'thumb' => 'home/thumb2.webp'],
+    ['b' => 'home/case3-before.webp', 'a' => 'home/case3-after.webp', 'cap' => 'Xanthelasma · Surgical removal', 't' => 'Xanthelasma removal', 'p' => 'A yellowish xanthelasma plaque on the upper eyelid, surgically removed at Skinstitute.', 'rows' => [['Concern', 'Xanthelasma'], ['Treatment', 'Surgical removal'], ['Treated by', $doc], ['Clinic', 'Skinstitute, Bhubaneswar']], 'h' => url('treatments?cat=dermatosurgery'), 'thumb' => 'home/thumb3.webp'],
+];
+$case_js = array_map(fn ($c) => ['b' => img($c['b']), 'a' => img($c['a']), 'cap' => $c['cap'], 't' => $c['t'], 'p' => $c['p'], 'rows' => $c['rows'], 'h' => $c['h']], $cases);
+$c0 = $cases[0];
+?>
 <section class="n-section n-results" aria-labelledby="results-title">
   <div class="container">
     <div class="n-head n-head--split">
       <div>
-        <?= eyebrow('Real results') ?>
-        <h2 id="results-title" class="display" data-split><span class="n-line">Real skin, <?= heading_pill('pill-about-glow.jpg') ?></span><span class="n-line">real <em>results.</em></span></h2>
+        <?= eyebrow('Real Time Before & After Gallery') ?>
+        <h2 id="results-title" class="display" data-split><span class="n-line">Real skin, <?= heading_pill('home/pill-results.webp') ?></span><span class="n-line">real <em>results.</em></span></h2>
       </div>
-      <p class="n-intro">Each case shows the same area before and after, photographed the same way, with the plan behind it.</p>
+      <p class="n-intro">Every case is a Skinstitute patient. Drag across each photo to compare before and after.</p>
     </div>
 
-    <div class="n-case-feature" data-reveal>
-      <?= case_media(['photo' => 'aes-peel.jpg', 'before' => 'ba-acne-before.jpg', 'after' => 'ba-acne-after.jpg', 'title' => 'Acne and acne marks (sample image)', 'caption' => 'Sample case · acne'], 'ba n-ba') ?>
+    <div class="n-case-feature" data-reveal data-cases="<?= e(json_encode($case_js, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES)) ?>">
+      <?= case_media(['before' => $c0['b'], 'after' => $c0['a'], 'title' => $c0['t'], 'caption' => $c0['cap']], 'ba n-ba') ?>
       <div class="n-case-feature__info">
-        <div>
-          <div class="n-case-feature__top"><span class="glass-pill glass-pill--icon"><?= icon('sparkle') ?>Case 01</span><span class="n-counter">01 / 03</span></div>
-          <h3>Acne and acne marks</h3>
-          <p>Describe the patient's concern, the plan and how the skin changed. Use only real cases with written consent.</p>
+        <div data-case-text>
+          <div class="n-case-feature__top"><span class="glass-pill glass-pill--icon"><?= icon('sparkle') ?><span data-case-no>Case 01</span></span><span class="n-counter" data-case-count>01 / 03</span></div>
+          <h3 data-case-title><?= e($c0['t']) ?></h3>
+          <p data-case-text-p><?= e($c0['p']) ?></p>
         </div>
-        <dl class="n-facts">
-          <div><dt>Treatment</dt><dd>Add treatment</dd></div>
-          <div><dt>Sessions</dt><dd>Add number</dd></div>
-          <div><dt>Downtime</dt><dd>Add details</dd></div>
-          <div><dt>Result at</dt><dd>Add weeks</dd></div>
+        <dl class="n-facts" data-case-rows>
+          <?php foreach ($c0['rows'] as [$k, $v]): ?><div><dt><?= e($k) ?></dt><dd><?= e($v) ?></dd></div><?php endforeach; ?>
         </dl>
         <div class="n-case-feature__foot">
-          <?= button('See this treatment', url('treatments/acne-treatment'), 'light') ?>
-          <div class="n-thumbs"><span class="is-active"><img src="<?= e(img('aes-peel.jpg')) ?>" alt="" loading="lazy"></span><span><img src="<?= e(img('treat-laser.jpg')) ?>" alt="" loading="lazy"></span><span><img src="<?= e(img('hair-scalp-exam.jpg')) ?>" alt="" loading="lazy"></span><a href="<?= e(url('results')) ?>">Browse all results</a></div>
+          <a class="btn btn-light" href="<?= e($c0['h']) ?>" data-case-link><span>See this treatment</span><span class="btn-dot"><?= icon('arrow-ur') ?></span></a>
+          <div class="n-thumbs">
+            <?php foreach ($cases as $i => $c): ?>
+              <button type="button" class="<?= $i === 0 ? 'is-active' : '' ?>" data-case-thumb="<?= $i ?>" aria-label="Show case <?= $i + 1 ?>: <?= e($c['t']) ?>" aria-pressed="<?= $i === 0 ? 'true' : 'false' ?>"><img src="<?= e(img($c['thumb'])) ?>" alt="" width="160" height="94" loading="lazy"></button>
+            <?php endforeach; ?>
+            <a href="<?= e(url('results')) ?>">Browse all results</a>
+          </div>
         </div>
       </div>
     </div>
 
     <div class="n-cases" data-reveal-group>
-      <?php foreach ([['02', 'Pigmentation', ['Add sessions', 'Laser toning'], 'treat-laser.jpg', 'ba-pigment'], ['03', 'Hair loss', ['Add sessions', 'PRP'], 'hair-scalp-exam.jpg', 'ba-hairloss']] as [$no, $name, $tags, $photo, $ba]): ?>
+      <?php foreach ([
+          ['04', 'Hair thinning', ['4 sessions', 'PRP for hair'], 'home/prp', 'PRP hair result', url('treatments/prp-hair-treatment')],
+          ['05', 'Hair density', ['3 sessions', 'Growth Factor Concentrate'], 'home/gfc', 'GFC hair result', url('treatments?cat=trichology')],
+      ] as [$no, $name, $tags, $ba, $alt, $href]): ?>
         <article class="n-case" data-reveal-item>
-          <?= case_media(['photo' => $photo, 'before' => $ba . '-before.jpg', 'after' => $ba . '-after.jpg', 'title' => $name . ' (sample image)'], 'ba n-ba n-ba--small') ?>
+          <?= case_media(['before' => $ba . '-before.webp', 'after' => $ba . '-after.webp', 'title' => $alt], 'ba n-ba n-ba--small') ?>
           <div class="n-case__foot">
             <div>
               <span class="n-case__label">Case <?= $no ?></span>
-              <h3><a href="<?= e(url('results')) ?>"><?= e($name) ?></a></h3>
+              <h3><a href="<?= e($href) ?>"><?= e($name) ?></a></h3>
               <div class="n-tags"><?php foreach ($tags as $t): ?><span class="tag"><?= e($t) ?></span><?php endforeach; ?></div>
             </div>
-            <a class="n-round" href="<?= e(url('results')) ?>" aria-label="See <?= e(strtolower($name)) ?> results"><?= icon('arrow-ur') ?></a>
+            <a class="n-round" href="<?= e($href) ?>" aria-label="<?= e($tags[1]) ?>"><?= icon('arrow-ur') ?></a>
           </div>
         </article>
       <?php endforeach; ?>
     </div>
-    <p class="note-line"><?= icon('shield') ?>Sample images for layout only, not real patient results. Replace them with real before and after photos, shared with each patient's written consent.</p>
   </div>
 </section>
 
@@ -222,241 +226,274 @@ $step_imgs  = ['step-consult.jpg', 'step-patch.jpg', 'step-treat.jpg', 'step-aft
 <section class="n-plate n-team" aria-labelledby="doctor-title">
   <div class="n-head n-head--stack">
     <?= eyebrow('Meet the doctor') ?>
-    <h2 id="doctor-title" class="display" data-split><span class="n-line">Care from a doctor</span><span class="n-line">who <?= heading_pill('pill-step-consult.jpg') ?> <em>takes his time.</em></span></h2>
-    <p class="n-intro">Every diagnosis and treatment plan at the clinic is made by <?= e($site['doctor']) ?>, a certified dermatologist.</p>
+    <h2 id="doctor-title" class="display" data-split><span class="n-line">Care from people</span><span class="n-line">who <?= heading_pill('home/pill-doctor.webp') ?> <em>take their time.</em></span></h2>
+    <p class="n-intro">Dr. Kumar Abhishek founded Skinstitute to bring clinical, aesthetic and paediatric dermatology and dermatosurgery together under one roof in Bhubaneswar.</p>
   </div>
 
   <div class="n-team__grid">
-    <a class="n-team__feature" href="<?= e(url('about#doctor')) ?>" data-reveal>
-      <img src="<?= e(img('clinic-room.jpg')) ?>" alt="Treatment room at The Skinstitute, Nayapalli" loading="lazy" width="2000" height="1333">
+    <a class="n-team__feature n-team__feature--doctor" href="<?= e(url('about#doctor')) ?>" data-reveal>
+      <img src="<?= e(img('home/team-doctor.webp')) ?>" alt="Dr. Kumar Abhishek at DERMACON, the national conference of the IADVL" loading="lazy" width="600" height="857">
       <span class="n-team__shade" aria-hidden="true"></span>
-      <span class="glass-pill glass-pill--dark n-team__status"><i class="dot"></i>Taking appointments</span>
+      <span class="glass-pill glass-pill--dark n-team__status">Founder, Skinstitute</span>
       <span class="n-team__info">
-        <span class="n-team__line">Every plan starts with a proper look at your skin.</span>
+        <q class="n-team__line">Patients first, professional culture and social activity are the values we work by.</q>
         <span class="n-team__name-row">
-          <span><strong class="n-team__name"><?= e($site['doctor']) ?></strong><small><?= e($site['doctor_role']) ?></small></span>
+          <span><strong class="n-team__name">Dr. Kumar Abhishek</strong><small>MD, Dermatology, Venereology &amp; Leprosy · Board certified</small></span>
           <span class="n-round n-round--light"><?= icon('arrow-ur') ?></span>
         </span>
-        <span class="n-tags"><span class="glass-pill">Dermatology</span><span class="glass-pill">Cosmetology</span><span class="glass-pill">Trichology</span></span>
+        <span class="n-tags"><span class="glass-pill">Dermatology</span><span class="glass-pill">Lasers</span><span class="glass-pill">10 yrs</span></span>
       </span>
     </a>
     <div class="n-team__list" data-reveal-group>
       <?php foreach ([
-          ['step-consult.jpg', 'Every visit', 'Diagnosis first', 'You are examined before anything is suggested', ['Dermoscopy', 'Patch test']],
-          ['clinic-device.jpg', 'Under one roof', 'Medical and aesthetic', 'Lasers, peels, hair care and minor surgery', ['Lasers', 'Dermatosurgery']],
-          ['clinic-lounge.jpg', 'Clear costs', 'Plans explained upfront', 'Sessions, aftercare and cost shared first', ['No pressure', 'Follow-ups']],
-      ] as [$im, $lab, $t, $d, $tags]): ?>
+          ['home/team-room.webp', 'Dr. Kumar Abhishek in his consultation room', 'Consultation room', 'Diagnosis first', 'Dr. Kumar Abhishek', 'Skin, hair and nail concerns assessed and planned with the doctor.', ['Consultation', 'Dermoscopy'], url('treatments/dermoscopy'), 'Dermoscopy'],
+          ['home/team-laser.webp', 'Dr. Kumar Abhishek beside a laser device at Skinstitute', 'Laser suite', 'Advanced lasers', 'Q-switched and CO₂ lasers', 'Hair reduction, toning, carbon peel, tattoo removal and resurfacing.', ['Laser toning', 'CO₂ laser'], url('treatments?cat=lasers'), 'Laser treatments'],
+          ['home/team-staff.webp', 'Skinstitute clinic team', 'Care team', 'The Skinstitute team', 'Nayapalli, Bhubaneswar', 'Our team supports you from booking to follow up.', ['Booking', 'Aftercare'], url('contact'), 'Contact the clinic'],
+      ] as [$im, $alt, $lab, $t, $role, $d, $tags, $href, $aria]): ?>
         <div class="n-member" data-reveal-item>
-          <img class="n-member__img" src="<?= e(img($im)) ?>" alt="" loading="lazy" width="360" height="448">
+          <picture class="n-member__pic">
+            <source media="(max-width: 767px)" srcset="<?= e(img(str_replace('.webp', '-w.webp', $im))) ?>">
+            <img class="n-member__img" src="<?= e(img($im)) ?>" alt="<?= e($alt) ?>" loading="lazy" width="360" height="443">
+          </picture>
           <div class="n-member__body">
             <span class="n-member__label"><?= e($lab) ?></span>
             <h3><?= e($t) ?></h3>
+            <span class="n-member__role"><?= e($role) ?></span>
             <p><?= e($d) ?></p>
             <div class="n-tags"><?php foreach ($tags as $tg): ?><span class="tag"><?= e($tg) ?></span><?php endforeach; ?></div>
           </div>
-          <span class="n-round"><?= icon('arrow-ur') ?></span>
+          <a class="n-round" href="<?= e($href) ?>" aria-label="<?= e($aria) ?>"><?= icon('arrow-ur') ?></a>
         </div>
       <?php endforeach; ?>
     </div>
   </div>
   <div class="n-team__checks">
-    <?php foreach (['Qualified dermatologist', 'Diagnosis before treatment', 'Settings matched to Indian skin', 'Every plan made by the doctor'] as $c): ?>
+    <?php foreach (['Board certified dermatologist', 'MD, Bangalore Medical College (RGUHS)', 'Alumnus, SCB Medical College, Cuttack', '10 years of expertise'] as $c): ?>
       <span><i><?= icon('check') ?></i><?= e($c) ?></span>
     <?php endforeach; ?>
   </div>
 </section>
 
 <!-- ================= REVIEWS ================= -->
+<?php
+$stars = '<span class="stars">' . str_repeat(icon('star'), 5) . '</span>';
+$review = function (string $text, string $ini, string $name) use ($stars): string {
+    return '<figure class="n-review" data-reveal-item>'
+        . '<div class="n-review__top">' . $stars . '<span class="tag">Google review</span></div>'
+        . '<blockquote>' . e($text) . '</blockquote>'
+        . '<figcaption class="n-review__author"><span class="n-avatar">' . e($ini) . '</span><span><strong>' . e($name) . '</strong><small>Patient</small></span><span class="n-verified">' . icon('check') . '</span></figcaption>'
+        . '</figure>';
+};
+?>
 <section class="n-section n-reviews" aria-labelledby="reviews-title">
   <div class="container">
     <div class="n-head n-head--split">
       <div>
-        <?= eyebrow('Patient stories') ?>
-        <h2 id="reviews-title" class="display" data-split><span class="n-line">Kind words from</span><span class="n-line"><?= heading_pill('pill-about-glow.jpg') ?> <em>our patients.</em></span></h2>
+        <?= eyebrow('What People Say') ?>
+        <h2 id="reviews-title" class="display" data-split><span class="n-line">Kind words from</span><span class="n-line"><?= heading_pill('home/pill-care.webp') ?> <em>our patients.</em></span></h2>
       </div>
       <a class="n-score" href="<?= e($site['reviews_url']) ?>" target="_blank" rel="noopener">
-        <strong><?= e($site['reviews_count']) ?></strong>
-        <span class="stars"><?= str_repeat(icon('star'), 5) ?></span>
-        <small>patient reviews on Google</small>
+        <strong><span data-count="1554">1,554</span></strong>
+        <?= $stars ?>
+        <small>Excellent · Based on <?= e($site['reviews_count']) ?> reviews</small>
       </a>
     </div>
 
     <div class="n-reviews__grid" data-reveal-group>
       <div class="n-reviews__col">
-        <figure class="n-review" data-reveal-item>
-          <div class="n-review__top"><span class="stars"><?= str_repeat(icon('star'), 5) ?></span><span class="tag">Treatment</span></div>
-          <blockquote>Paste a real patient review here, in the patient's own words. Keep it to two or three lines.</blockquote>
-          <figcaption class="n-review__author"><span class="n-avatar">AB</span><span><strong>Patient name</strong><small>Area, Bhubaneswar</small></span><span class="n-verified"><?= icon('check') ?></span></figcaption>
-        </figure>
+        <?= $review("Always a great experience, doctor only recommends what's absolutely needed, never more. Trust them!", 'S', 'Shruti') ?>
         <figure class="n-review n-review--rose" data-reveal-item>
           <?= icon('quote', 'n-review__quote') ?>
-          <blockquote class="n-review__big">Paste a short, real patient quote here.</blockquote>
-          <span class="glass-pill">Treatment</span>
-          <figcaption class="n-review__author n-review__author--light"><span class="n-avatar">AB</span><span><strong>Patient name</strong><small>Area, Bhubaneswar</small></span><span class="n-verified"><?= icon('check') ?></span></figcaption>
+          <blockquote class="n-review__long" id="review-long" data-clamp>Dr Kukar Abhishek 🙏🏻. Respect him. I went with my son 2 months back with his extreme skin infection and the medicine he prescribed just magically cured him within a week. Yesterday I went to him again for myself with exzema and scabies. Within 24 hours I'm feeling so relaxed as if nothing happened. His diagnosis is superb. Very cooperative and helping staff members. will give you detailed medicine routine which you can't forget even if you wish to</blockquote>
+          <button class="n-review__more" type="button" aria-expanded="false" aria-controls="review-long" data-clamp-btn>Read more</button>
+          <span class="glass-pill">Google review</span>
+          <figcaption class="n-review__author n-review__author--light"><span class="n-avatar">SB</span><span><strong>Saikat Bhattacharya</strong><small>Patient</small></span><span class="n-verified"><?= icon('check') ?></span></figcaption>
         </figure>
       </div>
       <div class="n-reviews__col">
         <figure class="n-review-photo" data-reveal-item>
-          <img src="<?= e(img('treat-calm.jpg')) ?>" alt="Patient with calm, even skin" loading="lazy" width="1400" height="1400">
+          <img src="<?= e(img('home/review-photo.webp')) ?>" alt="Patient on a pink background" loading="lazy" width="620" height="560">
           <figcaption class="n-review-photo__glass">
-            <span class="stars"><?= str_repeat(icon('star'), 5) ?></span>
-            <span>Add a one-line patient review.</span>
-            <small><strong>Patient name</strong> · Treatment</small>
+            <?= $stars ?>
+            <span>Best dermatologist in bhubaneswar</span>
+            <small><strong>Rakesh Nayak</strong> · Google review</small>
           </figcaption>
         </figure>
-        <figure class="n-review" data-reveal-item>
-          <div class="n-review__top"><span class="stars"><?= str_repeat(icon('star'), 5) ?></span><span class="tag">Treatment</span></div>
-          <blockquote>Paste a real patient review here, in the patient's own words. Keep it to two or three lines.</blockquote>
-          <figcaption class="n-review__author"><span class="n-avatar">AB</span><span><strong>Patient name</strong><small>Area, Bhubaneswar</small></span><span class="n-verified"><?= icon('check') ?></span></figcaption>
-        </figure>
+        <?= $review('Very good service', 'SG', 'Sasmita Gantayat') ?>
       </div>
       <div class="n-reviews__col">
         <div class="n-review-stat" data-reveal-item>
-          <strong><span data-count="1000">1000</span>+</strong>
-          <p>aesthetic treatments completed at the clinic, with <?= e($site['reviews_count']) ?> patient reviews on Google.</p>
+          <strong><span data-count="20">20</span>K+</strong>
+          <p>patients have trusted Skinstitute with their skin, hair and nails.</p>
           <span class="n-bar"><i></i></span>
         </div>
-        <figure class="n-review" data-reveal-item>
-          <div class="n-review__top"><span class="stars"><?= str_repeat(icon('star'), 5) ?></span><span class="tag">Treatment</span></div>
-          <blockquote>Paste a real patient review here, in the patient's own words. Keep it to two or three lines.</blockquote>
-          <figcaption class="n-review__author"><span class="n-avatar">AB</span><span><strong>Patient name</strong><small>Area, Bhubaneswar</small></span><span class="n-verified"><?= icon('check') ?></span></figcaption>
-        </figure>
+        <?= $review('Good Doctor', 'AB', 'ajit behera') ?>
+        <?= $review('Extent', 'JS', 'Jagabandhu sahoo') ?>
       </div>
     </div>
 
-    <div class="n-platforms">
-      <span class="n-platforms__label">Find us on</span>
+    <div class="n-platforms n-rated">
+      <span class="n-platforms__label">Rated on</span>
       <a class="n-platform" href="<?= e($site['reviews_url']) ?>" target="_blank" rel="noopener">
         <strong>Google</strong><i aria-hidden="true"></i>
-        <span><b><?= e($site['reviews_count']) ?></b><small>patient reviews</small></span>
+        <span><b>Excellent <?= $stars ?></b><small><?= e($site['reviews_count']) ?> reviews</small></span>
         <?= icon('arrow-ur', 'n-platform__arrow') ?>
       </a>
-      <a class="n-platform" href="<?= e($site['social']['Instagram']) ?>" target="_blank" rel="noopener">
-        <strong>Instagram</strong><i aria-hidden="true"></i>
-        <span><b>Skin tips</b><small>and clinic updates</small></span>
-        <?= icon('arrow-ur', 'n-platform__arrow') ?>
-      </a>
-      <a class="n-platform" href="<?= e($site['social']['YouTube']) ?>" target="_blank" rel="noopener">
-        <strong>YouTube</strong><i aria-hidden="true"></i>
-        <span><b>Videos</b><small>treatment explainers</small></span>
+      <span class="n-platforms__label">More reviews</span>
+      <a class="n-platform n-platform--link" href="<?= e($site['reviews_url']) ?>" target="_blank" rel="noopener">
+        <span><b>Read all testimonials</b></span>
         <?= icon('arrow-ur', 'n-platform__arrow') ?>
       </a>
     </div>
-    <p class="note-line"><?= icon('shield') ?>Placeholder reviews. Copy real reviews with the patient's permission, or embed your Google reviews.</p>
   </div>
 </section>
 
-<!-- ================= PRICING ================= -->
-<section class="n-section n-pricing" aria-labelledby="pricing-title">
+<!-- ================= EXPERIENCE ================= -->
+<?php
+$exp_cards = [
+    ['Aesthetics', '', '15+', 'Aesthetic treatments', 'HydraFacial, botulinum toxin, dark circle treatment and more aesthetic care.', [['HydraFacial', 'treatments/hydrafacial'], ['Botulinum toxin', 'treatments/botulinum-toxin'], ['Dark circle treatment', 'treatments/dark-circle-treatment']], ['Explore aesthetics', url('treatments?cat=aesthetics')]],
+    ['Treatments', 'Doctor led', '1000+', 'Aesthetic treatments completed', 'Treatments planned and done by Dr. Kumar Abhishek at the clinic in Nayapalli.', [['Laser hair removal', 'treatments/laser-hair-removal'], ['Carbon peel', 'treatments/laser-carbon-peel'], ['Acne treatment', 'treatments/acne-treatment']], ['Book appointment', url('book')]],
+    ['Patients', '', '500+', 'Satisfied patients', 'Rated Excellent by patients on Google, based on ' . $site['reviews_count'] . ' reviews.', [['Skin doctor', 'treatments?cat=dermatology'], ['Skin specialist', 'treatments?cat=dermatology'], ['Dermatologist', 'about#doctor']], ['Read testimonials', $site['reviews_url']]],
+];
+$why_cards = [
+    ['Our mission', '', 'Mission', 'To promote and provide clinical, aesthetic and paediatric dermatology and dermatosurgery across Odisha, and take part in research and innovation.', ['Clinical dermatology', 'Aesthetic and paediatric care', 'Research and innovation'], ['About Skinstitute', url('about')]],
+    ['Our vision', 'Odisha', 'Vision', 'To provide high quality skin care in Odisha and become a leader in excellence and research in the region.', ['High quality skin care', 'Excellence', 'Research'], ['Meet the doctor', url('about#doctor')]],
+    ['Our values', '', 'Values', 'Three values guide every visit, every plan and every treatment at the clinic.', ['Patients first', 'Professional culture', 'Social activity'], ['Contact us', url('contact')]],
+];
+?>
+<section class="n-section n-pricing n-exp" aria-labelledby="exp-title">
   <div class="container">
     <div class="tabs" data-tabs>
       <div class="n-head n-head--split">
         <div>
-          <?= eyebrow('Upfront pricing') ?>
-          <h2 id="pricing-title" class="display" data-split><span class="n-line">Simple, honest</span><span class="n-line"><?= heading_pill('pill-treat-laser.jpg') ?> <em>pricing.</em></span></h2>
+          <?= eyebrow('Perfect Healthy Skin For You') ?>
+          <h2 id="exp-title" class="display" data-split><span class="n-line">Ten years of</span><span class="n-line"><?= heading_pill('home/pill-clinic.webp') ?> <em>expert care.</em></span></h2>
         </div>
-        <div class="n-tabs" role="tablist" aria-label="Pricing">
-          <button class="n-tabs__tab" role="tab" id="tab-consult" aria-controls="panel-consult" aria-selected="true">Consultation</button>
-          <?php if ($site['offers']): ?>
-            <button class="n-tabs__tab" role="tab" id="tab-offers" aria-controls="panel-offers" aria-selected="false" tabindex="-1">Current offers <span class="n-save">10% off</span></button>
-          <?php endif; ?>
+        <div class="n-tabs" role="tablist" aria-label="About the clinic">
+          <button class="n-tabs__tab" role="tab" id="tab-exp" aria-controls="panel-exp" aria-selected="true">Our experience</button>
+          <button class="n-tabs__tab" role="tab" id="tab-why" aria-controls="panel-why" aria-selected="false" tabindex="-1">Mission &amp; values <span class="n-save">Our why</span></button>
         </div>
       </div>
+      <p class="n-exp__lead" data-reveal>Discover your path to perfect, healthy skin with our tailored treatments at Skinstitute. Our expertise and advanced technology combine to rejuvenate and enhance your natural beauty, ensuring radiant and glowing skin.</p>
 
-      <div role="tabpanel" id="panel-consult" aria-labelledby="tab-consult">
+      <div role="tabpanel" id="panel-exp" aria-labelledby="tab-exp">
         <div class="n-prices">
-          <article class="n-price">
-            <div>
-              <span class="n-price__name">Doctor consultation</span>
-              <p class="n-price__amount"><strong><?= e($site['consult_fee']) ?></strong><span>per visit</span></p>
-              <p class="n-price__desc"><?= e($site['consult_fee_note']) ?>, with <?= e($site['doctor']) ?>.</p>
-              <ul class="n-price__list">
-                <li><?= icon('check') ?>Examination by the dermatologist</li>
-                <li><?= icon('check') ?>Diagnosis and clear advice</li>
-                <li><?= icon('check') ?>Prescription when needed</li>
-              </ul>
-            </div>
-            <?= button('Book a consultation', url('book'), 'dark') ?>
-          </article>
-          <article class="n-price n-price--featured">
-            <div>
-              <div class="n-price__top"><span class="n-price__name">Treatment plans</span><span class="glass-pill">Most chosen</span></div>
-              <p class="n-price__amount"><strong>Plan</strong><span>after your exam</span></p>
-              <p class="n-price__desc">Every plan is priced after your skin is examined, so you pay only for what you need.</p>
-              <ul class="n-price__list">
-                <li><?= icon('check') ?>Full cost shared before you start</li>
-                <li><?= icon('check') ?>Number of sessions explained</li>
-                <li><?= icon('check') ?>No pressure to book on the day</li>
-              </ul>
-            </div>
-            <?= button('Ask about a treatment', url('contact'), 'light') ?>
-          </article>
-          <article class="n-price">
-            <div>
-              <span class="n-price__name">Follow-up visits</span>
-              <p class="n-price__amount"><strong>Ask</strong><span>the clinic</span></p>
-              <p class="n-price__desc">Review visits to check progress and adjust your plan.</p>
-              <ul class="n-price__list">
-                <li><?= icon('check') ?>Progress photos compared</li>
-                <li><?= icon('check') ?>Plan updated as your skin changes</li>
-                <li><?= icon('check') ?>Aftercare questions answered</li>
-              </ul>
-            </div>
-            <?= button('Call the clinic', 'tel:' . $site['phone_raw'], 'dark') ?>
-          </article>
+          <?php foreach ($exp_cards as $k => [$label, $badge, $num, $numlabel, $desc, $links, $btn]): $feat = $k === 1; ?>
+            <article class="n-price<?= $feat ? ' n-price--featured' : '' ?>">
+              <div>
+                <div class="n-price__top"><span class="n-price__name"><?= e($label) ?></span><?php if ($badge): ?><span class="glass-pill"><?= e($badge) ?></span><?php endif; ?></div>
+                <p class="n-price__amount"><strong><?= e($num) ?></strong><span><?= e($numlabel) ?></span></p>
+                <p class="n-price__desc"><?= e($desc) ?></p>
+                <ul class="n-price__list">
+                  <?php foreach ($links as [$lt, $lh]): ?><li><?= icon('check') ?><a href="<?= e(url($lh)) ?>"><?= e($lt) ?></a></li><?php endforeach; ?>
+                </ul>
+              </div>
+              <?= button($btn[0], $btn[1], $feat ? 'light' : 'dark', str_starts_with($btn[1], 'http') ? ' target="_blank" rel="noopener"' : '') ?>
+            </article>
+          <?php endforeach; ?>
         </div>
       </div>
 
-      <?php if ($site['offers']): ?>
-        <div role="tabpanel" id="panel-offers" aria-labelledby="tab-offers" hidden>
-          <div class="n-prices n-prices--two">
-            <?php foreach ($site['offers'] as $k => $o): ?>
-              <article class="n-price<?= $k === 0 ? ' n-price--featured' : '' ?>">
-                <div>
-                  <div class="n-price__top"><span class="n-price__name"><?= e($o['title']) ?></span><span class="<?= $k === 0 ? 'glass-pill' : 'tag' ?>">Offer</span></div>
-                  <p class="n-price__amount"><strong><?= e($o['value']) ?></strong></p>
-                  <p class="n-price__desc"><?= e($o['note']) ?></p>
-                </div>
-                <?= button('Claim this offer', whatsapp_link('Hello, I would like to know about the ' . $o['title'] . ' offer.'), $k === 0 ? 'light' : 'dark', ' target="_blank" rel="noopener"') ?>
-              </article>
-            <?php endforeach; ?>
-          </div>
+      <div role="tabpanel" id="panel-why" aria-labelledby="tab-why" hidden>
+        <div class="n-prices">
+          <?php foreach ($why_cards as $k => [$label, $badge, $big, $desc, $items, $btn]): $feat = $k === 1; ?>
+            <article class="n-price<?= $feat ? ' n-price--featured' : '' ?>">
+              <div>
+                <div class="n-price__top"><span class="n-price__name"><?= e($label) ?></span><?php if ($badge): ?><span class="glass-pill"><?= e($badge) ?></span><?php endif; ?></div>
+                <p class="n-price__amount"><strong><?= e($big) ?></strong></p>
+                <p class="n-price__desc"><?= e($desc) ?></p>
+                <ul class="n-price__list">
+                  <?php foreach ($items as $it): ?><li><?= icon('check') ?><?= e($it) ?></li><?php endforeach; ?>
+                </ul>
+              </div>
+              <?= button($btn[0], $btn[1], $feat ? 'light' : 'dark') ?>
+            </article>
+          <?php endforeach; ?>
         </div>
-      <?php endif; ?>
+      </div>
     </div>
 
     <div class="n-consult" data-reveal>
-      <span class="n-consult__icon"><?= icon('sparkle') ?></span>
-      <div><strong>New to the clinic? Start with a consultation.</strong><span>Your skin is examined before anything is recommended.</span></div>
-      <?= button('Book now', url('book'), 'dark') ?>
+      <span class="n-consult__icon"><?= icon('calendar') ?></span>
+      <div><strong>Consultation fee: <?= e($site['consult_fee']) ?>, effective 1st January 2027.</strong><span>Same care, same commitment.</span></div>
+      <?= button('Book appointment', url('book'), 'dark') ?>
     </div>
   </div>
 </section>
 
-<!-- ================= FAQ ================= -->
-<section class="n-section n-faq" aria-labelledby="faq-title">
-  <div class="container n-faq__grid">
-    <div class="n-faq__side">
-      <?= eyebrow('Good to know') ?>
-      <h2 id="faq-title" class="display" data-split><span class="n-line">Questions,</span><span class="n-line"><em>answered.</em></span></h2>
-      <div class="n-faq__card" data-reveal>
-        <div class="n-faq__faces">
-          <?php foreach ($step_imgs as $im): ?><img src="<?= e(img($im)) ?>" alt="" loading="lazy" width="88" height="88"><?php endforeach; ?>
+<!-- ================= WHY CHOOSE ================= -->
+<?php
+$kw = [
+    ['Dermatologist Treatment In Bhubaneswar', 'treatments?cat=dermatology'],
+    ['Botulinum Toxin Treatment In Bhubaneswar', 'treatments/botulinum-toxin'],
+    ['Laser Hair Removal Treatment In Bhubaneswar', 'treatments/laser-hair-removal'],
+    ['Hydrafacial Treatment In Bhubaneswar', 'treatments/hydrafacial'],
+    ['Dark Circle Treatment In Bhubaneswar', 'treatments/dark-circle-treatment'],
+    ['Acne Treatment In Bhubaneswar', 'treatments/acne-treatment'],
+    ['Skin Doctor In Bhubaneswar', 'treatments?cat=dermatology'],
+    ['Skin Specialist In Bhubaneswar', 'treatments?cat=dermatology'],
+];
+?>
+<section class="n-section n-why" aria-labelledby="why-title">
+  <div class="container">
+    <div class="n-faq__grid">
+      <div class="n-faq__side">
+        <?= eyebrow('Skin doctor in Bhubaneswar') ?>
+        <h2 id="why-title" class="display" data-split>Why choose a <em>dermatologist</em> in Bhubaneswar?</h2>
+        <div class="n-faq__card" data-reveal>
+          <div class="n-faq__faces">
+            <?php foreach (['fav-1', 'fav-2', 'fav-3', 'fav-4'] as $f): ?><img src="<?= e(img('home/' . $f . '.webp')) ?>" alt="" loading="lazy" width="80" height="80"><?php endforeach; ?>
+          </div>
+          <h3>Still unsure?</h3>
+          <p>Talk to our team on <a href="tel:<?= e($site['phone_raw']) ?>"><?= e($site['phone']) ?></a>, or send us a message on WhatsApp.</p>
+          <?= button('Chat on WhatsApp', whatsapp_link('Hi'), 'light', ' target="_blank" rel="noopener"') ?>
         </div>
-        <h3>Still unsure?</h3>
-        <p>Send the clinic a message on WhatsApp. Tell us what is bothering your skin and we will help you choose the right visit.</p>
-        <?= button('Message on WhatsApp', whatsapp_link('Hello, I have a question about a treatment.'), 'light', ' target="_blank" rel="noopener"') ?>
+      </div>
+
+      <div class="n-why__card" data-reveal>
+        <p class="n-why__q">Looking for a Trusted Skin Doctor in Bhubaneswar?</p>
+        <p>When it comes to your skin health, consulting a qualified <b>skin specialist</b> makes all the difference. At <b>Skinstitute</b>, Dr Kumar Abhishek, a certified <b>dermatologist</b> in Bhubaneswar, provides expert diagnosis and personalized treatment for a wide range of skin, hair, and nail conditions.</p>
+        <p>Whether you’re dealing with acne, pigmentation, hair loss, or a chronic skin condition like psoriasis or vitiligo, our <b>skin doctor</b> combines advanced dermatology with a patient-first approach to deliver results that last.</p>
+        <p>From medical <b>dermatology treatments</b> to aesthetic procedures and laser therapies, Skinstitute is your one-stop destination for complete skin care, all under one roof, backed by clinical expertise.</p>
+        <div class="n-why__compare">
+          <?php foreach ([
+              ['Skin Doctor', 'General skin consultation, diagnosis & treatment for everyday concerns'],
+              ['Skin Specialist', 'Expert care for complex skin, hair & nail disorders'],
+              ['Dermatologist', 'Clinically trained physician specializing in dermatology & cosmetology'],
+          ] as [$t, $d]): ?>
+            <div class="n-why__col"><strong><?= e($t) ?></strong><p><?= e($d) ?></p></div>
+          <?php endforeach; ?>
+        </div>
+        <div class="n-why__end">
+          <p>Trust your skin to the experts. Book your consultation with Bhubaneswar’s leading dermatologist today.</p>
+          <?= button('Book appointment', url('book'), 'dark') ?>
+        </div>
       </div>
     </div>
-    <div class="n-faq__list" data-accordion>
-      <?php foreach ($faqs as $i => [$q, $a]): ?>
-        <div class="accordion__item n-faq__item<?= $i === 0 ? ' is-open' : '' ?>">
-          <h3><button class="accordion__btn" type="button" aria-expanded="<?= $i === 0 ? 'true' : 'false' ?>" aria-controls="faq-<?= $i ?>" id="faq-q-<?= $i ?>"><?= e($q) ?><span class="accordion__icon"><?= icon('plus') ?></span></button></h3>
-          <div class="accordion__panel" id="faq-<?= $i ?>" role="region" aria-labelledby="faq-q-<?= $i ?>"><div><p><?= e($a) ?></p></div></div>
-        </div>
-      <?php endforeach; ?>
+
+    <div class="n-pasf" data-reveal data-kw>
+      <span class="n-pasf__label">People Also Search For</span>
+      <a class="n-pasf__bar" href="<?= e(url($kw[0][1])) ?>" data-kw-link>
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <span data-kw-text><?= e($kw[0][0]) ?></span><span class="n-pasf__cur" aria-hidden="true">|</span>
+      </a>
+      <div class="n-pasf__chips">
+        <?php foreach ($kw as [$t, $h]): ?><a href="<?= e(url($h)) ?>" data-kw-item><?= e($t) ?></a><?php endforeach; ?>
+      </div>
     </div>
   </div>
 </section>
 
-<?php require __DIR__ . '/includes/partials/footer.php'; ?>
+<?php
+$cta = [
+    'eyebrow' => 'Book your visit',
+    'line1'   => 'Ready for clearer,',
+    'pill'    => 'home/pill-team.webp',
+    'line2'   => 'calmer skin?',
+    'button'  => 'Book appointment',
+    'note'    => 'Nayapalli, Bhubaneswar-751015 · ' . $site['phone'],
+    'photo'   => 'home/cta-photo.webp',
+    'alt'     => 'Patient with calm, clear skin',
+];
+require __DIR__ . '/includes/partials/footer.php';
+?>

@@ -508,6 +508,75 @@
     catch (err) { toast('Copy failed. Please copy the address bar link.'); }
   }));
 
+  /* ---------- Home: featured before/after case switcher ---------- */
+  $$('[data-cases]').forEach((box) => {
+    let cases = [];
+    try { cases = JSON.parse(box.dataset.cases); } catch (err) { return; }
+    const before = $('.ba__img--before img', box);
+    const after = $('.ba__img--after img', box);
+    const cap = $('.n-ba__caption', box);
+    const ba = $('[data-ba]', box);
+    const range = $('.ba__range', box);
+    const thumbs = $$('[data-case-thumb]', box);
+    const fade = [$('.ba', box), $('[data-case-text]', box), $('[data-case-rows]', box)].filter(Boolean);
+    const esc = (t) => String(t).replace(/[&<>"]/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
+    const show = (i) => {
+      const c = cases[i];
+      if (!c) return;
+      thumbs.forEach((t, j) => { t.classList.toggle('is-active', j === i); t.setAttribute('aria-pressed', String(j === i)); });
+      fade.forEach((el) => el.classList.add('is-swapping'));
+      setTimeout(() => {
+        if (before) { before.src = c.b; before.alt = c.t + ', before treatment'; }
+        if (after) { after.src = c.a; after.alt = c.t + ', after treatment'; }
+        if (cap) cap.textContent = c.cap;
+        $('[data-case-title]', box).textContent = c.t;
+        $('[data-case-text-p]', box).textContent = c.p;
+        $('[data-case-no]', box).textContent = 'Case 0' + (i + 1);
+        $('[data-case-count]', box).textContent = '0' + (i + 1) + ' / 0' + cases.length;
+        $('[data-case-rows]', box).innerHTML = c.rows.map((r) => '<div><dt>' + esc(r[0]) + '</dt><dd>' + esc(r[1]) + '</dd></div>').join('');
+        $('[data-case-link]', box).href = c.h;
+        if (range && ba) { range.value = 50; ba.style.setProperty('--pos', '50%'); }
+        fade.forEach((el) => el.classList.remove('is-swapping'));
+      }, 280);
+    };
+    thumbs.forEach((t, i) => t.addEventListener('click', () => show(i)));
+  });
+
+  /* ---------- Home: long review with "Read more" ---------- */
+  $$('[data-clamp-btn]').forEach((btn) => {
+    const q = document.getElementById(btn.getAttribute('aria-controls'));
+    if (!q) return;
+    const check = () => { if (!q.classList.contains('is-open')) btn.hidden = q.scrollHeight <= q.clientHeight + 2; };
+    check();
+    addEventListener('resize', check);
+    btn.addEventListener('click', () => {
+      const open = q.classList.toggle('is-open');
+      btn.textContent = open ? 'Read less' : 'Read more';
+      btn.setAttribute('aria-expanded', String(open));
+      if (hasGsap) setTimeout(() => ScrollTrigger.refresh(), 100);
+    });
+  });
+
+  /* ---------- Home: "People also search for" typing bar ---------- */
+  $$('[data-kw]').forEach((wrap) => {
+    const items = $$('[data-kw-item]', wrap).map((a) => [a.textContent, a.href]);
+    const text = $('[data-kw-text]', wrap);
+    const link = $('[data-kw-link]', wrap);
+    if (!items.length || !text || calm) return;
+    let k = 0; let c = items[0][0].length; let del = true;
+    const tick = () => {
+      if (del) {
+        c -= 1; text.textContent = items[k][0].slice(0, c);
+        if (c <= 0) { del = false; k = (k + 1) % items.length; link.href = items[k][1]; }
+        setTimeout(tick, 35);
+      } else {
+        c += 1; text.textContent = items[k][0].slice(0, c);
+        if (c >= items[k][0].length) { del = true; setTimeout(tick, 2200); } else setTimeout(tick, 70);
+      }
+    };
+    setTimeout(tick, 2600);
+  });
+
   /* Static counters when motion is off */
   if (!hasGsap || calm) $$('[data-count]').forEach((el) => { el.textContent = fmt(parseFloat(el.dataset.count)); });
 })();
