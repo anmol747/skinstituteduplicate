@@ -83,19 +83,16 @@ require __DIR__ . '/includes/partials/header.php';
 $offer_tabs = [
     'skin' => [
         'label' => 'Skin',
-        'title' => ['Five ways expert care', 'heals your skin'],
         'flip'  => false,
         'items' => [
             ['Aesthetics', 'Elevate your beauty with our curated aesthetic treatments designed to enhance your natural features', ['HydraFacial', 'Botulinum toxin'], 'our-services?cat=aesthetics', 'home/offer-aesthetics.webp'],
             ['Clinical Dermatology', 'Explore the science of skin health with our clinical dermatology services for personalized skincare solutions', ['Acne', 'Psoriasis', 'Vitiligo'], 'our-services?cat=dermatology', 'home/offer-dermatology.webp'],
             ['Dermatosurgery', "Unlock the artistry of dermatosurgery for precise, transformative results in enhancing your skin's appearance and health.", ['Scar revision', 'Mole removal'], 'our-services?cat=dermatosurgery', 'home/offer-dermatosurgery.webp'],
-            ['Lasers', 'Experience the precision and effectiveness of laser treatments for advanced skincare solutions and rejuvenation', ['Laser hair removal', 'Carbon peel'], 'our-services?cat=lasers', 'home/offer-lasers.webp'],
             ['Venereology', 'Receive comprehensive care for sexually transmitted infections and related conditions through our venereology expertise.', ['Confidential', 'Doctor led'], 'treatments/venereology', 'home/offer-venereology.webp'],
         ],
     ],
     'hair' => [
         'label' => 'Hair',
-        'title' => ['Four ways expert care', 'restores your hair'],
         'flip'  => true,
         'items' => [
             ['Trichology', 'Medically approved care for hair fall, thinning, dandruff and scalp problems, starting with finding the root cause.', ['Hair fall', 'Dandruff', 'Scalp care'], 'our-services/trichology-bhubaneswar', 'home/offer-trichology.webp'],
@@ -104,24 +101,35 @@ $offer_tabs = [
             ['PRP for Hair', 'A natural, non surgical treatment that strengthens existing hair and improves its thickness and scalp health.', ['Non surgical', 'Thicker hair'], 'our-services/trichology-bhubaneswar/platelet-rich-plasma-in-hair', 'home/offer-prp-hair.webp'],
         ],
     ],
+    'laser' => [
+        'label' => 'Laser',
+        'flip'  => false,
+        'items' => [
+            ['Laser Hair Removal', 'Laser hair reduction targets the hair root so that fewer, finer hairs grow back, for both women and men.', ['Face and body', 'Women and men'], 'our-services/lasers/hair-removal', 'laser-hair.webp'],
+            ['Laser Toning', 'Gentle laser sessions that even out pigmentation, tan and dull skin tone, with little downtime.', ['Pigmentation', 'Tan'], 'our-services/lasers/laser-toning', 'home/offer-lasers.webp'],
+            ['Laser Carbon Peel', 'A carbon mask and laser that deep clean pores and leave the skin brighter and smoother.', ['Open pores', 'Oily skin'], 'our-services/lasers/laser-carbon-peel', 'laser-carbon-peel.webp'],
+            ['Laser Tattoo Removal', 'Laser sessions that break tattoo ink into tiny particles that the body slowly clears.', ['Course of sessions', 'Ink fading'], 'our-services/lasers/laser-tattoo-removal', 'laser-tattoo.webp'],
+        ],
+    ],
 ];
 ?>
-<section class="n-plate n-treat" aria-label="What we offer" data-tabs>
+<section class="n-plate n-treat" aria-labelledby="treat-title" data-tabs>
   <svg class="n-treat__deco n-treat__deco--a" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="99" fill="none" stroke="currentColor"/></svg>
   <svg class="n-treat__deco n-treat__deco--b" viewBox="0 0 400 400" aria-hidden="true"><circle cx="200" cy="200" r="199" fill="none" stroke="currentColor"/><circle cx="200" cy="200" r="150" fill="none" stroke="currentColor"/></svg>
-  <?= eyebrow('What We Offer', 'eyebrow--glass') ?>
-  <div class="n-treat__bar">
-    <div class="n-treat__seg" role="tablist" aria-label="Treatments for">
+  <div class="n-treat__head">
+    <div>
+      <?= eyebrow('What We Offer', 'eyebrow--glass') ?>
+      <h2 id="treat-title" class="n-treat__title"><span class="n-line">Expert care for</span><span class="n-line"><em>your skin and hair</em></span></h2>
+    </div>
+    <div class="n-tabs" role="tablist" aria-label="Treatments for">
       <?php $first = true; foreach ($offer_tabs as $key => $tab): ?>
-        <button class="n-treat__tab" type="button" role="tab" id="tab-<?= e($key) ?>" aria-controls="panel-<?= e($key) ?>" aria-selected="<?= $first ? 'true' : 'false' ?>"<?= $first ? '' : ' tabindex="-1"' ?>><?= e($tab['label']) ?></button>
+        <button class="n-tabs__tab" type="button" role="tab" id="tab-<?= e($key) ?>" aria-controls="panel-<?= e($key) ?>" aria-selected="<?= $first ? 'true' : 'false' ?>"<?= $first ? '' : ' tabindex="-1"' ?>><?= e($tab['label']) ?></button>
       <?php $first = false; endforeach; ?>
     </div>
-    <?= button('View all treatments', url('our-services'), 'light') ?>
   </div>
 
   <?php $first = true; foreach ($offer_tabs as $key => $tab): ?>
     <div class="n-treat__panel" role="tabpanel" id="panel-<?= e($key) ?>" aria-labelledby="tab-<?= e($key) ?>"<?= $first ? '' : ' hidden' ?>>
-      <h2 class="n-treat__title"><span class="n-line"><?= e($tab['title'][0]) ?></span><span class="n-line"><em><?= e($tab['title'][1]) ?></em></span></h2>
       <div class="n-treat__grid<?= $tab['flip'] ? ' n-treat__grid--flip' : '' ?>" data-treat>
         <div class="n-treat__list">
           <?php foreach ($tab['items'] as $i => [$name, $text, $chips, $href, $photo]): ?>
@@ -156,6 +164,8 @@ $offer_tabs = [
       </div>
     </div>
   <?php $first = false; endforeach; ?>
+
+  <div class="n-treat__all"><?= button('View all treatments', url('our-services'), 'light') ?></div>
 </section>
 
 <!-- ================= OUR PROCESS ================= -->

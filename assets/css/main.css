@@ -2143,30 +2143,27 @@ a:hover .ab-go .n-round { transform: rotate(45deg); }
   .n-photos .n-photo:nth-child(3) { grid-column: 1 / -1; height: clamp(220px, 62vw, 340px); }
 }
 
-/* What We Offer: Skin and Hair tabs, View all treatments beside them */
-.n-treat > .eyebrow { margin-bottom: 20px; }
-.n-treat__bar { display: flex; align-items: center; gap: 12px; margin-bottom: 40px; }
-.n-treat__seg { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; border-radius: var(--pill); background: rgba(255, 255, 255, .12); border: 1px solid rgba(255, 255, 255, .32); }
-.n-treat__tab { min-height: 42px; padding: 8px 16px; border: 0; border-radius: var(--pill); background: transparent; color: var(--cream); font: 600 16px/1.2 var(--sans); cursor: pointer; transition: background .3s var(--ease), color .3s var(--ease); }
-.n-treat__tab:hover { background: rgba(255, 255, 255, .14); }
-.n-treat__tab[aria-selected="true"] { background: var(--cream); color: var(--rose-deep); }
-.n-treat__tab:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
-.n-treat__bar .btn { flex: none; }
+/* What We Offer: Skin, Hair and Laser tabs (same style as the Perfect Healthy Skin tabs) */
+.n-treat .n-tabs { color: var(--ink); }
+.n-treat .n-tabs__tab { cursor: pointer; }
+.n-treat .n-tabs__tab:not([aria-selected="true"]):hover { background: var(--blush); }
+.n-treat .n-tabs__tab:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 .n-treat__panel[hidden] { display: none; }
-.n-treat__panel .n-treat__title { margin: 0 0 48px; }
 .n-treat__panel { animation: nTreatIn .5s var(--ease); }
 @keyframes nTreatIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .n-treat__panel { animation: none; } }
 .n-treat__grid--flip { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); }
 .n-treat__grid--flip .n-treat__media { order: -1; }
+.n-treat__all { display: flex; justify-content: center; margin-top: 48px; }
 @media (max-width: 991px) {
   .n-treat__grid--flip { grid-template-columns: minmax(0, 1fr); }
   .n-treat__grid .n-treat__media { order: -1; }
 }
 @media (max-width: 767px) {
-  .n-treat__bar { flex-direction: column; align-items: stretch; margin-bottom: 28px; }
-  .n-treat__bar .btn { justify-content: space-between; }
-  .n-treat__tab { font-size: 15px; }
-  .n-treat__panel .n-treat__title { margin-bottom: 28px; }
+  .n-treat__head { margin-bottom: 28px; }
+  .n-treat__head > div:first-child { width: 100%; }
+  .n-treat .n-tabs { width: 100%; }
+  .n-treat .n-tabs__tab { flex: 1; justify-content: center; }
+  .n-treat__title { font-size: clamp(30px, 9vw, 40px); }
+  .n-treat__all { margin-top: 32px; }
 }
-@media (max-width: 767px) { .n-treat__panel .n-treat__title { font-size: clamp(28px, 8.4vw, 40px); max-width: none; } }
