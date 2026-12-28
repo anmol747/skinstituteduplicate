@@ -2262,4 +2262,3 @@ a:hover .ab-go .n-round { transform: rotate(45deg); }
 .n-gallery { padding-top: 0; padding-bottom: 0; }
 /* Less space between Our Process and the before and after section */
 .n-process + .n-results, .n-section.n-results { padding-top: 0; }
-.n-section.n-process { padding-bottom: clamp(48px, 5vw, 72px); }
