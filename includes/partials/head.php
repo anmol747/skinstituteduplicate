@@ -50,8 +50,11 @@ $clinic_schema = [
 <meta property="og:locale" content="en_IN">
 <meta name="twitter:card" content="summary_large_image">
 
-<link rel="icon" href="<?= e(url('assets/img/favicon.svg')) ?>" type="image/svg+xml">
-<link rel="apple-touch-icon" href="<?= e(url('assets/img/favicon.svg')) ?>">
+<link rel="icon" href="<?= e(url('favicon.ico')) ?>" sizes="any">
+<link rel="icon" href="<?= e(url('assets/img/favicon/favicon-32.png')) ?>" sizes="32x32" type="image/png">
+<link rel="icon" href="<?= e(url('assets/img/favicon/icon-192.png')) ?>" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="<?= e(url('assets/img/favicon/apple-touch-icon.png')) ?>">
+<meta name="msapplication-TileImage" content="<?= e(url('assets/img/favicon/icon-270.png')) ?>">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
