@@ -159,6 +159,9 @@ foreach ($t['sections'] as $si => $s):
         <small>Based on <?= e($site['reviews_count']) ?> reviews · Verified by Trustindex</small>
       </a>
     </div>
+    <?php if (!empty($s['widget'])): ?>
+    <div class="td-reviews-widget"><script defer async src="<?= e($s['widget']) ?>"></script></div>
+    <?php else: ?>
     <div class="td-reviews" data-reveal-group>
       <?php foreach ($s['items'] as [$rn, $rq]): ?>
         <figure class="td-review" data-reveal-item>
@@ -168,6 +171,7 @@ foreach ($t['sections'] as $si => $s):
         </figure>
       <?php endforeach; ?>
     </div>
+    <?php endif; ?>
   </div>
 </section>
 <?php endif; ?>

@@ -54,6 +54,8 @@ return [
             'type' => 'reviews',
             'eyebrow' => 'Client reviews',
             'h2' => 'What People Says',
+            // Trustindex widget shows the reviews; the items below stay as a fallback only.
+            'widget' => 'https://cdn.trustindex.io/loader.js?39fe88688a196865d726814595d',
             'items' => [
                 ['Shruti', 'Always a great experience, doctor only recommends what\'s absolutely needed, never more. Trust them!'],
                 ['Rakesh Nayak', 'Best dermatologist in bhubaneswar'],
