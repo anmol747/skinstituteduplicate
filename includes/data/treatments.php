@@ -145,7 +145,7 @@ $treatments = [
     ['slug' => 'microbotox', 'name' => 'Microbotox', 'cat' => 'aesthetics', 'short' => 'Tiny, shallow injections that refine pores and oil and give the skin a smoother finish.'],
     ['slug' => 'dark-circle-treatment', 'name' => 'Dark circle treatment', 'cat' => 'aesthetics', 'short' => 'Peels, lasers or fillers chosen after finding the cause of dark circles.'],
     ['slug' => 'glutathione', 'name' => 'Glutathione', 'cat' => 'aesthetics', 'short' => 'Antioxidant treatment offered after a consultation about your goals and health.'],
-    ['slug' => 'thread-lift', 'name' => 'Thread lift', 'cat' => 'aesthetics', 'short' => 'Dissolving threads that lift and support mild sagging of the face and jawline.'],
+    require __DIR__ . '/treatment-thread-lift.php', // full live-page content
     ['slug' => 'vampire-lift', 'name' => 'Vampire lift', 'cat' => 'aesthetics', 'short' => 'A PRP facial that uses your own platelets to improve texture and glow.'],
     ['slug' => 'platelet-rich-plasma', 'name' => 'Platelet rich plasma', 'cat' => 'aesthetics', 'short' => 'PRP from your own blood, used for skin rejuvenation and acne scars.'],
     ['slug' => 'microneedling', 'name' => 'Microneedling', 'cat' => 'aesthetics', 'short' => 'Fine needles that trigger collagen to improve acne scars, pores and texture.'],

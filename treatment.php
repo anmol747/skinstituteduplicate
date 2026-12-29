@@ -32,7 +32,7 @@ $page['schema'][] = [
     'procedureType' => $t['cat'] === 'dermatosurgery' ? 'https://schema.org/SurgicalProcedure' : 'https://schema.org/NoninvasiveProcedure',
     'bodyLocation' => 'Skin',
 ];
-$page['schema'][] = [
+if (!empty($t['faqs'])) $page['schema'][] = [
     '@context' => 'https://schema.org',
     '@type' => 'FAQPage',
     'mainEntity' => array_map(fn ($f) => ['@type' => 'Question', 'name' => $f[0], 'acceptedAnswer' => ['@type' => 'Answer', 'text' => $f[1]]], $t['faqs']),
@@ -51,6 +51,10 @@ $page['schema'][] = [
 $related = array_values(array_filter(treatments_in($t['cat']), fn ($x) => $x['slug'] !== $t['slug']));
 usort($related, fn ($a, $b) => (int) $b['featured'] <=> (int) $a['featured']);
 $related = array_slice($related, 0, 3);
+// Live-content pages can name their own related pages (URLs from the page list only).
+if (!empty($t['related_links'])) {
+    $related = array_map(fn ($r) => ['name' => $r[0], 'path' => $r[1], 'image' => $r[2], 'cat' => $t['cat']], $t['related_links']);
+}
 $facts = $t['facts'];
 // Service pages do not mention the consultation fee.
 $cta = [
@@ -74,8 +78,8 @@ require __DIR__ . '/includes/partials/header.php';
           <span aria-current="page"><?= e($t['h1'] ?? $t['name']) ?></span>
         </nav>
         <h1 data-split><?= e($t['h1'] ?? $t['name']) ?></h1>
-        <p class="td-hero__lead" data-reveal><?= e($t['lead']) ?></p>
-        <?php if (!empty($t['lead2'])): ?><p class="td-hero__lead" data-reveal><?= e($t['lead2']) ?></p><?php endif; ?>
+        <p class="td-hero__lead" data-reveal><?= rich($t['lead']) ?></p>
+        <?php if (!empty($t['lead2'])): ?><p class="td-hero__lead" data-reveal><?= rich($t['lead2']) ?></p><?php endif; ?>
         <div class="td-tags" data-reveal><?php foreach ($facts as $v): ?><span class="tag"><?= e($v) ?></span><?php endforeach; ?></div>
         <?= button('Book this treatment', url('book-appointment?concern=' . urlencode($t['name'])), 'dark', ' data-reveal') ?>
       </div>
@@ -203,7 +207,7 @@ require __DIR__ . '/includes/partials/header.php';
     </div>
     <div class="td-related" data-reveal-group>
       <?php foreach ($related as $r): ?>
-        <a class="td-rel" href="<?= e(url(treatment_path($r['slug']))) ?>" data-reveal-item>
+        <a class="td-rel" href="<?= e(url($r['path'] ?? treatment_path($r['slug']))) ?>" data-reveal-item>
           <img src="<?= e(img($r['image'])) ?>" alt="" loading="lazy" width="250" height="250">
           <div><strong><?= e($r['name']) ?></strong><span><?= e($categories[$r['cat']]['short']) ?></span></div>
           <span class="n-round"><?= icon('arrow-ur') ?></span>

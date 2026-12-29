@@ -32,6 +32,7 @@ DirectoryIndex index.php
   RewriteRule ^treatments$ /our-services [R=301,L]
   RewriteRule ^contact$ /contact-us [R=301,L]
   RewriteRule ^treatments/hydrafacial$ /our-services/asthetics/hydrafacial [R=301,L]
+  RewriteRule ^treatments/thread-lift$ /our-services/asthetics/thread-lift [R=301,L]
   RewriteRule ^treatments/venereology$ /our-services/venereology [R=301,L]
 
   # Pretty addresses
@@ -39,7 +40,7 @@ DirectoryIndex index.php
   # Service category pages at the live site's URLs
   RewriteRule ^our-services/(asthetics|dermatologist-bhubaneswar|dermatosurgery|lasers|trichology-bhubaneswar|venereology)$ service-category.php?cat=$1 [L,QSA]
   # Service pages at the live site's URLs
-  RewriteRule ^our-services/asthetics/(hydrafacial)$ treatment.php?slug=$1 [L,QSA]
+  RewriteRule ^our-services/asthetics/(hydrafacial|thread-lift)$ treatment.php?slug=$1 [L,QSA]
   RewriteRule ^blog/([a-z0-9-]+)$ article.php?slug=$1 [L,QSA]
   RewriteRule ^sitemap\.xml$ sitemap.php [L]
   RewriteRule ^robots\.txt$ robots.php [L]

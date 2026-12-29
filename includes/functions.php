@@ -143,7 +143,7 @@ function find_treatment(string $slug): ?array
  */
 function treatment_path(string $slug): string
 {
-    static $live = ['hydrafacial' => 'our-services/asthetics/hydrafacial', 'venereology' => 'our-services/venereology'];
+    static $live = ['hydrafacial' => 'our-services/asthetics/hydrafacial', 'thread-lift' => 'our-services/asthetics/thread-lift', 'venereology' => 'our-services/venereology'];
     return $live[$slug] ?? 'treatments/' . $slug;
 }
 
@@ -246,4 +246,13 @@ function case_media(array $c, string $class = 'ba', bool $slider = true): string
         $h .= '<input class="ba__range" type="range" min="0" max="100" value="50" aria-label="Drag to compare before and after for ' . e($title) . '">';
     }
     return $h . '</div>';
+}
+
+/**
+ * Text for live-content pages: plain text is escaped as usual; text that holds
+ * our own inline links or bold (written in the data files) is printed as it is.
+ */
+function rich(string $s): string
+{
+    return preg_match('#<(a|strong|b|em)\b#i', $s) ? $s : e($s);
 }

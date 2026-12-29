@@ -13,13 +13,13 @@ foreach ($t['sections'] as $si => $s):
     <div class="td-steps__left">
       <?= eyebrow($s['eyebrow']) ?>
       <h2 data-split><?= e($s['h2']) ?></h2>
-      <?php foreach ($s['paras'] ?? [] as $p): ?><p><?= e($p) ?></p><?php endforeach; ?>
+      <?php foreach ($s['paras'] ?? [] as $p): ?><p><?= rich($p) ?></p><?php endforeach; ?>
     </div>
     <div>
       <?php if (!empty($s['list_title'])): ?><p class="td-list-title"><?= e($s['list_title']) ?></p><?php endif; ?>
       <ol class="td-steps__list" data-reveal-group>
         <?php foreach ($s['items'] as $i => [$st, $sd]): ?>
-          <li class="td-step" data-reveal-item><b><?= sprintf('%02d', $i + 1) ?></b><h3><?= e($st) ?></h3><p><?= e($sd) ?></p></li>
+          <li class="td-step" data-reveal-item><b><?= sprintf('%02d', $i + 1) ?></b><h3><?= e($st) ?></h3><p><?= rich($sd) ?></p></li>
         <?php endforeach; ?>
       </ol>
     </div>
@@ -32,13 +32,13 @@ foreach ($t['sections'] as $si => $s):
     <div class="td-sec__head" data-reveal>
       <?= eyebrow($s['eyebrow']) ?>
       <h2 class="td-sec__title" data-split><?= e($s['h2']) ?></h2>
-      <?php foreach ($s['paras'] ?? [] as $p): ?><p><?= e($p) ?></p><?php endforeach; ?>
+      <?php foreach ($s['paras'] ?? [] as $p): ?><p><?= rich($p) ?></p><?php endforeach; ?>
     </div>
-    <div class="td-cards td-cards--<?= e($s['style'] ?? 'white') ?><?= $n === 5 ? ' td-cards--32' : '' ?>" data-reveal-group>
+    <div class="td-cards td-cards--<?= e($s['style'] ?? 'white') ?><?= $n === 5 ? ' td-cards--32' : ($n === 4 ? ' td-cards--4' : '') ?>" data-reveal-group>
       <?php foreach ($s['items'] as $i => [$st, $sd]): ?>
         <div class="td-card" data-reveal-item>
           <?php if (($s['style'] ?? 'white') === 'plum'): ?><span class="td-card__num"><?= sprintf('%02d', $i + 1) ?></span><?php else: ?><span class="td-card__icon"><?= icon('check') ?></span><?php endif; ?>
-          <h3><?= e($st) ?></h3><p><?= e($sd) ?></p>
+          <h3><?= e($st) ?></h3><p><?= rich($sd) ?></p>
         </div>
       <?php endforeach; ?>
     </div>
@@ -55,14 +55,14 @@ foreach ($t['sections'] as $si => $s):
       <div class="td-sec__head" data-reveal>
         <?= eyebrow($s['eyebrow']) ?>
         <h2 class="td-sec__title" data-split><?= e($s['h2']) ?></h2>
-        <?php foreach ($s['paras'] ?? [] as $p): ?><p><?= e($p) ?></p><?php endforeach; ?>
+        <?php foreach ($s['paras'] ?? [] as $p): ?><p><?= rich($p) ?></p><?php endforeach; ?>
       </div>
       <ol class="td-tl__list" data-reveal-group>
         <?php foreach ($s['items'] as $i => [$st, $sd]): ?>
-          <li class="td-tl__item" data-reveal-item><span class="td-tl__dot"><?= $i + 1 ?></span><div><h3><?= e($st) ?></h3><p><?= e($sd) ?></p></div></li>
+          <li class="td-tl__item" data-reveal-item><span class="td-tl__dot"><?= $i + 1 ?></span><div><h3><?= e($st) ?></h3><p><?= rich($sd) ?></p></div></li>
         <?php endforeach; ?>
       </ol>
-      <?php if (!empty($s['after'])): ?><p class="td-after" data-reveal><?= e($s['after']) ?></p><?php endif; ?>
+      <?php if (!empty($s['after'])): ?><p class="td-after" data-reveal><?= rich($s['after']) ?></p><?php endif; ?>
     </div>
   </div>
 </section>
@@ -73,13 +73,13 @@ foreach ($t['sections'] as $si => $s):
     <div class="td-sec__head" data-reveal>
       <?= eyebrow($s['eyebrow']) ?>
       <h2 class="td-sec__title" data-split><?= e($s['h2']) ?></h2>
-      <?php foreach ($s['paras'] ?? [] as $p): ?><p><?= e($p) ?></p><?php endforeach; ?>
+      <?php foreach ($s['paras'] ?? [] as $p): ?><p><?= rich($p) ?></p><?php endforeach; ?>
     </div>
     <div class="td-sched" data-reveal-group>
       <?php foreach ($s['items'] as [$st, $sd, $badge]): ?>
         <div class="td-sched__item" data-reveal-item>
           <span class="td-sched__badge"><?= icon('calendar') ?><?= e($badge) ?></span>
-          <h3><?= e($st) ?></h3><p><?= e($sd) ?></p>
+          <h3><?= e($st) ?></h3><p><?= rich($sd) ?></p>
         </div>
       <?php endforeach; ?>
     </div>
@@ -93,11 +93,11 @@ foreach ($t['sections'] as $si => $s):
       <div class="td-panel__head">
         <?= eyebrow($s['eyebrow']) ?>
         <h2 class="td-sec__title"><?= e($s['h2']) ?></h2>
-        <?php foreach ($s['paras'] ?? [] as $p): ?><p><?= e($p) ?></p><?php endforeach; ?>
+        <?php foreach ($s['paras'] ?? [] as $p): ?><p><?= rich($p) ?></p><?php endforeach; ?>
       </div>
       <ul class="td-panel__list">
         <?php foreach ($s['items'] as [$st, $sd]): ?>
-          <li><span class="td-card__icon"><?= icon('check') ?></span><div><h3><?= e($st) ?></h3><p><?= e($sd) ?></p></div></li>
+          <li><span class="td-card__icon"><?= icon('check') ?></span><div><h3><?= e($st) ?></h3><p><?= rich($sd) ?></p></div></li>
         <?php endforeach; ?>
       </ul>
     </div>
@@ -107,7 +107,7 @@ foreach ($t['sections'] as $si => $s):
 <?php elseif ($type === 'compare'): ?>
 <section class="td-plate td-sec-plate" data-reveal>
   <div class="td-plate__head"><div><?= eyebrow($s['eyebrow'], 'eyebrow--glass') ?><h2><?= e($s['h2']) ?></h2></div></div>
-  <?php foreach ($s['paras'] ?? [] as $p): ?><p class="td-plate__lead"><?= e($p) ?></p><?php endforeach; ?>
+  <?php foreach ($s['paras'] ?? [] as $p): ?><p class="td-plate__lead"><?= rich($p) ?></p><?php endforeach; ?>
   <div class="td-table">
     <div class="td-row td-row--3 td-row--head"><?php foreach ($s['head'] as $h): ?><span><?= e($h) ?></span><?php endforeach; ?></div>
     <?php foreach ($s['rows'] as [$ra, $rb, $rc]): ?>
@@ -124,7 +124,7 @@ foreach ($t['sections'] as $si => $s):
     </figure>
     <div class="td-result__case" data-reveal>
       <h4 class="td-h4"><?= e($s['h4']) ?></h4>
-      <?php foreach ($s['paras'] ?? [] as $p): ?><p><?= e($p) ?></p><?php endforeach; ?>
+      <?php foreach ($s['paras'] ?? [] as $p): ?><p><?= rich($p) ?></p><?php endforeach; ?>
     </div>
   </div>
 </section>
@@ -134,7 +134,7 @@ foreach ($t['sections'] as $si => $s):
   <div class="td-cta__copy">
     <?= eyebrow($s['eyebrow'], 'eyebrow--glass') ?>
     <h2><?= e($s['h2']) ?></h2>
-    <?php foreach ($s['paras'] ?? [] as $p): ?><p class="td-plate__lead"><?= e($p) ?></p><?php endforeach; ?>
+    <?php foreach ($s['paras'] ?? [] as $p): ?><p class="td-plate__lead"><?= rich($p) ?></p><?php endforeach; ?>
     <?= button($s['button'], url('book-appointment?concern=' . urlencode($t['name'])), 'light') ?>
   </div>
   <figure class="td-cta__doc">
