@@ -60,6 +60,8 @@ $clinic_schema = [
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,300;1,9..144,400&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="<?= e(asset('css/main.css')) ?>">
+<?php foreach ($page['css'] ?? [] as $extra_css): ?><link rel="stylesheet" href="<?= e($extra_css) ?>">
+<?php endforeach; ?>
 <?php if (!empty($page['preload'])): ?>
 <link rel="preload" as="image" href="<?= e(img($page['preload'])) ?>">
 <?php endif; ?>

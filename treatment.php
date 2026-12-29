@@ -8,11 +8,19 @@ if (!$t) {
 }
 $c = $categories[$t['cat']];
 
-$page['title'] = $t['name'] . ' in Bhubaneswar | The Skinstitute';
-$page['description'] = $t['short'] . ' At The Skinstitute, Nayapalli, Bhubaneswar, with ' . $site['doctor'] . '.';
+$page['title'] = $t['seo_title'] ?? ($t['name'] . ' in Bhubaneswar | The Skinstitute');
+$page['description'] = $t['seo_desc'] ?? ($t['short'] . ' At The Skinstitute, Nayapalli, Bhubaneswar, with ' . $site['doctor'] . '.');
 $page['path'] = 'treatments/' . $t['slug'];
 $page['image'] = $t['image'];
 $page['header'] = 'dark';
+// Service pages use the live site's font (Montserrat) and load their extra styles in the head.
+$page['body_class'] = trim(($page['body_class'] ?? '') . ' page-treatment');
+$page['css'] = [
+    'https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap',
+    asset('css/treatment-sections.css'),
+    asset('css/service-fonts.css'),
+];
+$page['preload'] = $t['image'];
 $page['schema'][] = [
     '@context' => 'https://schema.org',
     '@type' => 'MedicalProcedure',
@@ -41,6 +49,12 @@ $related = array_values(array_filter(treatments_in($t['cat']), fn ($x) => $x['sl
 usort($related, fn ($a, $b) => (int) $b['featured'] <=> (int) $a['featured']);
 $related = array_slice($related, 0, 3);
 $facts = $t['facts'];
+// Service pages do not mention the consultation fee.
+$cta = [
+    'note'  => $site['address_line'] . ', ' . $site['city'] . ' · The clinic will call you back',
+    'photo' => 'about/team-two.webp',
+    'alt'   => 'Skinstitute team welcoming patients at the clinic in Nayapalli, Bhubaneswar',
+];
 
 require __DIR__ . '/includes/partials/head.php';
 require __DIR__ . '/includes/partials/header.php';
@@ -51,20 +65,19 @@ require __DIR__ . '/includes/partials/header.php';
     <div class="td-hero__grid">
       <div class="td-hero__copy">
         <nav class="td-crumbs" aria-label="Breadcrumb">
+          <a href="<?= e(url()) ?>">Home</a><span aria-hidden="true">/</span>
           <a href="<?= e(url('our-services')) ?>">Our Services</a><span aria-hidden="true">/</span>
           <a href="<?= e(url('our-services?cat=' . $t['cat'])) ?>"><?= e($c['short']) ?></a><span aria-hidden="true">/</span>
-          <span aria-current="page"><?= e($t['name']) ?></span>
+          <span aria-current="page"><?= e($t['h1'] ?? $t['name']) ?></span>
         </nav>
-        <h1 data-split><?= e($t['name']) ?></h1>
+        <h1 data-split><?= e($t['h1'] ?? $t['name']) ?></h1>
         <p class="td-hero__lead" data-reveal><?= e($t['lead']) ?></p>
+        <?php if (!empty($t['lead2'])): ?><p class="td-hero__lead" data-reveal><?= e($t['lead2']) ?></p><?php endif; ?>
         <div class="td-tags" data-reveal><?php foreach ($facts as $v): ?><span class="tag"><?= e($v) ?></span><?php endforeach; ?></div>
-        <div class="td-price" data-reveal>
-          <small>Consult</small><strong><?= e($site['consult_fee']) ?></strong><span>first visit · treatment cost shared after your exam</span>
-        </div>
         <?= button('Book this treatment', url('book?concern=' . urlencode($t['name'])), 'dark', ' data-reveal') ?>
       </div>
       <figure class="td-hero__photo" data-reveal>
-        <img src="<?= e(img($t['image'])) ?>" alt="<?= e($t['name']) ?> at The Skinstitute" width="1400" height="1400">
+        <img src="<?= e(img($t['image'])) ?>" alt="<?= e($t['image_alt'] ?? ($t['name'] . ' at The Skinstitute')) ?>" fetchpriority="high" width="1400" height="1400">
         <figcaption class="td-spec">
           <small><?= e($c['short']) ?></small>
           <strong><?= e($t['name']) ?></strong>
@@ -75,15 +88,10 @@ require __DIR__ . '/includes/partials/header.php';
       </figure>
     </div>
 
-    <div class="td-facts" data-reveal-group>
-      <?php foreach ($facts as $k => $v): ?>
-        <div class="td-fact" data-reveal-item><strong><?= e($v) ?></strong><span><?= e($k) ?></span></div>
-      <?php endforeach; ?>
-      <div class="td-fact" data-reveal-item><strong><?= e($site['consult_fee']) ?></strong><span>Consultation fee</span></div>
-    </div>
   </div>
 </section>
 
+<?php if (!empty($t['sections'])): require __DIR__ . '/includes/partials/treatment-sections.php'; else: ?>
 <section class="n-section">
   <div class="container td-steps">
     <div class="td-steps__left">
@@ -109,7 +117,6 @@ require __DIR__ . '/includes/partials/header.php';
   </div>
   <div class="td-table">
     <div class="td-row td-row--head"><span>Visit</span><span>What happens</span><span>Cost</span><span></span></div>
-    <div class="td-row"><strong>Consultation</strong><span>Examination and diagnosis</span><b><?= e($site['consult_fee']) ?></b><span class="n-round"><?= icon('arrow-ur') ?></span></div>
     <div class="td-row"><strong><?= e($t['name']) ?></strong><span><?= e(reset($facts)) ?></span><b>After exam</b><span class="n-round"><?= icon('arrow-ur') ?></span></div>
     <div class="td-row"><strong>Course</strong><span><?= e(count($facts) > 1 ? array_values($facts)[1] : 'As advised') ?></span><b>Shared upfront</b><span class="n-round"><?= icon('arrow-ur') ?></span></div>
     <div class="td-row"><strong>Follow-up</strong><span>Progress check and plan review</span><b>Ask the clinic</b><span class="n-round"><?= icon('arrow-ur') ?></span></div>
@@ -151,13 +158,26 @@ require __DIR__ . '/includes/partials/header.php';
   </div>
 </section>
 <?php endif; ?>
+<?php endif; ?>
 
 <?php if (!empty($t['faqs'])): ?>
 <section class="n-section n-faq" style="padding-top:0">
   <div class="container n-faq__grid">
     <div class="n-faq__side">
       <?= eyebrow('Questions') ?>
+      <?php if (!empty($t['faq_title'])): ?>
+      <h2 class="display" data-split><span class="n-line"><?= e($t['faq_title'][0]) ?></span><span class="n-line"><em><?= e($t['faq_title'][1]) ?></em></span></h2>
+      <?php else: ?>
       <h2 class="display" data-split><span class="n-line"><?= e($t['name']) ?>,</span><span class="n-line"><em>answered.</em></span></h2>
+      <?php endif; ?>
+      <div class="n-faq__card" data-reveal>
+        <div class="n-faq__faces">
+          <?php foreach (['fav-1', 'fav-2', 'fav-3', 'fav-4'] as $f): ?><img src="<?= e(img('home/' . $f . '.webp')) ?>" alt="" loading="lazy" decoding="async" width="80" height="80"><?php endforeach; ?>
+        </div>
+        <h3>Still unsure?</h3>
+        <p>Talk to our team on <a href="tel:<?= e($site['phone_raw']) ?>"><?= e($site['phone']) ?></a>, or send us a message on WhatsApp.</p>
+        <?= button('Chat on WhatsApp', whatsapp_link('Hi, I have a question about ' . $t['name']), 'light', ' target="_blank" rel="noopener"') ?>
+      </div>
     </div>
     <div class="n-faq__list" data-accordion>
       <?php foreach ($t['faqs'] as $i => [$q, $a]): ?>

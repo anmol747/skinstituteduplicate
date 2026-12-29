@@ -1,0 +1,174 @@
+<?php
+/**
+ * Long-form treatment page sections (used when a treatment has 'sections').
+ * Types: steps, cards (style: white | blush | plum), timeline, schedule, panel,
+ * compare, media, cta, reviews.
+ */
+foreach ($t['sections'] as $si => $s):
+    $type = $s['type'];
+?>
+<?php if ($type === 'steps'): ?>
+<section class="n-section td-sec">
+  <div class="container td-steps">
+    <div class="td-steps__left">
+      <?= eyebrow($s['eyebrow']) ?>
+      <h2 data-split><?= e($s['h2']) ?></h2>
+      <?php foreach ($s['paras'] ?? [] as $p): ?><p><?= e($p) ?></p><?php endforeach; ?>
+    </div>
+    <div>
+      <?php if (!empty($s['list_title'])): ?><p class="td-list-title"><?= e($s['list_title']) ?></p><?php endif; ?>
+      <ol class="td-steps__list" data-reveal-group>
+        <?php foreach ($s['items'] as $i => [$st, $sd]): ?>
+          <li class="td-step" data-reveal-item><b><?= sprintf('%02d', $i + 1) ?></b><h3><?= e($st) ?></h3><p><?= e($sd) ?></p></li>
+        <?php endforeach; ?>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<?php elseif ($type === 'cards'): $n = count($s['items']); ?>
+<section class="n-section td-sec">
+  <div class="container">
+    <div class="td-sec__head" data-reveal>
+      <?= eyebrow($s['eyebrow']) ?>
+      <h2 class="td-sec__title" data-split><?= e($s['h2']) ?></h2>
+      <?php foreach ($s['paras'] ?? [] as $p): ?><p><?= e($p) ?></p><?php endforeach; ?>
+    </div>
+    <div class="td-cards td-cards--<?= e($s['style'] ?? 'white') ?><?= $n === 5 ? ' td-cards--32' : '' ?>" data-reveal-group>
+      <?php foreach ($s['items'] as $i => [$st, $sd]): ?>
+        <div class="td-card" data-reveal-item>
+          <?php if (($s['style'] ?? 'white') === 'plum'): ?><span class="td-card__num"><?= sprintf('%02d', $i + 1) ?></span><?php else: ?><span class="td-card__icon"><?= icon('check') ?></span><?php endif; ?>
+          <h3><?= e($st) ?></h3><p><?= e($sd) ?></p>
+        </div>
+      <?php endforeach; ?>
+    </div>
+  </div>
+</section>
+
+<?php elseif ($type === 'timeline'): ?>
+<section class="n-section td-sec">
+  <div class="container td-tl">
+    <div class="td-tl__media" data-reveal>
+      <img src="<?= e(img($s['image'])) ?>" alt="<?= e($s['image_alt'] ?? '') ?>" loading="lazy" decoding="async" width="800" height="1000">
+    </div>
+    <div class="td-tl__body">
+      <div class="td-sec__head" data-reveal>
+        <?= eyebrow($s['eyebrow']) ?>
+        <h2 class="td-sec__title" data-split><?= e($s['h2']) ?></h2>
+        <?php foreach ($s['paras'] ?? [] as $p): ?><p><?= e($p) ?></p><?php endforeach; ?>
+      </div>
+      <ol class="td-tl__list" data-reveal-group>
+        <?php foreach ($s['items'] as $i => [$st, $sd]): ?>
+          <li class="td-tl__item" data-reveal-item><span class="td-tl__dot"><?= $i + 1 ?></span><div><h3><?= e($st) ?></h3><p><?= e($sd) ?></p></div></li>
+        <?php endforeach; ?>
+      </ol>
+      <?php if (!empty($s['after'])): ?><p class="td-after" data-reveal><?= e($s['after']) ?></p><?php endif; ?>
+    </div>
+  </div>
+</section>
+
+<?php elseif ($type === 'schedule'): ?>
+<section class="n-section td-sec">
+  <div class="container">
+    <div class="td-sec__head" data-reveal>
+      <?= eyebrow($s['eyebrow']) ?>
+      <h2 class="td-sec__title" data-split><?= e($s['h2']) ?></h2>
+      <?php foreach ($s['paras'] ?? [] as $p): ?><p><?= e($p) ?></p><?php endforeach; ?>
+    </div>
+    <div class="td-sched" data-reveal-group>
+      <?php foreach ($s['items'] as [$st, $sd, $badge]): ?>
+        <div class="td-sched__item" data-reveal-item>
+          <span class="td-sched__badge"><?= icon('calendar') ?><?= e($badge) ?></span>
+          <h3><?= e($st) ?></h3><p><?= e($sd) ?></p>
+        </div>
+      <?php endforeach; ?>
+    </div>
+  </div>
+</section>
+
+<?php elseif ($type === 'panel'): ?>
+<section class="n-section td-sec">
+  <div class="container">
+    <div class="td-panel" data-reveal>
+      <div class="td-panel__head">
+        <?= eyebrow($s['eyebrow']) ?>
+        <h2 class="td-sec__title"><?= e($s['h2']) ?></h2>
+        <?php foreach ($s['paras'] ?? [] as $p): ?><p><?= e($p) ?></p><?php endforeach; ?>
+      </div>
+      <ul class="td-panel__list">
+        <?php foreach ($s['items'] as [$st, $sd]): ?>
+          <li><span class="td-card__icon"><?= icon('check') ?></span><div><h3><?= e($st) ?></h3><p><?= e($sd) ?></p></div></li>
+        <?php endforeach; ?>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<?php elseif ($type === 'compare'): ?>
+<section class="td-plate td-sec-plate" data-reveal>
+  <div class="td-plate__head"><div><?= eyebrow($s['eyebrow'], 'eyebrow--glass') ?><h2><?= e($s['h2']) ?></h2></div></div>
+  <?php foreach ($s['paras'] ?? [] as $p): ?><p class="td-plate__lead"><?= e($p) ?></p><?php endforeach; ?>
+  <div class="td-table">
+    <div class="td-row td-row--3 td-row--head"><?php foreach ($s['head'] as $h): ?><span><?= e($h) ?></span><?php endforeach; ?></div>
+    <?php foreach ($s['rows'] as [$ra, $rb, $rc]): ?>
+      <div class="td-row td-row--3"><strong><?= e($ra) ?></strong><span><small><?= e($s['head'][1]) ?></small><?= e($rb) ?></span><span><small><?= e($s['head'][2]) ?></small><?= e($rc) ?></span></div>
+    <?php endforeach; ?>
+  </div>
+</section>
+
+<?php elseif ($type === 'media'): ?>
+<section class="n-section td-sec">
+  <div class="container td-result">
+    <figure class="td-video" data-reveal>
+      <video src="<?= e(asset($s['video'])) ?>" controls muted playsinline loop preload="none" poster="<?= e(img($s['poster'] ?? $t['image'])) ?>" width="1280" height="720"></video>
+    </figure>
+    <div class="td-result__case" data-reveal>
+      <h4 class="td-h4"><?= e($s['h4']) ?></h4>
+      <?php foreach ($s['paras'] ?? [] as $p): ?><p><?= e($p) ?></p><?php endforeach; ?>
+    </div>
+  </div>
+</section>
+
+<?php elseif ($type === 'cta'): ?>
+<section class="td-plate td-cta td-cta--doc" data-reveal>
+  <div class="td-cta__copy">
+    <?= eyebrow($s['eyebrow'], 'eyebrow--glass') ?>
+    <h2><?= e($s['h2']) ?></h2>
+    <?php foreach ($s['paras'] ?? [] as $p): ?><p class="td-plate__lead"><?= e($p) ?></p><?php endforeach; ?>
+    <?= button($s['button'], url('book?concern=' . urlencode($t['name'])), 'light') ?>
+  </div>
+  <figure class="td-cta__doc">
+    <img src="<?= e(img('about/doc.webp')) ?>" alt="Dr. Kumar Abhishek, dermatologist in Bhubaneswar" loading="lazy" decoding="async" width="560" height="856">
+    <figcaption class="td-cta__glass">
+      <small>Your dermatologist</small>
+      <strong>Dr. Kumar Abhishek</strong>
+      <span>MD, Dermatology, Venereology &amp; Leprosy · 10 years of expertise</span>
+      <a class="td-cta__rating" href="<?= e($site['reviews_url']) ?>" target="_blank" rel="noopener"><span class="stars"><?= str_repeat(icon('star'), 5) ?></span><span><b>Excellent</b> · <?= e($site['reviews_count']) ?> Google reviews</span></a>
+    </figcaption>
+  </figure>
+</section>
+
+<?php elseif ($type === 'reviews'): ?>
+<section class="n-section td-sec td-sec--reviews">
+  <div class="container">
+    <div class="td-sec__head td-sec__head--split" data-reveal>
+      <div><?= eyebrow($s['eyebrow']) ?><h2 class="td-sec__title" data-split><?= e($s['h2']) ?></h2></div>
+      <a class="td-rating" href="<?= e($site['reviews_url']) ?>" target="_blank" rel="noopener">
+        <strong>EXCELLENT</strong>
+        <span class="stars"><?= str_repeat(icon('star'), 5) ?></span>
+        <small>Based on <?= e($site['reviews_count']) ?> reviews · Verified by Trustindex</small>
+      </a>
+    </div>
+    <div class="td-reviews" data-reveal-group>
+      <?php foreach ($s['items'] as [$rn, $rq]): ?>
+        <figure class="td-review" data-reveal-item>
+          <span class="stars"><?= str_repeat(icon('star'), 5) ?></span>
+          <blockquote><?= e($rq) ?></blockquote>
+          <figcaption><strong><?= e($rn) ?></strong><small>Google review</small></figcaption>
+        </figure>
+      <?php endforeach; ?>
+    </div>
+  </div>
+</section>
+<?php endif; ?>
+<?php endforeach; ?>

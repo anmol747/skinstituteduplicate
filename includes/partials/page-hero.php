@@ -6,7 +6,7 @@
  *            'lead' => '', 'actions' => '', 'right' => '', 'crumbs' => [['Label','path']]]
  */
 $hero += ['eyebrow' => '', 'title_em' => '', 'title_prefix' => '', 'pill' => 'pill-about-glow.jpg', 'lead' => '', 'actions' => '', 'right' => '', 'crumbs' => [],
-           'show_crumbs' => false, 'eyebrow_h1' => false];
+           'show_crumbs' => true, 'eyebrow_h1' => false];
 $title_tag = $hero['eyebrow_h1'] ? 'p' : 'h1';
 $crumb_schema = ['@context' => 'https://schema.org', '@type' => 'BreadcrumbList', 'itemListElement' => []];
 $crumbs = array_merge([['Home', '']], $hero['crumbs']);
@@ -17,10 +17,10 @@ foreach ($crumbs as $i => [$label, $path]) {
 <section class="i-hero">
   <div class="container i-hero__grid">
     <div class="i-hero__title">
-      <?php if ($hero['show_crumbs']): ?>
+      <?php if ($hero['show_crumbs'] && count($crumbs) > 1): ?>
         <nav class="i-hero__crumbs" aria-label="Breadcrumb">
           <?php foreach ($crumbs as $i => [$label, $path]): ?>
-            <?php if ($i < count($crumbs) - 1): ?><a href="<?= e(url($path)) ?>"><?= e($label) ?></a><span aria-hidden="true">›</span><?php else: ?><span aria-current="page"><?= e($label) ?></span><?php endif; ?>
+            <?php if ($i < count($crumbs) - 1): ?><a href="<?= e(url($path)) ?>"><?= e($label) ?></a><span aria-hidden="true">/</span><?php else: ?><span aria-current="page"><?= e($label) ?></span><?php endif; ?>
           <?php endforeach; ?>
         </nav>
       <?php endif; ?>

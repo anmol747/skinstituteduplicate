@@ -93,30 +93,7 @@ $treatments = [
     ['slug' => 'venereology', 'name' => 'Venereology', 'cat' => 'dermatology', 'short' => 'Private, respectful diagnosis and treatment of sexually transmitted infections.'],
 
     // ---------- Aesthetics ----------
-    [
-        'slug' => 'hydrafacial', 'name' => 'Hydrafacial', 'cat' => 'aesthetics', 'featured' => true,
-        'image' => 'blog-serum.jpg',
-        'short' => 'A deep cleanse, gentle exfoliation and hydrating serums in one relaxing session.',
-        'lead'  => 'A Hydrafacial cleans, exfoliates and hydrates the skin in one visit. It suits most skin types and is a good way to refresh dull, congested or tired-looking skin.',
-        'facts' => ['Session' => '30 to 45 minutes', 'How often' => 'Single visit or monthly', 'Downtime' => 'None'],
-        'overview' => [
-            'The treatment uses a handpiece that cleans and exfoliates the skin, removes debris from the pores with gentle suction, and then infuses hydrating and antioxidant serums.',
-            'Most people leave with brighter, smoother-feeling skin and can return to work the same day. It can be combined with other treatments in your plan.',
-        ],
-        'steps' => [
-            ['Cleanse', 'Makeup and surface oil are removed and the skin is gently exfoliated.'],
-            ['Extract', 'Painless suction lifts dirt and oil out of congested pores.'],
-            ['Hydrate', 'Serums matched to your skin are infused to hydrate and nourish.'],
-            ['Protect', 'A soothing finish and sunscreen, with advice on care for the next few days.'],
-        ],
-        'good_for' => ['Dull or tired-looking skin', 'Blackheads and congested pores', 'Dry or dehydrated skin', 'A glow before an event'],
-        'not_for'  => ['Active, inflamed acne or infection', 'Skin that is sunburnt or irritated', 'Right after a peel or laser session'],
-        'faqs' => [
-            ['Does a Hydrafacial hurt?', 'No. Most people find it relaxing. The suction feels like a light, cool pull on the skin.'],
-            ['How soon will I see a difference?', 'Many people notice brighter, smoother skin straight away. Regular sessions help keep the results.'],
-            ['Can I wear makeup afterwards?', 'It is best to keep the skin clean for the rest of the day and restart makeup the next morning.'],
-        ],
-    ],
+    require __DIR__ . '/treatment-hydrafacial.php', // full live-page content
     [
         'slug' => 'chemical-peel', 'name' => 'Chemical peeling', 'cat' => 'aesthetics', 'featured' => true,
         'image' => 'treat-complexion.jpg',
