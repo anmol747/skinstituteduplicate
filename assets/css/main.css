@@ -2287,3 +2287,18 @@ a:hover .ab-go .n-round { transform: rotate(45deg); }
 @media (max-width: 991px) { .n-galbox .n-gal { --btn: 48px; } }
 @media (max-width: 767px) { .n-galbox .n-gal { --btn: 40px; } }
 @media (max-width: 599px) { .n-galbox .n-gal { --btn: 38px; } }
+/* Patient stories on phones: the 4 white review cards as an auto slider; plum quote and photo cards hidden */
+.n-reviews__dots { display: none; }
+@media (max-width: 767px) {
+  .n-reviews__grid[data-review-slider] { position: relative; display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; padding: 6px 2px 24px; margin: -6px -2px -14px; }
+  .n-reviews__grid[data-review-slider]::-webkit-scrollbar { display: none; }
+  .n-reviews__grid[data-review-slider] > .n-reviews__col { display: contents; }
+  .n-reviews__grid[data-review-slider] .n-review--rose,
+  .n-reviews__grid[data-review-slider] .n-review-photo { display: none; }
+  .n-reviews__grid[data-review-slider] .n-review { flex: 0 0 100%; scroll-snap-align: center; min-height: 0; }
+  .n-reviews__dots { display: flex; justify-content: center; gap: 8px; margin-top: 14px; }
+  .n-reviews__dots button { width: 8px; height: 8px; padding: 0; border: 0; border-radius: 8px; background: var(--line); cursor: pointer; transition: width .35s var(--ease), background .35s; }
+  .n-reviews__dots button[aria-current="true"] { width: 22px; background: var(--rose-deep); }
+  .n-reviews__dots button { position: relative; }
+  .n-reviews__dots button::after { content: ""; position: absolute; inset: -12px -5px; }
+}

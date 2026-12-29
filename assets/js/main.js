@@ -476,6 +476,54 @@
     updateSummary();
   });
 
+  /* ---------- Patient stories: white review cards slide on phones, pause on hover or touch ---------- */
+  $$('[data-review-slider]').forEach((track) => {
+    const phone = matchMedia('(max-width: 767px)');
+    const cards = $$('.n-review:not(.n-review--rose)', track);
+    const dotsWrap = track.parentElement.querySelector('[data-review-dots]');
+    if (cards.length < 2) return;
+    let index = 0, paused = false, visible = false, resumeT = 0, raf = 0;
+    const dots = cards.map((_, i) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.setAttribute('aria-label', `Show review ${i + 1} of ${cards.length}`);
+      b.addEventListener('click', () => go(i));
+      if (dotsWrap) dotsWrap.appendChild(b);
+      return b;
+    });
+    const target = (c) => c.offsetLeft - (track.clientWidth - c.offsetWidth) / 2;
+    const mark = () => dots.forEach((d, i) => d.setAttribute('aria-current', i === index ? 'true' : 'false'));
+    const go = (i) => {
+      index = (i + cards.length) % cards.length;
+      track.scrollTo({ left: target(cards[index]), behavior: calm ? 'auto' : 'smooth' });
+      mark();
+    };
+    track.addEventListener('scroll', () => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => {
+        const mid = track.scrollLeft + track.clientWidth / 2;
+        let best = 0, dist = Infinity;
+        cards.forEach((c, i) => { const d = Math.abs(c.offsetLeft + c.offsetWidth / 2 - mid); if (d < dist) { dist = d; best = i; } });
+        if (best !== index) { index = best; mark(); }
+      });
+    }, { passive: true });
+    const hold = () => { paused = true; clearTimeout(resumeT); };
+    const release = (ms) => { clearTimeout(resumeT); resumeT = setTimeout(() => { paused = false; }, ms); };
+    track.addEventListener('mouseenter', hold);
+    track.addEventListener('mouseleave', () => release(0));
+    track.addEventListener('touchstart', hold, { passive: true });
+    track.addEventListener('touchend', () => release(2500), { passive: true });
+    track.addEventListener('touchcancel', () => release(2500), { passive: true });
+    track.addEventListener('focusin', hold);
+    track.addEventListener('focusout', () => release(0));
+    if (dotsWrap) { dotsWrap.addEventListener('mouseenter', hold); dotsWrap.addEventListener('mouseleave', () => release(0)); }
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(([e]) => { visible = e.isIntersecting; }, { threshold: 0.3 }).observe(track);
+    } else { visible = true; }
+    mark();
+    if (!calm) setInterval(() => { if (phone.matches && visible && !paused && !document.hidden) go(index + 1); }, 3500);
+  });
+
   /* ---------- Home gallery slider: whole photos, auto slide, pause on hover ---------- */
   $$('[data-gallery]').forEach((g) => {
     const vp = $('.n-gal__viewport', g);

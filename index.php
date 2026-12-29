@@ -329,7 +329,7 @@ $c0 = $cases[0];
       </div>
     </div>
 
-    <div class="n-reviews__grid" data-reveal-group>
+    <div class="n-reviews__grid" data-reveal-group data-review-slider>
       <div class="n-reviews__col">
         <figure class="n-review" data-reveal-item>
           <div class="n-review__top"><span class="stars"><?= str_repeat(icon('star'), 5) ?></span><span class="tag">Google review</span></div>
@@ -371,6 +371,7 @@ $c0 = $cases[0];
         </figure>
       </div>
     </div>
+    <div class="n-reviews__dots" data-review-dots></div>
 
     <div class="n-platforms n-platforms--hl">
       <span class="n-platforms__label">Find us on</span>
