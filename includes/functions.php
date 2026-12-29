@@ -146,6 +146,12 @@ function treatment_path(string $slug): string
     static $live = [
         'hydrafacial'             => 'our-services/asthetics/hydrafacial',
         'thread-lift'             => 'our-services/asthetics/thread-lift',
+        'glutathione'             => 'our-services/asthetics/glutathione-treatment',
+        'skin-booster'            => 'our-services/asthetics/skin-booster',
+        'microbotox'              => 'our-services/asthetics/microbotox',
+        'chemical-peel'           => 'our-services/asthetics/chemical-peeling',
+        'dermal-fillers'          => 'our-services/asthetics/dermal-fillers',
+        'botulinum-toxin'         => 'our-services/asthetics/botulinum-toxin',
         'vampire-lift'            => 'our-services/asthetics/vampire-lift',
         'platelet-rich-plasma'    => 'our-services/asthetics/platelet-rich-plasma-in-face',
         'low-level-laser-therapy' => 'our-services/asthetics/low-level-laser-therapy-with-face-mask',

@@ -23,6 +23,7 @@ foreach ($t['sections'] as $si => $s):
           <li class="td-step<?= $st === '' ? ' td-step--plain' : '' ?>" data-reveal-item><b><?= sprintf('%02d', $i + 1) ?></b><?php if ($st !== ''): ?><h3><?= e($st) ?></h3><?php endif; ?><p><?= rich($sd) ?></p></li>
         <?php endforeach; ?>
       </ol>
+      <?php if (!empty($s['after'])): ?><p class="td-after" data-reveal><?= rich($s['after']) ?></p><?php endif; ?>
     </div>
   </div>
 </section>
@@ -39,7 +40,7 @@ foreach ($t['sections'] as $si => $s):
       <?php foreach ($s['items'] as $i => [$st, $sd]): ?>
         <div class="td-card" data-reveal-item>
           <?php if (($s['style'] ?? 'white') === 'plum'): ?><span class="td-card__num"><?= sprintf('%02d', $i + 1) ?></span><?php else: ?><span class="td-card__icon"><?= icon('check') ?></span><?php endif; ?>
-          <?php if ($st !== ''): ?><h3><?= e($st) ?></h3><?php endif; ?><p><?= rich($sd) ?></p>
+          <?php if ($st !== ''): ?><h3><?= e($st) ?></h3><?php endif; ?><?php if ($sd !== ''): ?><p><?= rich($sd) ?></p><?php endif; ?>
         </div>
       <?php endforeach; ?>
     </div>
@@ -80,7 +81,7 @@ foreach ($t['sections'] as $si => $s):
       <?php foreach ($s['items'] as [$st, $sd, $badge]): ?>
         <div class="td-sched__item" data-reveal-item>
           <span class="td-sched__badge"><?= icon('calendar') ?><?= e($badge) ?></span>
-          <h3><?= e($st) ?></h3><p><?= rich($sd) ?></p>
+          <?php if ($st !== ''): ?><h3><?= e($st) ?></h3><?php endif; ?><p><?= rich($sd) ?></p>
         </div>
       <?php endforeach; ?>
     </div>
@@ -98,9 +99,10 @@ foreach ($t['sections'] as $si => $s):
       </div>
       <ul class="td-panel__list">
         <?php foreach ($s['items'] as [$st, $sd]): ?>
-          <li<?= $st === '' ? ' class="td-panel__plain"' : '' ?>><span class="td-card__icon"><?= icon('check') ?></span><div><?php if ($st !== ''): ?><h3><?= e($st) ?></h3><?php endif; ?><p><?= rich($sd) ?></p></div></li>
+          <li<?= $st === '' ? ' class="td-panel__plain"' : '' ?>><span class="td-card__icon"><?= icon('check') ?></span><div><?php if ($st !== ''): ?><h3><?= e($st) ?></h3><?php endif; ?><?php if ($sd !== ''): ?><p><?= rich($sd) ?></p><?php endif; ?></div></li>
         <?php endforeach; ?>
       </ul>
+      <?php if (!empty($s['after'])): ?><p class="td-after td-panel__after"><?= rich($s['after']) ?></p><?php endif; ?>
     </div>
   </div>
 </section>
@@ -119,7 +121,7 @@ foreach ($t['sections'] as $si => $s):
 
 <?php elseif ($type === 'media'): ?>
 <section class="n-section td-sec">
-  <div class="container td-result<?= !empty($s['shape']) ? ' td-result--' . e($s['shape']) : '' ?>">
+  <div class="container td-result<?= !empty($s['shape']) ? ' td-result--' . e($s['shape']) : '' ?><?= !empty($s['reverse']) ? ' td-result--reverse' : '' ?>">
     <figure class="td-video<?= empty($s['video']) ? ' td-video--photo' : '' ?>" data-reveal>
       <?php if (!empty($s['video'])): ?>
       <video src="<?= e(asset($s['video'])) ?>" controls muted playsinline loop preload="none" poster="<?= e(img($s['poster'] ?? $t['image'])) ?>" width="1280" height="720"></video>

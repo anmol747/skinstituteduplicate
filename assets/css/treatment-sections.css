@@ -202,3 +202,17 @@
   .td-step--plain { grid-template-columns: minmax(0, 1fr); }
   .td-step--plain p { grid-column: auto; }
 }
+
+/* Text under a list, square result photos shown whole, and a media block with the picture on the right */
+.td-panel__after { grid-column: 1 / -1; margin: 0; }
+.td-steps .td-after { margin-top: 24px; }
+.td-result--square .td-video--photo img { max-height: none; height: auto; }
+@media (min-width: 992px) {
+  .td-result--reverse .td-video { order: 2; }
+}
+@media (min-width: 992px) {
+  .td-result--reverse.td-result--square, .td-result--reverse.td-result--portrait { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+}
+/* Phone reels keep their shape before they play */
+.td-result--portrait .td-video video { aspect-ratio: 9 / 16; object-fit: cover; }
+.td-result--square .td-video video { aspect-ratio: 1 / 1; object-fit: cover; }

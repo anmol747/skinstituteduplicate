@@ -94,66 +94,20 @@ $treatments = [
 
     // ---------- Aesthetics ----------
     require __DIR__ . '/treatment-hydrafacial.php', // full live-page content
-    [
-        'slug' => 'chemical-peel', 'name' => 'Chemical peeling', 'cat' => 'aesthetics', 'featured' => true,
-        'image' => 'treat-complexion.jpg',
-        'short' => 'Controlled exfoliation that improves dull skin, uneven tone, acne marks and texture.',
-        'lead'  => 'A chemical peel uses a carefully chosen solution to remove the top layers of dead skin. As the skin renews, it looks clearer, brighter and more even.',
-        'facts' => ['Session' => '20 to 30 minutes', 'Course' => 'Usually 3 to 6 sessions', 'Downtime' => 'Light flaking for a few days'],
-        'overview' => [
-            'Different peels work at different depths. The type and strength of peel is chosen for your skin type and concern, whether that is acne, pigmentation, tan or fine lines.',
-            'Most peels are done as a series a few weeks apart. Sun protection between sessions is essential to get the best result and avoid darkening.',
-        ],
-        'steps' => [
-            ['Skin prep', 'You may be asked to use a prep cream for a week or two before your first peel.'],
-            ['Cleanse and apply', 'The skin is cleaned and the peel is applied for a set time while it is watched closely.'],
-            ['Neutralise', 'The peel is removed or neutralised and a calming cream is applied.'],
-            ['Aftercare', 'Gentle cleansing, moisturiser and strict sunscreen while the skin renews.'],
-        ],
-        'good_for' => ['Acne and acne marks', 'Tanning and uneven tone', 'Dull, rough texture', 'Early fine lines'],
-        'not_for'  => ['Skin with an active infection or cold sore', 'Recent heavy sun exposure', 'Some medicines that make skin sensitive'],
-        'faqs' => [
-            ['Will my skin peel a lot?', 'With most light and medium peels, there is mild dryness or flaking for 3 to 7 days. Deeper peels peel more.'],
-            ['Are peels safe for Indian skin?', 'Yes, when the right peel and strength are chosen and sun care is followed. This is why a consultation comes first.'],
-            ['When can I go back to work?', 'Usually the same day or the next day for light peels.'],
-        ],
-    ],
-    [
-        'slug' => 'botulinum-toxin', 'name' => 'Botulinum toxin', 'cat' => 'aesthetics', 'featured' => true,
-        'image' => 'treat-neck.jpg',
-        'short' => 'Precise injections that soften forehead lines, frown lines and crow\'s feet.',
-        'lead'  => 'Botulinum toxin injections relax the small muscles that cause expression lines. Done well, the result is softer lines and a rested look, not a frozen face.',
-        'facts' => ['Session' => '15 to 20 minutes', 'Results' => 'Seen in 3 to 7 days', 'Lasts' => 'Usually 3 to 4 months'],
-        'overview' => [
-            'Small amounts are injected into chosen muscles with a very fine needle. The effect builds over a few days and wears off gradually, so treatment is repeated to keep results.',
-            'It can also be used in other ways, such as reducing heavy sweating. Your dermatologist will check whether it is suitable for you and where it should be placed.',
-        ],
-        'steps' => [
-            ['Assessment', 'Your lines, muscle movement and goals are discussed and photographed.'],
-            ['Marking', 'Injection points are planned to keep your natural expressions.'],
-            ['Injections', 'A few quick, fine-needle injections, usually with little discomfort.'],
-            ['Review', 'A check after about two weeks to see the result and fine-tune if needed.'],
-        ],
-        'good_for' => ['Forehead lines', 'Frown lines between the brows', 'Crow\'s feet', 'Heavy underarm sweating'],
-        'not_for'  => ['Pregnancy or breastfeeding', 'Some nerve and muscle conditions', 'Lines that are present even at rest and very deep'],
-        'faqs' => [
-            ['Will I look frozen?', 'Not when the dose and placement are planned carefully. The aim is softer lines with natural movement.'],
-            ['Is there any downtime?', 'Most people go back to normal activities the same day. Avoid rubbing the area and heavy exercise for the rest of the day.'],
-            ['How long does it last?', 'Usually about 3 to 4 months, after which the muscles slowly return to normal.'],
-        ],
-    ],
-    ['slug' => 'microbotox', 'name' => 'Microbotox', 'cat' => 'aesthetics', 'short' => 'Tiny, shallow injections that refine pores and oil and give the skin a smoother finish.'],
+    require __DIR__ . '/treatment-chemical-peel.php', // full live-page content
+    require __DIR__ . '/treatment-botulinum-toxin.php', // full live-page content
+    require __DIR__ . '/treatment-microbotox.php', // full live-page content
     ['slug' => 'dark-circle-treatment', 'name' => 'Dark circle treatment', 'cat' => 'aesthetics', 'short' => 'Peels, lasers or fillers chosen after finding the cause of dark circles.'],
-    ['slug' => 'glutathione', 'name' => 'Glutathione', 'cat' => 'aesthetics', 'short' => 'Antioxidant treatment offered after a consultation about your goals and health.'],
+    require __DIR__ . '/treatment-glutathione.php', // full live-page content
     require __DIR__ . '/treatment-thread-lift.php', // full live-page content
     require __DIR__ . '/treatment-vampire-lift.php', // full live-page content
     require __DIR__ . '/treatment-platelet-rich-plasma.php', // full live-page content
     ['slug' => 'microneedling', 'name' => 'Microneedling', 'cat' => 'aesthetics', 'short' => 'Fine needles that trigger collagen to improve acne scars, pores and texture.'],
     require __DIR__ . '/treatment-low-level-laser-therapy.php', // full live-page content
     require __DIR__ . '/treatment-double-chin-reduction.php', // full live-page content
-    ['slug' => 'dermal-fillers', 'name' => 'Dermal fillers', 'cat' => 'aesthetics', 'short' => 'Hyaluronic acid fillers to restore lost volume and soften deep folds.'],
+    require __DIR__ . '/treatment-dermal-fillers.php', // full live-page content
     ['slug' => 'exosomes-treatment', 'name' => 'Exosomes treatment', 'cat' => 'aesthetics', 'short' => 'An advanced skin renewal treatment, often paired with microneedling.'],
-    ['slug' => 'skin-booster', 'name' => 'Skin booster', 'cat' => 'aesthetics', 'short' => 'Micro-injections of hydrating ingredients for plump, dewy, healthier-looking skin.'],
+    require __DIR__ . '/treatment-skin-booster.php', // full live-page content
 
     // ---------- Lasers ----------
     [
@@ -295,9 +249,7 @@ $image_map = [
     'fungal-infection-treatment' => 'derm-nails.jpg',
     'venereology'                => 'clinic-consult-room.jpg',
     'hydrafacial'                => 'aes-hydrafacial.jpg',
-    'chemical-peel'              => 'aes-peel.jpg',
     'microneedling'              => 'aes-microneedling.jpg',
-    'dermal-fillers'             => 'aes-tray.jpg',
     'laser-hair-removal'         => 'laser-hair.jpg',
     'laser-tattoo-removal'       => 'laser-tattoo.jpg',
     'laser-carbon-peel'          => 'laser-carbon-peel.jpg',

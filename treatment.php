@@ -96,11 +96,12 @@ require __DIR__ . '/includes/partials/header.php';
         <h1 data-split><?= e($t['h1'] ?? $t['name']) ?></h1>
         <p class="td-hero__lead" data-reveal><?= rich($t['lead']) ?></p>
         <?php if (!empty($t['lead2'])): ?><p class="td-hero__lead" data-reveal><?= rich($t['lead2']) ?></p><?php endif; ?>
+        <?php if (!empty($t['lead3'])): ?><p class="td-hero__lead" data-reveal><?= rich($t['lead3']) ?></p><?php endif; ?>
         <div class="td-tags" data-reveal><?php foreach ($facts as $v): ?><span class="tag"><?= e($v) ?></span><?php endforeach; ?></div>
         <?= button('Book this treatment', url('book-appointment?concern=' . urlencode($t['name'])), 'dark', ' data-reveal') ?>
       </div>
       <figure class="td-hero__photo" data-reveal>
-        <img src="<?= e(img($t['image'])) ?>" alt="<?= e($t['image_alt'] ?? ($t['name'] . ' at The Skinstitute')) ?>" fetchpriority="high" width="1400" height="1400">
+        <img src="<?= e(img($t['image'])) ?>" alt="<?= e($t['image_alt'] ?? ($t['name'] . ' at The Skinstitute')) ?>" fetchpriority="high" width="1400" height="1400"<?= !empty($t['image_pos']) ? ' style="object-position:' . e($t['image_pos']) . '"' : '' ?>>
         <figcaption class="td-spec">
           <small><?= e($c['short']) ?></small>
           <strong><?= e($t['name']) ?></strong>
