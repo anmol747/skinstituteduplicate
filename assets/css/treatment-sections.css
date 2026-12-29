@@ -216,3 +216,12 @@
 /* Phone reels keep their shape before they play */
 .td-result--portrait .td-video video { aspect-ratio: 9 / 16; object-fit: cover; }
 .td-result--square .td-video video { aspect-ratio: 1 / 1; object-fit: cover; }
+
+/* Bullet points inside a card or panel item (live pages that list points under a heading) */
+.td-bul { list-style: none; margin: 10px 0 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.td-bul li { position: relative; padding-left: 18px; color: var(--muted); font-size: 15px; line-height: 1.6; }
+.td-bul li::before { content: ""; position: absolute; left: 2px; top: .7em; width: 6px; height: 6px; border-radius: 50%; background: var(--rose-deep); }
+.td-cards--plum .td-bul li { color: rgba(255, 255, 255, .82); }
+.td-cards--plum .td-bul li::before { background: #f7b5d4; }
+.td-bul-label { margin: 14px 0 0 !important; font-weight: 600; font-size: 14px; letter-spacing: .02em; }
+.td-panel__list .td-bul li { display: block; }

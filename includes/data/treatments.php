@@ -195,40 +195,17 @@ $treatments = [
     ['slug' => 'exosome-mesotherapy', 'name' => 'Exosome mesotherapy', 'cat' => 'trichology', 'short' => 'Scalp micro-injections of active ingredients to support thinning hair.'],
 
     // ---------- Dermatosurgery ----------
-    [
-        'slug' => 'vitiligo-surgery', 'name' => 'Vitiligo surgery', 'cat' => 'dermatosurgery', 'featured' => true,
-        'image' => 'step-patch.jpg',
-        'short' => 'Grafting procedures that restore colour to stable white patches.',
-        'lead'  => 'Vitiligo surgery moves healthy pigment cells from one area of your skin to stable white patches, helping colour return where medicines alone have not worked.',
-        'facts' => ['Procedure' => 'About 1 to 2 hours', 'Anaesthesia' => 'Local', 'Recovery' => 'Dressing for about a week'],
-        'overview' => [
-            'Surgery is considered only when vitiligo has been stable, meaning no new or growing patches, for a period of time. Different grafting methods suit different patch sizes and sites.',
-            'Colour returns gradually over weeks to months, often with phototherapy afterwards to help the new pigment spread.',
-        ],
-        'steps' => [
-            ['Stability check', 'Your vitiligo history is reviewed to confirm the patches are stable.'],
-            ['Choose method', 'The right grafting technique is selected for the size and site of the patch.'],
-            ['Procedure', 'Done in the clinic under local anaesthesia, and you go home the same day.'],
-            ['Healing and light', 'Dressings, follow-up visits and often phototherapy to help colour spread.'],
-        ],
-        'good_for' => ['Stable vitiligo patches', 'Patches that have not responded to medicines', 'Small to medium areas'],
-        'not_for'  => ['Vitiligo that is still spreading', 'People prone to keloid scars', 'Active skin infection at the site'],
-        'faqs' => [
-            ['How do I know if my vitiligo is stable?', 'Usually when no new patches have appeared and existing ones have not grown for a period of time. Your dermatologist will confirm this.'],
-            ['Is the procedure painful?', 'It is done under local anaesthesia, so you should feel little during the procedure.'],
-            ['How soon does colour return?', 'Colour usually starts to return within a few weeks and keeps improving over several months.'],
-        ],
-    ],
-    ['slug' => 'acne-scar-surgery', 'name' => 'Acne scar surgery', 'cat' => 'dermatosurgery', 'short' => 'Subcision, punch techniques and more to lift and smooth deep acne scars.'],
-    ['slug' => 'keloid-treatment', 'name' => 'Keloid treatment', 'cat' => 'dermatosurgery', 'short' => 'Injections, cryotherapy or surgery to flatten raised, thick scars.'],
-    ['slug' => 'nail-surgery', 'name' => 'Nail surgery', 'cat' => 'dermatosurgery', 'short' => 'Procedures for ingrown nails, nail growths and painful nail problems.'],
-    ['slug' => 'mole-removal', 'name' => 'Mole removal', 'cat' => 'dermatosurgery', 'short' => 'Safe removal of moles after checking them, with a neat cosmetic finish.'],
-    ['slug' => 'radiofrequency-surgery', 'name' => 'Radiofrequency surgery', 'cat' => 'dermatosurgery', 'short' => 'Precise removal of skin tags, warts and small growths with minimal marks.'],
-    ['slug' => 'cyst-lipoma-excision', 'name' => 'Cyst and lipoma excision', 'cat' => 'dermatosurgery', 'short' => 'Removal of cysts and fatty lumps under local anaesthesia.'],
-    ['slug' => 'wart-removal', 'name' => 'Wart treatment', 'cat' => 'dermatosurgery', 'short' => 'Cautery, cryotherapy or other methods to clear common and plantar warts.'],
-    ['slug' => 'earlobe-repair', 'name' => 'Earlobe surgery', 'cat' => 'dermatosurgery', 'short' => 'Repair of torn or stretched earlobes, so you can wear earrings again.'],
-    ['slug' => 'scar-revision', 'name' => 'Scar revision', 'cat' => 'dermatosurgery', 'short' => 'Procedures that improve the look of wide, raised or uneven scars.'],
-    ['slug' => 'xanthelasma-removal', 'name' => 'Xanthelasma removal', 'cat' => 'dermatosurgery', 'short' => 'Removal of yellowish patches around the eyelids, with a check of the cause.'],
+    require __DIR__ . '/treatment-vitiligo-surgery.php', // full live-page content
+    require __DIR__ . '/treatment-acne-scar-surgery.php', // full live-page content
+    require __DIR__ . '/treatment-keloid-treatment.php', // full live-page content
+    require __DIR__ . '/treatment-nail-surgery.php', // full live-page content
+    require __DIR__ . '/treatment-mole-removal.php', // full live-page content
+    require __DIR__ . '/treatment-radiofrequency-surgery.php', // full live-page content
+    require __DIR__ . '/treatment-cyst-lipoma-excision.php', // full live-page content
+    require __DIR__ . '/treatment-wart-removal.php', // full live-page content
+    require __DIR__ . '/treatment-earlobe-repair.php', // full live-page content
+    require __DIR__ . '/treatment-scar-revision.php', // full live-page content
+    require __DIR__ . '/treatment-xanthelasma-removal.php', // full live-page content
 ];
 
 /** Photo pools so cards in one category do not all share one photo. */
@@ -256,10 +233,6 @@ $image_map = [
     'prp-hair-treatment'         => 'hair-scalp-exam.jpg',
     'androgenetic-alopecia'      => 'hair-men.jpg',
     'exosome-mesotherapy'        => 'hair-prp.jpg',
-    'nail-surgery'               => 'derm-nails.jpg',
-    'mole-removal'               => 'derm-dermoscopy.jpg',
-    'cyst-lipoma-excision'       => 'surg-tray.jpg',
-    'earlobe-repair'             => 'surg-earlobe.jpg',
 ];
 $pool_i = [];
 

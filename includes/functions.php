@@ -156,6 +156,17 @@ function treatment_path(string $slug): string
         'platelet-rich-plasma'    => 'our-services/asthetics/platelet-rich-plasma-in-face',
         'low-level-laser-therapy' => 'our-services/asthetics/low-level-laser-therapy-with-face-mask',
         'double-chin-reduction'   => 'our-services/asthetics/double-chin-reduction',
+        'nail-surgery'            => 'our-services/dermatosurgery/nail-surgery',
+        'cyst-lipoma-excision'    => 'our-services/dermatosurgery/cyst-lipoma-excision',
+        'wart-removal'            => 'our-services/dermatosurgery/wart-treatment',
+        'keloid-treatment'        => 'our-services/dermatosurgery/keloids',
+        'vitiligo-surgery'        => 'our-services/dermatosurgery/vitiligo-surgery',
+        'acne-scar-surgery'       => 'our-services/dermatosurgery/acne-scar-surgery',
+        'mole-removal'            => 'our-services/dermatosurgery/mole-surgery',
+        'earlobe-repair'          => 'our-services/dermatosurgery/earlobe-surgery',
+        'radiofrequency-surgery'  => 'our-services/dermatosurgery/radio-frequency-surgery',
+        'scar-revision'           => 'our-services/dermatosurgery/scar-revision',
+        'xanthelasma-removal'     => 'our-services/dermatosurgery/xanthelasma-removal',
         'venereology'             => 'our-services/venereology',
     ];
     return $live[$slug] ?? 'treatments/' . $slug;
