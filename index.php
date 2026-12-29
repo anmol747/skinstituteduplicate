@@ -36,7 +36,7 @@ require __DIR__ . '/includes/partials/header.php';
         </h1>
         <p class="hero__lead" data-intro="details">Embrace tradition with our holistic skincare services, blending ancient wisdom and modern techniques for radiant, rejuvenated skin.</p>
         <div class="hero__actions" data-intro="actions">
-          <?= button('Book appointment', url('book'), 'light') ?>
+          <?= button('Book appointment', url('book-appointment'), 'light') ?>
           <a class="btn btn-glass" href="<?= e(url('about-us')) ?>"><span>Know More</span></a>
         </div>
       </div>
@@ -72,7 +72,7 @@ require __DIR__ . '/includes/partials/header.php';
 
     <div class="n-about__row" data-reveal>
       <p>At Skinstitute, we offer personalized skincare solutions using advanced technology and expert care. Our goal is to enhance your skin's health and beauty, ensuring satisfaction and delivering exceptional results.</p>
-      <?= button('Book appointment', url('book'), 'dark') ?>
+      <?= button('Book appointment', url('book-appointment'), 'dark') ?>
     </div>
 
     <div class="n-photos">
@@ -463,7 +463,7 @@ $kw = [
         <h2 id="why-title" class="display" data-split>Why choose a <em>dermatologist</em> in Bhubaneswar?</h2>
         <div class="n-why__end n-why__end--side" data-reveal>
           <p>Trust your skin to the experts. Book your consultation with Bhubaneswar’s leading dermatologist today.</p>
-          <?= button('Book appointment', url('book'), 'dark') ?>
+          <?= button('Book appointment', url('book-appointment'), 'dark') ?>
         </div>
       </div>
 

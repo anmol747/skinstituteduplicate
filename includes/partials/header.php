@@ -17,7 +17,7 @@
       <span class="site-header__phone-icon" aria-hidden="true"><?= icon('phone') ?></span>
       <span class="site-header__phone-text"><?= e($site['phone']) ?></span>
     </a>
-    <?= button('Book a visit', url('book'), 'light', ' data-header-cta') ?>
+    <?= button('Book a visit', url('book-appointment'), 'light', ' data-header-cta') ?>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" data-menu-toggle>
       <span class="sr-only">Open menu</span>
       <span class="menu-toggle__lines" aria-hidden="true"><span></span><span></span></span>
@@ -30,7 +30,7 @@
     <?php foreach ($nav as $item): ?>
       <a href="<?= $item['href'] === '#' ? '#' : e(url($item['href'])) ?>"><?= e($item['label']) ?></a>
     <?php endforeach; ?>
-    <a href="<?= e(url('book')) ?>">Book a visit</a>
+    <a href="<?= e(url('book-appointment')) ?>">Book a visit</a>
   </nav>
   <div class="mobile-menu__foot">
     <a href="tel:<?= e($site['phone_raw']) ?>"><?= icon('phone') ?><?= e($site['phone']) ?></a>

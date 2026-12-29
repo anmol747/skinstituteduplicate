@@ -3,7 +3,7 @@ require __DIR__ . '/includes/bootstrap.php';
 
 $page['title'] = 'Book a Consultation | The Skinstitute, Bhubaneswar';
 $page['description'] = 'Book a consultation with Dr Kumar Abhishek at The Skinstitute, Nayapalli, Bhubaneswar. Share your details and pick a date.';
-$page['path'] = 'book';
+$page['path'] = 'book-appointment';
 $page['header'] = 'dark';
 
 $hero = [
@@ -11,7 +11,7 @@ $hero = [
     'title' => 'Book your',
     'title_em' => 'consultation.',
     'lead' => 'Share your details and pick a date. The clinic will call you to confirm the time. Consultation fee ' . $site['consult_fee'] . '.',
-    'crumbs' => [['Book a visit', 'book']],
+    'crumbs' => [['Book a visit', 'book-appointment']],
 ];
 
 $preset = trim((string) ($_GET['concern'] ?? ''));

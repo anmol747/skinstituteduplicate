@@ -28,6 +28,7 @@ DirectoryIndex index.php
 
   # Old addresses, moved to the live site's addresses
   RewriteRule ^about$ /about-us [R=301,L]
+  RewriteRule ^book$ /book-appointment [R=301,L]
   RewriteRule ^treatments$ /our-services [R=301,L]
   RewriteRule ^contact$ /contact-us [R=301,L]
 

@@ -26,7 +26,7 @@ $hero = [
     'lead' => 'SKINSTITUTE is the brain child of Dr. Kumar Abhishek, a board certified dermatologist in Nayapalli, Bhubaneswar.',
     'crumbs' => [['About Us', 'about-us']],
     'show_crumbs' => true,
-    'actions' => button('Book appointment', url('book'), 'dark'),
+    'actions' => button('Book appointment', url('book-appointment'), 'dark'),
 ];
 
 require __DIR__ . '/includes/partials/head.php';
@@ -51,7 +51,7 @@ require __DIR__ . '/includes/partials/page-hero.php';
       <?= eyebrow('About our clinic') ?>
       <h2 data-split>Know about <em>Skinstitute</em></h2>
       <p>We at SKINSTITUTE aim to provide the best in class skin care solutions with a goal to treat the patient holistically.</p>
-      <?= button('Book appointment', url('book'), 'dark') ?>
+      <?= button('Book appointment', url('book-appointment'), 'dark') ?>
     </div>
     <ul class="td-steps__list ab-numbers" data-reveal-group>
       <?php foreach ([
@@ -78,7 +78,7 @@ require __DIR__ . '/includes/partials/page-hero.php';
     ] as $n => [$t, $d]): ?>
       <div class="i-method__card"><b><?= sprintf('%02d', $n + 1) ?></b><h3><?= e($t) ?></h3><p><?= e($d) ?></p></div>
     <?php endforeach; ?>
-    <a class="i-method__card ab-values__book" href="<?= e(url('book')) ?>">
+    <a class="i-method__card ab-values__book" href="<?= e(url('book-appointment')) ?>">
       <b>04</b>
       <h3>Same care, same commitment.</h3>
       <p>Consultation fee: <?= e($site['consult_fee']) ?>, effective 1st January 2027.</p>
@@ -147,7 +147,7 @@ require __DIR__ . '/includes/partials/page-hero.php';
           <li><i><?= icon('check') ?></i><?= e($c) ?></li>
         <?php endforeach; ?>
       </ul>
-      <?= button('Book appointment', url('book'), 'dark') ?>
+      <?= button('Book appointment', url('book-appointment'), 'dark') ?>
     </div>
   </div>
 </section>

@@ -12,7 +12,7 @@ $hero = [
     'title_em' => 'real results.',
     'lead' => 'Every case shows the same area before and after treatment, in the same light, shared only with the patient\'s written consent.',
     'crumbs' => [['Results', 'results']],
-    'actions' => button('Book a consultation', url('book'), 'dark'),
+    'actions' => button('Book a consultation', url('book-appointment'), 'dark'),
 ];
 
 // Placeholder case slots. Replace 'before'/'after' with image file names when real photos are ready.

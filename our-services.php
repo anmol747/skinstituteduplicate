@@ -13,7 +13,7 @@ $hero = [
     'pill' => 'pill-treat-laser.jpg',
     'lead' => count($treatments) . ' treatments across five areas of care. Not sure where to start? Book a consultation and Dr Kumar Abhishek will guide you.',
     'crumbs' => [['Our Services', 'our-services']],
-    'actions' => button('Book a consultation', url('book'), 'dark'),
+    'actions' => button('Book a consultation', url('book-appointment'), 'dark'),
 ];
 
 require __DIR__ . '/includes/partials/head.php';
@@ -54,7 +54,7 @@ require __DIR__ . '/includes/partials/page-hero.php';
         <span class="i-quiz__label">Not sure where to start?</span>
         <h2>One visit tells you which treatment suits your skin.</h2>
         <p>Most concerns can be treated in more than one way. A consultation with <?= e($site['doctor']) ?> shows which option fits your skin, goals and budget.</p>
-        <?= button('Book a consultation', url('book'), 'light') ?>
+        <?= button('Book a consultation', url('book-appointment'), 'light') ?>
       </div>
       <div class="i-quiz__steps">
         <div class="i-quiz__step"><b>01</b><span>Tell us what is bothering your skin</span></div>

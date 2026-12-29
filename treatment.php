@@ -61,7 +61,7 @@ require __DIR__ . '/includes/partials/header.php';
         <div class="td-price" data-reveal>
           <small>Consult</small><strong><?= e($site['consult_fee']) ?></strong><span>first visit · treatment cost shared after your exam</span>
         </div>
-        <?= button('Book this treatment', url('book?concern=' . urlencode($t['name'])), 'dark', ' data-reveal') ?>
+        <?= button('Book this treatment', url('book-appointment?concern=' . urlencode($t['name'])), 'dark', ' data-reveal') ?>
       </div>
       <figure class="td-hero__photo" data-reveal>
         <img src="<?= e(img($t['image'])) ?>" alt="<?= e($t['name']) ?> at The Skinstitute" width="1400" height="1400">
