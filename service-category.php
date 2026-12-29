@@ -18,6 +18,7 @@ $page['title'] = $sc['seo_title'];
 $page['description'] = $sc['seo_desc'];
 $page['path'] = $sc['path'];
 $page['header'] = 'dark';
+$page['body_class'] = trim(($page['body_class'] ?? '') . ' page-sc');
 
 $page['schema'][] = [
     '@context' => 'https://schema.org',
@@ -88,6 +89,7 @@ require __DIR__ . '/includes/partials/page-hero.php';
         <span class="i-quiz__label"><?= e($sc['why']['label']) ?></span>
         <h2><?= e($sc['why']['title']) ?></h2>
         <p><?= e($sc['why']['text']) ?></p>
+        <p><?= e($sc['book']['text']) ?> <?= strtr($sc['book']['text2'], $links) ?></p>
         <?= button('Book a consultation', url('book-appointment'), 'light') ?>
       </div>
       <div>
@@ -110,10 +112,12 @@ require __DIR__ . '/includes/partials/page-hero.php';
         <?= eyebrow('FAQs') ?>
         <h2 id="faq-title" class="display" data-split><span class="n-line">Frequently asked</span><span class="n-line"><em>questions</em></span></h2>
         <div class="n-faq__card" data-reveal>
-          <h3><?= e($sc['book']['title']) ?></h3>
-          <p><?= e($sc['book']['text']) ?></p>
-          <p><?= strtr($sc['book']['text2'], $links) ?></p>
-          <?= button('Book appointment', url('book-appointment'), 'light') ?>
+          <div class="n-faq__faces">
+            <?php foreach (['fav-1', 'fav-2', 'fav-3', 'fav-4'] as $f): ?><img src="<?= e(img('home/' . $f . '.webp')) ?>" alt="" loading="lazy" width="80" height="80"><?php endforeach; ?>
+          </div>
+          <h3>Still unsure?</h3>
+          <p>Talk to our team on <a href="tel:<?= e($site['phone_raw']) ?>"><?= e($site['phone']) ?></a>, or send us a message on WhatsApp.</p>
+          <?= button('Chat on WhatsApp', whatsapp_link('Hi'), 'light', ' target="_blank" rel="noopener"') ?>
         </div>
       </div>
       <div class="n-faq__list" data-accordion>
