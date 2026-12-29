@@ -2306,3 +2306,12 @@ a:hover .ab-go .n-round { transform: rotate(45deg); }
 .summary dd { min-width: 0; overflow-wrap: anywhere; }
 .summary dd.is-empty { font-weight: 400; color: rgba(245, 239, 238, .7); }
 .summary dd[data-sum="message"] { max-width: 68%; }
+/* Service category pages (/our-services/asthetics and the like) */
+.sc-card .t-card__img { height: 240px; }
+.sc-card .t-card__body h3 { font-size: 27px; }
+.sc-card .t-card__body p { flex: none; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+@media (min-width: 1200px) { .sc-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.sc-why__points-title { margin: 0 0 14px; font: 600 12px/1.2 var(--sans); letter-spacing: .1em; text-transform: uppercase; }
+.i-quiz p.sc-why__note { margin: 16px 0 0; max-width: none; font-size: 14px; line-height: 1.6; opacity: .85; }
+.sc-faq .n-faq__item a { color: var(--rose-deep); text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 599px) { .sc-card .t-card__img { height: 210px; } .sc-card .t-card__body h3 { font-size: 25px; } }

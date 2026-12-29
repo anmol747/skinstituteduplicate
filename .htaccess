@@ -34,6 +34,8 @@ DirectoryIndex index.php
 
   # Pretty addresses
   RewriteRule ^treatments/([a-z0-9-]+)$ treatment.php?slug=$1 [L,QSA]
+  # Service category pages at the live site's URLs
+  RewriteRule ^our-services/(asthetics)$ service-category.php?cat=$1 [L,QSA]
   RewriteRule ^blog/([a-z0-9-]+)$ article.php?slug=$1 [L,QSA]
   RewriteRule ^sitemap\.xml$ sitemap.php [L]
   RewriteRule ^robots\.txt$ robots.php [L]
