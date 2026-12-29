@@ -11,6 +11,9 @@
  * Block types and their fields are listed in includes/partials/sc-blocks.php.
  */
 
+/** Review widget for the service pages (Trustindex, Google reviews). */
+$sc_trustindex = 'https://cdn.trustindex.io/loader.js?39fe88688a196865d726814595d';
+
 /** Google reviews shown on the live Dermatology and Trichology pages, as they appear there. */
 $sc_live_reviews = [
     ['Debasish Marndi', 'After 2 months of treatment for hair fall now improvement very good'],
@@ -113,19 +116,10 @@ $service_categories = [
         'pill'      => 'derm-dermoscopy.jpg',
         'lead'      => 'The Skinstitute Bhubaneswar brings expert-led clinical dermatology solutions in Bhubaneswar for all major skin concerns. From chronic skin diseases to advanced medical treatments, our dermatologists ensure accurate diagnosis, safe procedures, and long-term results.',
         'blocks' => [
-            ['type' => 'text', 'eyebrow' => 'Clinical dermatology', 'title' => 'What is Clinical Dermatology?', 'image' => 'home/offer-dermatology.webp', 'image_alt' => 'Clinical dermatology consultation at The Skinstitute, Bhubaneswar',
+            ['type' => 'text', 'layout' => 'media', 'eyebrow' => 'Clinical dermatology', 'title' => 'What is Clinical Dermatology?', 'image' => 'home/offer-dermatology.webp', 'image_alt' => 'Clinical dermatology consultation at The Skinstitute, Bhubaneswar',
                 'paras' => ['Clinical dermatology in Bhubaneswar focuses on diagnosing and treating medical skin conditions including infections, allergies, pigmentation issues, chronic diseases, and autoimmune disorders. At The Skinstitute, every treatment is doctor-supervised, customized, and medically safe. Our <a href="/">dermatologists in Bhubaneswar</a> use advanced diagnostic tools like <a href="/our-services/dermatologist-bhubaneswar/dermoscopy">dermoscopy</a> to identify the root cause of your skin concerns and create personalized treatment plans for lasting results.'],
             ],
-            ['type' => 'features', 'eyebrow' => 'Treatments', 'title' => 'Our Dermatology Treatments in Bhubaneswar', 'items' => [
-                ['Acne Treatment', 'Customized medical plans including oral/topical medication, peels, and lasers. Our dermatologists conduct thorough diagnosis to determine whether your acne is hormonal, bacterial, or inflammatory. We combine prescription medications with professional <a href="/our-services/lasers/laser-acne-reduction">laser acne reduction</a> and <a href="/our-services/dermatosurgery/acne-scar-surgery">acne scar surgery</a> for comprehensive results.'],
-                ['Eczema & Dermatitis Management', 'Trigger-based diagnosis and long-term management program. We identify specific triggers, whether environmental, allergenic, or stress-related, and develop a personalized care plan combining medical treatments with lifestyle modifications for sustainable improvement.'],
-                ['Psoriasis Treatment', 'Advanced therapies including topical, systemic & phototherapy options. Our treatment approach includes prescription creams, oral medications, and <a href="/phototherapy-procedure-what-to-expect">phototherapy</a> to reduce inflammation and slow skin cell proliferation for optimal results.'],
-                ['Vitiligo Evaluation & Treatment', 'Medical therapy, phototherapy, and surgical options (if eligible). We offer topical treatments, <a href="/phototherapy-procedure-what-to-expect">phototherapy</a>, and surgical procedures for stable localized vitiligo, with comprehensive patient support throughout the treatment journey.'],
-                ['Skin Infection Treatment', 'Fungal, bacterial and viral skin issues with accurate diagnosis and fast relief. Using <a href="/our-services/dermatologist-bhubaneswar/dermoscopy">dermoscopy analysis</a>, we precisely identify the infection type and prescribe targeted treatments (antifungals, antibiotics, or antivirals) for effective healing.'],
-                ['Pigmentation Treatment', 'Targeted medical treatments to reduce dark spots and uneven tone. Our solutions include prescription lightening creams, <a href="/our-services/lasers/laser-toning">laser toning</a>, <a href="/our-services/asthetics/chemical-peeling">chemical peels</a>, and <a href="/our-services/asthetics/dark-circle-treatment">dark circle treatment</a> for comprehensive skin tone improvement.'],
-                ['Keloid & Scar Management', 'Injections, medications & laser-supported treatment. We provide <a href="/our-services/dermatosurgery/keloids">keloid removal</a>, <a href="/our-services/dermatosurgery/scar-revision">scar revision surgery</a>, steroid injections, and <a href="/our-services/lasers/co2-laser">laser resurfacing</a> for optimal results.'],
-            ]],
-            ['type' => 'cards', 'eyebrow' => 'Conditions', 'title' => 'Conditions', 'em' => 'we treat.', 'items' => [
+            ['type' => 'cards', 'eyebrow' => 'Treatments', 'title' => 'Our Dermatology Treatments', 'em' => 'in Bhubaneswar.', 'items' => [
                 ['Acne', 'our-services/dermatologist-bhubaneswar/acne', 'Usually affecting the face, neck, chest, shoulders, and back, acne is a widespread skin disorder marked by the growth of pimples, blackheads, whiteheads, cysts, or nodules on the skin.', 'treat-calm.jpg'],
                 ['Geriatic Dermatology', 'our-services/dermatologist-bhubaneswar/geriatic-dermatology', 'The diagnosis, treatment, and management of skin diseases affecting older adults.', 'about-skin.jpg'],
                 ['Psoriasis', 'our-services/dermatologist-bhubaneswar/psoriasis', 'The fast overproduction of skin cells that causes thick, red, scaly patches to grow on the skin’s surface.', 'treat-neck.jpg'],
@@ -136,7 +130,7 @@ $service_categories = [
                 ['Biologicals', 'our-services/dermatologist-bhubaneswar/biologicals', 'Usually affecting the face, neck, chest, shoulders, and back, acne is a widespread skin disorder.', 'clinic-consult-room.jpg'],
                 ['Bacterial Skin Infections', null, 'Caused by harmful bacteria, leading to redness, swelling, and small pus-filled bumps. Easily treatable with timely care.', 'treat-complexion.jpg'],
             ]],
-            ['type' => 'features', 'eyebrow' => 'Our care', 'title' => 'What Makes Our Dermatology Care Different?', 'cols' => 2, 'items' => [
+            ['type' => 'features', 'eyebrow' => 'Our care', 'title' => 'What Makes Our Dermatology', 'em' => 'Care Different?', 'cols' => 2, 'items' => [
                 ['Doctor-Led Diagnosis & Treatment Plans', 'All treatments are performed by certified dermatologists who conduct thorough evaluations and create customized solutions for your specific condition.'],
                 ['Evidence-Based Medical Approach', 'Every treatment plan is based on medical guidelines and comprehensive skin type assessment, ensuring safe and effective results backed by clinical research.'],
                 ['Modern Tools & Laser Support', 'We utilize advanced diagnostics, <a href="/our-services/dermatologist-bhubaneswar/dermoscopy">dermoscopy</a>, and <a href="/phototherapy-procedure-what-to-expect">phototherapy</a> technologies for precise diagnosis and effective treatment.'],
@@ -152,6 +146,7 @@ $service_categories = [
                     'High patient satisfaction, see our <a href="/testimonials">testimonials</a>',
                 ],
             ],
+            ['type' => 'reviews', 'title' => 'Real experiences shared by', 'em' => 'our patients in Bhubaneswar.', 'widget' => $sc_trustindex],
             ['type' => 'results', 'title' => 'Before & After Results', 'cases' => true, 'text' => 'Real results from patients treated at The Skinstitute.'],
             ['type' => 'text', 'band' => true, 'eyebrow' => 'Book a visit', 'title' => 'Book Your Appointment Today', 'subtitle' => 'Get Expert Evaluation for Your Skin Concern',
                 'paras' => [
@@ -161,9 +156,8 @@ $service_categories = [
                 'button' => 'Book appointment',
             ],
             ['type' => 'faq'],
-            ['type' => 'reviews', 'title' => 'Real experiences shared by our patients in Bhubaneswar', 'items' => $sc_live_reviews],
-            ['type' => 'visit', 'title' => 'Visit Our Clinic in Bhubaneswar'],
-            ['type' => 'explore', 'title' => 'Explore Other Treatments', 'links' => $sc_explore],
+            ['type' => 'visit', 'title' => 'Visit Our Clinic', 'em' => 'in Bhubaneswar.'],
+            ['type' => 'explore', 'title' => 'Explore Other', 'em' => 'Treatments.', 'links' => $sc_explore],
         ],
         'faqs' => [
             ['What types of clinical dermatology services do you offer in Bhubaneswar?', 'We provide treatment for acne, eczema, psoriasis, fungal infections, allergies, pigmentation issues, and other medical skin conditions.'],
@@ -400,7 +394,7 @@ $service_categories = [
                 'after' => ['<strong>About The Skinstitute:</strong> We are <a href="/best-skin-clinic-bhubaneswar">Bhubaneswar’s best skin clinic</a> offering advanced dermatology, aesthetic treatments, and specialized trichology care. <a href="/about-us">Learn more about us</a>.'],
             ],
             ['type' => 'faq'],
-            ['type' => 'reviews', 'title' => 'Real experiences shared by our patients in Bhubaneswar', 'items' => $sc_live_reviews],
+            ['type' => 'reviews', 'title' => 'Real experiences shared by our patients in Bhubaneswar', 'widget' => $sc_trustindex],
             ['type' => 'visit', 'title' => 'Visit Our Clinic in Bhubaneswar'],
             ['type' => 'explore', 'title' => 'Explore Other Treatments', 'links' => $sc_explore],
         ],
@@ -506,7 +500,7 @@ $service_categories = [
                 'paras' => ['It’s important for both males and females to practice safe sex, including consistent and correct use of condoms, and to undergo regular STD testing if sexually active. Early detection and treatment of STDs are crucial for preventing long-term complications and reducing the spread of infections. Additionally, vaccination against certain STDs, such as HPV, is available and recommended for both males and females to prevent infection and associated health problems.'],
                 'button' => 'Book appointment',
             ],
-            ['type' => 'reviews', 'title' => 'What People Says'],
+            ['type' => 'reviews', 'title' => 'What People Says', 'widget' => $sc_trustindex],
             ['type' => 'faq'],
         ],
         'faqs' => [

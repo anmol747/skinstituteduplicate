@@ -2372,7 +2372,21 @@ a:hover .ab-go .n-round { transform: rotate(45deg); }
 .sc-visit__info p { margin: 16px 0 0; color: var(--muted); }
 .sc-visit__info a:not(.btn) { color: var(--rose-deep); font-weight: 600; }
 .sc-visit__map { height: 380px; }
-.sc-explore__title { margin-bottom: 24px; }
+/* "What is" section with photo (Dermatology): badge on top, text left, photo right */
+.sc-media__grid { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 32px 72px; align-items: center; }
+.sc-media__text .sc-text__title, .sc-media__text .display { margin: 0 0 20px; }
+.sc-media__img { margin: 0; border-radius: var(--r-lg); overflow: hidden; aspect-ratio: 5 / 4; background: var(--sand); box-shadow: var(--card-shadow); }
+.sc-media__img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.sc-reviews__widget { min-height: 240px; }
+/* Explore other treatments: blush box, white link rows with a round arrow */
+.sc-explore__box { padding: clamp(28px, 4vw, 56px); border-radius: var(--r-lg); background: var(--blush); }
+.sc-explore__head { margin-bottom: 32px; }
+.sc-explore__head .eyebrow { margin-bottom: 14px; }
+.sc-explore__grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.sc-explore__grid a { display: flex; align-items: center; justify-content: space-between; gap: 14px; height: 100%; padding: 14px 14px 14px 22px; border-radius: 20px; background: var(--cream); border: 1px solid var(--line); color: var(--ink, #1a1a1a); font-weight: 500; font-size: 15px; line-height: 1.4; text-decoration: none; transition: border-color .2s, box-shadow .2s; }
+.sc-explore__grid a .n-round { background: var(--rose-deep); }
+.sc-explore__grid a:hover { border-color: var(--rose-deep); box-shadow: var(--card-shadow); }
+.sc-explore__grid a:hover .n-round { transform: rotate(45deg); }
 .sc-explore__list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
 .sc-explore__list a { display: inline-flex; align-items: center; gap: 8px; padding: 12px 18px; border-radius: 999px; background: var(--cream); border: 1px solid var(--line); color: var(--ink, #1a1a1a); font-size: 15px; text-decoration: none; transition: border-color .2s, color .2s; }
 .sc-explore__list a .icon { width: 16px; height: 16px; color: var(--rose-deep); }
@@ -2382,13 +2396,15 @@ a:hover .ab-go .n-round { transform: rotate(45deg); }
 .sc-faq .n-faq__item .accordion__panel p:not(:last-child) { padding-bottom: 10px; }
 @media (max-width: 991px) { .sc-faq .accordion__panel ul { margin: 0 20px 20px; } }
 @media (max-width: 991px) {
-  .sc-text__grid, .sc-visit__grid { grid-template-columns: minmax(0, 1fr); }
+  .sc-text__grid, .sc-visit__grid, .sc-media__grid { grid-template-columns: minmax(0, 1fr); }
+  .sc-explore__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .sc-feat__grid, .sc-reviews__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .sc-reviews__grid--wall { columns: 2; }
 }
 @media (max-width: 767px) {
   .sc-feat__grid, .sc-feat__grid--2, .sc-reviews__grid, .sc-cases { grid-template-columns: minmax(0, 1fr); }
   .sc-reviews__grid--wall { columns: 1; }
+  .sc-explore__grid { grid-template-columns: minmax(0, 1fr); }
   .sc-feat__item { padding: 24px; }
   .sc-visit__map { height: 300px; }
 }

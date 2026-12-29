@@ -96,7 +96,23 @@ case 'why': ?>
 <?php break;
 
 case 'text':
-    $has_head = !empty($b['title']); ?>
+    $has_head = !empty($b['title']);
+    if (($b['layout'] ?? '') === 'media'): ?>
+<section class="section sc-text sc-media" aria-labelledby="<?= e($bid) ?>">
+  <div class="container">
+    <?php if (!empty($b['eyebrow'])): ?><?= eyebrow($b['eyebrow']) ?><?php endif; ?>
+    <div class="sc-media__grid">
+      <div class="sc-media__text sc-text__body" data-reveal>
+        <?= !empty($b['em']) ? $sc_heading('h2', $bid, $b['title'], $b['em']) : '<h2 id="' . e($bid) . '" class="sc-text__title">' . e($b['title']) . '</h2>' ?>
+        <?= $sc_paras($b['paras'] ?? []) ?>
+        <?= $sc_list($b['list'] ?? []) ?>
+        <?= $sc_paras($b['after'] ?? []) ?>
+      </div>
+      <figure class="sc-media__img" data-reveal><img src="<?= e(img($b['image'])) ?>" alt="<?= e($b['image_alt'] ?? $b['title']) ?>" loading="lazy" width="900" height="640"></figure>
+    </div>
+  </div>
+</section>
+<?php break; endif; ?>
 <section class="section sc-text<?= $has_head ? '' : ' sc-text--plain' ?><?= !empty($b['band']) ? ' sc-text--band' : '' ?>"<?= $has_head ? ' aria-labelledby="' . e($bid) . '"' : '' ?>>
   <div class="container">
     <div class="sc-text__grid<?= !empty($b['image']) ? ' sc-text__grid--img' : '' ?>">
@@ -124,7 +140,7 @@ case 'features': ?>
   <div class="container">
     <div class="sc-feat__head">
       <?php if (!empty($b['eyebrow'])): ?><?= eyebrow($b['eyebrow']) ?><?php endif; ?>
-      <h2 id="<?= e($bid) ?>" class="sc-text__title"><?= e($b['title']) ?></h2>
+      <?= !empty($b['em']) ? $sc_heading('h2', $bid, $b['title'], $b['em']) : '<h2 id="' . e($bid) . '" class="sc-text__title">' . e($b['title']) . '</h2>' ?>
       <?= $sc_paras($b['intro'] ?? []) ?>
     </div>
     <div class="sc-feat__grid sc-feat__grid--<?= (int) ($b['cols'] ?? 3) ?>" data-reveal-group>
@@ -187,13 +203,16 @@ case 'reviews':
     <div class="n-head n-head--split">
       <div>
         <?= eyebrow('Patient stories') ?>
-        <h2 id="<?= e($bid) ?>" class="sc-text__title"><?= e($b['title']) ?></h2>
+        <?= !empty($b['em']) ? $sc_heading('h2', $bid, $b['title'], $b['em']) : '<h2 id="' . e($bid) . '" class="sc-text__title">' . e($b['title']) . '</h2>' ?>
       </div>
       <div class="sc-results__side">
         <p class="n-intro">Rated <?= e($site['reviews_rating']) ?> out of 5 from <?= e($site['reviews_count']) ?> reviews on Google.</p>
         <?= button('See patient experiences', $site['gmb_reviews_url'], 'dark', ' target="_blank" rel="noopener"') ?>
       </div>
     </div>
+    <?php if (!empty($b['widget'])): ?>
+    <div class="sc-reviews__widget"><script defer async src="<?= e($b['widget']) ?>"></script></div>
+    <?php else: ?>
     <div class="sc-reviews__grid<?= !empty($b['items']) ? ' sc-reviews__grid--wall' : '' ?>" data-reveal-group>
       <?php foreach ($b['items'] ?? $sc_reviews as $r):
           [$name, $text] = !empty($b['items']) ? $r : [$r[0], $r[2]];
@@ -205,6 +224,7 @@ case 'reviews':
         </figure>
       <?php endforeach; ?>
     </div>
+    <?php endif; ?>
   </div>
 </section>
 <?php break;
@@ -215,7 +235,7 @@ case 'visit': ?>
     <div class="sc-visit__grid" data-reveal>
       <div class="sc-visit__info">
         <?= eyebrow('Visit us') ?>
-        <h2 id="<?= e($bid) ?>" class="sc-text__title"><?= e($b['title']) ?></h2>
+        <?= !empty($b['em']) ? $sc_heading('h2', $bid, $b['title'], $b['em']) : '<h2 id="' . e($bid) . '" class="sc-text__title">' . e($b['title']) . '</h2>' ?>
         <p><strong><?= e($site['name']) ?></strong><br>N6-183 Jayadev Vihar, IRC Village, Nayapalli, Bhubaneswar 751015</p>
         <p><a href="tel:<?= e($site['phone_raw']) ?>"><?= e($site['phone']) ?></a></p>
         <div class="sc-text__actions">
@@ -234,12 +254,20 @@ case 'visit': ?>
 case 'explore': ?>
 <section class="section sc-explore" aria-labelledby="<?= e($bid) ?>">
   <div class="container">
-    <h2 id="<?= e($bid) ?>" class="sc-text__title sc-explore__title"><?= e($b['title']) ?></h2>
-    <ul class="sc-explore__list">
-      <?php foreach ($b['links'] as [$label, $path]): ?>
-        <li><a href="<?= e(url($path)) ?>"><?= e($label) ?><?= icon('arrow-ur') ?></a></li>
-      <?php endforeach; ?>
-    </ul>
+    <div class="sc-explore__box">
+      <div class="n-head n-head--split sc-explore__head">
+        <div>
+          <?= eyebrow('More treatments') ?>
+          <?= !empty($b['em']) ? $sc_heading('h2', $bid, $b['title'], $b['em']) : '<h2 id="' . e($bid) . '" class="sc-text__title">' . e($b['title']) . '</h2>' ?>
+        </div>
+        <?= button('All services', url('our-services'), 'dark') ?>
+      </div>
+      <ul class="sc-explore__grid" data-reveal-group>
+        <?php foreach ($b['links'] as [$label, $path]): ?>
+          <li data-reveal-item><a href="<?= e(url($path)) ?>"><span><?= e($label) ?></span><span class="n-round"><?= icon('arrow-ur') ?></span></a></li>
+        <?php endforeach; ?>
+      </ul>
+    </div>
   </div>
 </section>
 <?php break;
