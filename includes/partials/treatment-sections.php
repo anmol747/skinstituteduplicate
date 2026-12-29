@@ -135,7 +135,7 @@ foreach ($t['sections'] as $si => $s):
     <?= eyebrow($s['eyebrow'], 'eyebrow--glass') ?>
     <h2><?= e($s['h2']) ?></h2>
     <?php foreach ($s['paras'] ?? [] as $p): ?><p class="td-plate__lead"><?= e($p) ?></p><?php endforeach; ?>
-    <?= button($s['button'], url('book?concern=' . urlencode($t['name'])), 'light') ?>
+    <?= button($s['button'], url('book-appointment?concern=' . urlencode($t['name'])), 'light') ?>
   </div>
   <figure class="td-cta__doc">
     <img src="<?= e(img('about/doc.webp')) ?>" alt="Dr. Kumar Abhishek, dermatologist in Bhubaneswar" loading="lazy" decoding="async" width="560" height="856">

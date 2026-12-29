@@ -448,7 +448,7 @@ $kw = [
     ['Dermatologist Treatment In Bhubaneswar', 'our-services?cat=dermatology'],
     ['Botulinum Toxin Treatment In Bhubaneswar', 'treatments/botulinum-toxin'],
     ['Laser Hair Removal Treatment In Bhubaneswar', 'treatments/laser-hair-removal'],
-    ['Hydrafacial Treatment In Bhubaneswar', 'treatments/hydrafacial'],
+    ['Hydrafacial Treatment In Bhubaneswar', 'our-services/asthetics/hydrafacial'],
     ['Dark Circle Treatment In Bhubaneswar', 'treatments/dark-circle-treatment'],
     ['Acne Treatment In Bhubaneswar', 'treatments/acne-treatment'],
     ['Skin Doctor In Bhubaneswar', 'our-services?cat=dermatology'],

@@ -137,6 +137,23 @@ function find_treatment(string $slug): ?array
     return null;
 }
 
+/**
+ * Address of a service page. Pages already moved to their live site address
+ * are listed here; the rest stay at treatments/<slug> until they are built.
+ */
+function treatment_path(string $slug): string
+{
+    static $live = ['hydrafacial' => 'our-services/asthetics/hydrafacial'];
+    return $live[$slug] ?? 'treatments/' . $slug;
+}
+
+/** Category page at its live site address, or null when it is not built yet. */
+function category_page(string $cat): ?array
+{
+    static $pages = ['aesthetics' => ['path' => 'our-services/asthetics', 'name' => 'Aesthetic Treatments']];
+    return $pages[$cat] ?? null;
+}
+
 /** Find a blog post by slug. */
 function find_post(string $slug): ?array
 {

@@ -32,7 +32,7 @@ require __DIR__ . '/includes/partials/page-hero.php';
 
     <div class="t-grid" id="t-list">
       <?php foreach ($treatments as $t): $c = $categories[$t['cat']]; ?>
-        <a class="t-card<?= $t['featured'] ? ' t-card--featured' : '' ?>" href="<?= e(url('treatments/' . $t['slug'])) ?>" data-cat="<?= e($t['cat']) ?>">
+        <a class="t-card<?= $t['featured'] ? ' t-card--featured' : '' ?>" href="<?= e(url(treatment_path($t['slug']))) ?>" data-cat="<?= e($t['cat']) ?>">
           <div class="t-card__img"><img src="<?= e(img($t['image'])) ?>" alt="" loading="lazy" width="960" height="1200"></div>
           <?php if ($t['featured']): ?><span class="chip chip--rose">Popular</span><?php endif; ?>
           <div class="t-card__body">

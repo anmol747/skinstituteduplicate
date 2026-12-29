@@ -10,7 +10,9 @@ $c = $categories[$t['cat']];
 
 $page['title'] = $t['seo_title'] ?? ($t['name'] . ' in Bhubaneswar | The Skinstitute');
 $page['description'] = $t['seo_desc'] ?? ($t['short'] . ' At The Skinstitute, Nayapalli, Bhubaneswar, with ' . $site['doctor'] . '.');
-$page['path'] = 'treatments/' . $t['slug'];
+$tpath = treatment_path($t['slug']);
+$cp = category_page($t['cat']);
+$page['path'] = str_starts_with($tpath, 'treatments/') ? $tpath : $tpath . '/';
 $page['image'] = $t['image'];
 $page['header'] = 'dark';
 // Service pages use the live site's font (Montserrat) and load their extra styles in the head.
@@ -41,7 +43,8 @@ $page['schema'][] = [
     'itemListElement' => [
         ['@type' => 'ListItem', 'position' => 1, 'name' => 'Home', 'item' => absolute_url()],
         ['@type' => 'ListItem', 'position' => 2, 'name' => 'Our Services', 'item' => absolute_url('our-services/')],
-        ['@type' => 'ListItem', 'position' => 3, 'name' => $t['name'], 'item' => absolute_url($page['path'])],
+        ...($cp ? [['@type' => 'ListItem', 'position' => 3, 'name' => $cp['name'], 'item' => absolute_url($cp['path'] . '/')]] : []),
+        ['@type' => 'ListItem', 'position' => $cp ? 4 : 3, 'name' => $t['name'], 'item' => absolute_url($page['path'])],
     ],
 ];
 
@@ -67,14 +70,14 @@ require __DIR__ . '/includes/partials/header.php';
         <nav class="td-crumbs" aria-label="Breadcrumb">
           <a href="<?= e(url()) ?>">Home</a><span aria-hidden="true">/</span>
           <a href="<?= e(url('our-services')) ?>">Our Services</a><span aria-hidden="true">/</span>
-          <a href="<?= e(url('our-services?cat=' . $t['cat'])) ?>"><?= e($c['short']) ?></a><span aria-hidden="true">/</span>
+          <a href="<?= e(url($cp ? $cp['path'] : 'our-services?cat=' . $t['cat'])) ?>"><?= e($cp ? $cp['name'] : $c['short']) ?></a><span aria-hidden="true">/</span>
           <span aria-current="page"><?= e($t['h1'] ?? $t['name']) ?></span>
         </nav>
         <h1 data-split><?= e($t['h1'] ?? $t['name']) ?></h1>
         <p class="td-hero__lead" data-reveal><?= e($t['lead']) ?></p>
         <?php if (!empty($t['lead2'])): ?><p class="td-hero__lead" data-reveal><?= e($t['lead2']) ?></p><?php endif; ?>
         <div class="td-tags" data-reveal><?php foreach ($facts as $v): ?><span class="tag"><?= e($v) ?></span><?php endforeach; ?></div>
-        <?= button('Book this treatment', url('book?concern=' . urlencode($t['name'])), 'dark', ' data-reveal') ?>
+        <?= button('Book this treatment', url('book-appointment?concern=' . urlencode($t['name'])), 'dark', ' data-reveal') ?>
       </div>
       <figure class="td-hero__photo" data-reveal>
         <img src="<?= e(img($t['image'])) ?>" alt="<?= e($t['image_alt'] ?? ($t['name'] . ' at The Skinstitute')) ?>" fetchpriority="high" width="1400" height="1400">
@@ -196,11 +199,11 @@ require __DIR__ . '/includes/partials/header.php';
   <div class="container">
     <div class="n-head n-head--split" style="margin-bottom:40px">
       <h2 class="display" data-split style="font-size:clamp(40px,2vw + 34px,64px)">Other treatments</h2>
-      <?= button('All ' . strtolower($c['short']) . ' treatments', url('our-services?cat=' . $t['cat']), 'light') ?>
+      <?= button('All ' . strtolower($c['short']) . ' treatments', url($cp ? $cp['path'] : 'our-services?cat=' . $t['cat']), 'light') ?>
     </div>
     <div class="td-related" data-reveal-group>
       <?php foreach ($related as $r): ?>
-        <a class="td-rel" href="<?= e(url('treatments/' . $r['slug'])) ?>" data-reveal-item>
+        <a class="td-rel" href="<?= e(url(treatment_path($r['slug']))) ?>" data-reveal-item>
           <img src="<?= e(img($r['image'])) ?>" alt="" loading="lazy" width="250" height="250">
           <div><strong><?= e($r['name']) ?></strong><span><?= e($categories[$r['cat']]['short']) ?></span></div>
           <span class="n-round"><?= icon('arrow-ur') ?></span>

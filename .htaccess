@@ -31,11 +31,14 @@ DirectoryIndex index.php
   RewriteRule ^book$ /book-appointment [R=301,L]
   RewriteRule ^treatments$ /our-services [R=301,L]
   RewriteRule ^contact$ /contact-us [R=301,L]
+  RewriteRule ^treatments/hydrafacial$ /our-services/asthetics/hydrafacial [R=301,L]
 
   # Pretty addresses
   RewriteRule ^treatments/([a-z0-9-]+)$ treatment.php?slug=$1 [L,QSA]
   # Service category pages at the live site's URLs
   RewriteRule ^our-services/(asthetics)$ service-category.php?cat=$1 [L,QSA]
+  # Service pages at the live site's URLs
+  RewriteRule ^our-services/asthetics/(hydrafacial)$ treatment.php?slug=$1 [L,QSA]
   RewriteRule ^blog/([a-z0-9-]+)$ article.php?slug=$1 [L,QSA]
   RewriteRule ^sitemap\.xml$ sitemap.php [L]
   RewriteRule ^robots\.txt$ robots.php [L]
