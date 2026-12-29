@@ -2,7 +2,8 @@
 /**
  * Long-form treatment page sections (used when a treatment has 'sections').
  * Types: steps, cards (style: white | blush | plum), timeline, schedule, panel,
- * compare, media, cta, reviews.
+ * compare, media, cta, reviews, text.
+ * An item title may be '' when the live page lists sentences without titles.
  */
 foreach ($t['sections'] as $si => $s):
     $type = $s['type'];
@@ -19,7 +20,7 @@ foreach ($t['sections'] as $si => $s):
       <?php if (!empty($s['list_title'])): ?><p class="td-list-title"><?= e($s['list_title']) ?></p><?php endif; ?>
       <ol class="td-steps__list" data-reveal-group>
         <?php foreach ($s['items'] as $i => [$st, $sd]): ?>
-          <li class="td-step" data-reveal-item><b><?= sprintf('%02d', $i + 1) ?></b><h3><?= e($st) ?></h3><p><?= rich($sd) ?></p></li>
+          <li class="td-step<?= $st === '' ? ' td-step--plain' : '' ?>" data-reveal-item><b><?= sprintf('%02d', $i + 1) ?></b><?php if ($st !== ''): ?><h3><?= e($st) ?></h3><?php endif; ?><p><?= rich($sd) ?></p></li>
         <?php endforeach; ?>
       </ol>
     </div>
@@ -38,7 +39,7 @@ foreach ($t['sections'] as $si => $s):
       <?php foreach ($s['items'] as $i => [$st, $sd]): ?>
         <div class="td-card" data-reveal-item>
           <?php if (($s['style'] ?? 'white') === 'plum'): ?><span class="td-card__num"><?= sprintf('%02d', $i + 1) ?></span><?php else: ?><span class="td-card__icon"><?= icon('check') ?></span><?php endif; ?>
-          <h3><?= e($st) ?></h3><p><?= rich($sd) ?></p>
+          <?php if ($st !== ''): ?><h3><?= e($st) ?></h3><?php endif; ?><p><?= rich($sd) ?></p>
         </div>
       <?php endforeach; ?>
     </div>
@@ -97,7 +98,7 @@ foreach ($t['sections'] as $si => $s):
       </div>
       <ul class="td-panel__list">
         <?php foreach ($s['items'] as [$st, $sd]): ?>
-          <li><span class="td-card__icon"><?= icon('check') ?></span><div><h3><?= e($st) ?></h3><p><?= rich($sd) ?></p></div></li>
+          <li<?= $st === '' ? ' class="td-panel__plain"' : '' ?>><span class="td-card__icon"><?= icon('check') ?></span><div><?php if ($st !== ''): ?><h3><?= e($st) ?></h3><?php endif; ?><p><?= rich($sd) ?></p></div></li>
         <?php endforeach; ?>
       </ul>
     </div>
@@ -118,13 +119,30 @@ foreach ($t['sections'] as $si => $s):
 
 <?php elseif ($type === 'media'): ?>
 <section class="n-section td-sec">
-  <div class="container td-result">
-    <figure class="td-video" data-reveal>
+  <div class="container td-result<?= !empty($s['shape']) ? ' td-result--' . e($s['shape']) : '' ?>">
+    <figure class="td-video<?= empty($s['video']) ? ' td-video--photo' : '' ?>" data-reveal>
+      <?php if (!empty($s['video'])): ?>
       <video src="<?= e(asset($s['video'])) ?>" controls muted playsinline loop preload="none" poster="<?= e(img($s['poster'] ?? $t['image'])) ?>" width="1280" height="720"></video>
+      <?php else: ?>
+      <img src="<?= e(img($s['image'])) ?>" alt="<?= e($s['image_alt'] ?? '') ?>" loading="lazy" decoding="async" width="1024" height="768">
+      <?php endif; ?>
     </figure>
     <div class="td-result__case" data-reveal>
-      <h4 class="td-h4"><?= e($s['h4']) ?></h4>
+      <?php if (!empty($s['h4'])): ?><h4 class="td-h4"><?= e($s['h4']) ?></h4><?php endif; ?>
       <?php foreach ($s['paras'] ?? [] as $p): ?><p><?= rich($p) ?></p><?php endforeach; ?>
+    </div>
+  </div>
+</section>
+
+<?php elseif ($type === 'text'): ?>
+<section class="n-section td-sec">
+  <div class="container td-steps td-text">
+    <div class="td-steps__left">
+      <?= eyebrow($s['eyebrow']) ?>
+      <h2 data-split><?= e($s['h2']) ?></h2>
+    </div>
+    <div class="td-text__body" data-reveal>
+      <?php foreach ($s['paras'] as $p): ?><p><?= rich($p) ?></p><?php endforeach; ?>
     </div>
   </div>
 </section>

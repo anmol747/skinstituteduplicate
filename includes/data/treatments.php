@@ -146,11 +146,11 @@ $treatments = [
     ['slug' => 'dark-circle-treatment', 'name' => 'Dark circle treatment', 'cat' => 'aesthetics', 'short' => 'Peels, lasers or fillers chosen after finding the cause of dark circles.'],
     ['slug' => 'glutathione', 'name' => 'Glutathione', 'cat' => 'aesthetics', 'short' => 'Antioxidant treatment offered after a consultation about your goals and health.'],
     require __DIR__ . '/treatment-thread-lift.php', // full live-page content
-    ['slug' => 'vampire-lift', 'name' => 'Vampire lift', 'cat' => 'aesthetics', 'short' => 'A PRP facial that uses your own platelets to improve texture and glow.'],
-    ['slug' => 'platelet-rich-plasma', 'name' => 'Platelet rich plasma', 'cat' => 'aesthetics', 'short' => 'PRP from your own blood, used for skin rejuvenation and acne scars.'],
+    require __DIR__ . '/treatment-vampire-lift.php', // full live-page content
+    require __DIR__ . '/treatment-platelet-rich-plasma.php', // full live-page content
     ['slug' => 'microneedling', 'name' => 'Microneedling', 'cat' => 'aesthetics', 'short' => 'Fine needles that trigger collagen to improve acne scars, pores and texture.'],
-    ['slug' => 'low-level-laser-therapy', 'name' => 'Low level laser therapy with face mask', 'cat' => 'aesthetics', 'short' => 'Gentle LED light therapy to calm skin and support healing after treatments.'],
-    ['slug' => 'double-chin-reduction', 'name' => 'Double chin reduction', 'cat' => 'aesthetics', 'short' => 'Non-surgical options to reduce fullness under the chin and define the jawline.'],
+    require __DIR__ . '/treatment-low-level-laser-therapy.php', // full live-page content
+    require __DIR__ . '/treatment-double-chin-reduction.php', // full live-page content
     ['slug' => 'dermal-fillers', 'name' => 'Dermal fillers', 'cat' => 'aesthetics', 'short' => 'Hyaluronic acid fillers to restore lost volume and soften deep folds.'],
     ['slug' => 'exosomes-treatment', 'name' => 'Exosomes treatment', 'cat' => 'aesthetics', 'short' => 'An advanced skin renewal treatment, often paired with microneedling.'],
     ['slug' => 'skin-booster', 'name' => 'Skin booster', 'cat' => 'aesthetics', 'short' => 'Micro-injections of hydrating ingredients for plump, dewy, healthier-looking skin.'],
@@ -298,7 +298,6 @@ $image_map = [
     'chemical-peel'              => 'aes-peel.jpg',
     'microneedling'              => 'aes-microneedling.jpg',
     'dermal-fillers'             => 'aes-tray.jpg',
-    'platelet-rich-plasma'       => 'hair-prp.jpg',
     'laser-hair-removal'         => 'laser-hair.jpg',
     'laser-tattoo-removal'       => 'laser-tattoo.jpg',
     'laser-carbon-peel'          => 'laser-carbon-peel.jpg',

@@ -175,3 +175,30 @@
 .page-treatment .td-plate__lead a { color: #f7b5d4; font-weight: 600; text-decoration: none; transition: opacity .2s; }
 .page-treatment .td-hero__lead a:hover, .page-treatment .td-sec p a:hover,
 .page-treatment .td-cards--plum .td-card p a:hover, .page-treatment .td-plate__lead a:hover { opacity: .75; }
+
+/* Items without a title (the live page lists plain sentences) */
+.td-step--plain { grid-template-columns: 106px minmax(0, 1fr); align-items: center; }
+.td-step--plain p { grid-column: 2; }
+.td-panel__list .td-panel__plain p { margin-top: 6px; }
+.td-cards .td-card > .td-card__num + p, .td-cards .td-card > .td-card__icon + p { margin-top: 4px; }
+
+/* Media block: photo in place of a video, and square or tall clinic reels shown whole */
+.td-video--photo { background: var(--sand); }
+.td-video--photo img { display: block; width: 100%; height: 100%; max-height: 560px; object-fit: cover; }
+.td-result--portrait, .td-result--square { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+.td-result--portrait .td-video, .td-result--square .td-video { justify-self: center; width: 100%; }
+.td-result--portrait .td-video { max-width: 380px; }
+.td-result--square .td-video { max-width: 520px; }
+.td-result--portrait .td-video video, .td-result--square .td-video video { max-height: none; object-fit: contain; }
+
+/* Text block: heading on the left, live paragraphs on the right */
+.td-text { align-items: start; }
+.td-text__body { display: flex; flex-direction: column; gap: 18px; }
+.td-text__body p { margin: 0; color: var(--muted); line-height: 1.75; }
+@media (max-width: 991px) {
+  .td-result--portrait, .td-result--square { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 767px) {
+  .td-step--plain { grid-template-columns: minmax(0, 1fr); }
+  .td-step--plain p { grid-column: auto; }
+}

@@ -1,8 +1,24 @@
 <?php
 require __DIR__ . '/includes/bootstrap.php';
 
-$slug = preg_replace('/[^a-z0-9-]/', '', strtolower($_GET['slug'] ?? ''));
-$t = $slug ? find_treatment($slug) : null;
+$live = strtolower($_GET['live'] ?? '');
+if ($live !== '') {
+    // Page at its live site address, e.g. our-services/asthetics/vampire-lift
+    $t = null;
+    if (preg_match('#^[a-z-]+/[a-z0-9-]+$#', $live)) {
+        foreach ($treatments as $x) {
+            if (treatment_path($x['slug']) === 'our-services/' . $live) { $t = $x; break; }
+        }
+    }
+} else {
+    $slug = preg_replace('/[^a-z0-9-]/', '', strtolower($_GET['slug'] ?? ''));
+    $t = $slug ? find_treatment($slug) : null;
+    // Old /treatments/ address of a page that now lives at its live site address.
+    if ($t && !str_starts_with(treatment_path($t['slug']), 'treatments/')) {
+        header('Location: ' . url(treatment_path($t['slug'])), true, 301);
+        exit;
+    }
+}
 if (!$t) {
     not_found();
 }

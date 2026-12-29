@@ -143,7 +143,15 @@ function find_treatment(string $slug): ?array
  */
 function treatment_path(string $slug): string
 {
-    static $live = ['hydrafacial' => 'our-services/asthetics/hydrafacial', 'thread-lift' => 'our-services/asthetics/thread-lift', 'venereology' => 'our-services/venereology'];
+    static $live = [
+        'hydrafacial'             => 'our-services/asthetics/hydrafacial',
+        'thread-lift'             => 'our-services/asthetics/thread-lift',
+        'vampire-lift'            => 'our-services/asthetics/vampire-lift',
+        'platelet-rich-plasma'    => 'our-services/asthetics/platelet-rich-plasma-in-face',
+        'low-level-laser-therapy' => 'our-services/asthetics/low-level-laser-therapy-with-face-mask',
+        'double-chin-reduction'   => 'our-services/asthetics/double-chin-reduction',
+        'venereology'             => 'our-services/venereology',
+    ];
     return $live[$slug] ?? 'treatments/' . $slug;
 }
 
