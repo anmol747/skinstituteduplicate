@@ -44,12 +44,10 @@ foreach ($sc['blocks'] as $bi => $b):
 case 'cards': ?>
 <section class="section sc-cards" aria-labelledby="<?= e($bid) ?>">
   <div class="container">
-    <div class="n-head n-head--split">
-      <div>
-        <?= eyebrow($b['eyebrow'] ?? 'Our services') ?>
-        <?= $sc_heading('h2', $bid, $b['title'], $b['em'] ?? '') ?>
-      </div>
-      <?php if (!empty($b['intro'])): ?><p class="n-intro sc-cards__intro"><?= e($b['intro']) ?></p><?php endif; ?>
+    <div class="n-head sc-cards__head">
+      <?= eyebrow($b['eyebrow'] ?? 'Our services') ?>
+      <?= $sc_heading('h2', $bid, $b['title'], $b['em'] ?? '') ?>
+      <?php if (!empty($b['intro'])): ?><p class="sc-cards__intro"><?= e($b['intro']) ?></p><?php endif; ?>
     </div>
     <div class="t-grid sc-grid" data-reveal-group>
       <?php foreach ($b['items'] as [$name, $path, $text, $image]): ?>
