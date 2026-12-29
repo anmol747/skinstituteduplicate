@@ -160,7 +160,7 @@ $service_categories = [
                 ],
             ],
             ['type' => 'results', 'title' => 'Before & After Results', 'cases' => true, 'text' => 'Real results from patients treated at The Skinstitute.'],
-            ['type' => 'text', 'band' => true, 'eyebrow' => 'Book a visit', 'title' => 'Book Your Appointment Today', 'subtitle' => 'Get Expert Evaluation for Your Skin Concern',
+            ['type' => 'text', 'band' => true, 'eyebrow' => 'Book a visit', 'title' => 'Book Your Appointment', 'em' => 'Today.', 'image' => 'gallery/consult-room-doctor.webp', 'image_alt' => 'Consultation room at The Skinstitute, Bhubaneswar', 'subtitle' => 'Get Expert Evaluation for Your Skin Concern',
                 'paras' => [
                     'Don’t let skin conditions affect your quality of life. Our dermatologists are ready to provide expert diagnosis and personalized treatment plans for your specific skin concerns.',
                     '<a href="/book-appointment">Book Your Consultation</a> at The Skinstitute Bhubaneswar today and take the first step toward healthier, clearer skin.',
@@ -209,11 +209,8 @@ $service_categories = [
                 ['Xanthelasma Removal', 'our-services/dermatosurgery/xanthelasma-removal', 'A variety of operations are used in acne scar surgeries with the goal.', 'treat-profile.jpg'],
             ]],
             ['type' => 'reviews', 'title' => 'Real experiences shared by', 'em' => 'our patients in Bhubaneswar.', 'widget' => $sc_trustindex],
-            ['type' => 'results', 'title' => 'Before & After Results', 'text' => 'Real results from patients treated at The Skinstitute.', 'cases' => [
+            ['type' => 'results', 'title' => 'Before & After Results', 'em' => 'and Treatment Video.', 'video' => ['Wart Treatment', 'our-services/dermatosurgery/wart-treatment', 'video/services/wart-treatment.mp4'], 'text' => 'Real results from patients treated at The Skinstitute.', 'cases' => [
                 ['home/case3-before.webp', 'home/case3-after.webp', 'Xanthelasma removal', 'Surgical removal'],
-            ]],
-            ['type' => 'videos', 'items' => [
-                ['Wart Treatment', 'our-services/dermatosurgery/wart-treatment', 'video/services/wart-treatment.mp4'],
             ]],
             ['type' => 'why', 'title' => 'Why Choose Skinstitute for Dermatosurgery?',
                 'paras' => [
@@ -235,7 +232,7 @@ $service_categories = [
                     'We also combine post-surgical maintenance with <a href="/our-services/asthetics">aesthetic treatments</a> for comprehensive skin restoration.',
                 ],
             ],
-            ['type' => 'text', 'band' => true, 'eyebrow' => 'Book a visit', 'title' => 'Book Your Dermatosurgery Consultation',
+            ['type' => 'text', 'band' => true, 'eyebrow' => 'Book a visit', 'title' => 'Book Your Dermatosurgery', 'em' => 'Consultation.', 'image' => 'gallery/procedure-room.webp', 'image_alt' => 'Procedure room at The Skinstitute, Bhubaneswar',
                 'paras' => [
                     'If you’re seeking trusted dermatosurgery in Bhubaneswar, choose Skinstitute for safe, ethical, and result-driven care.',
                     'Schedule your appointment today, book your consultation and take the first step toward confident, healthy skin.',
@@ -282,6 +279,7 @@ $service_categories = [
             ['type' => 'reviews', 'title' => 'Real experiences shared by', 'em' => 'our patients in Bhubaneswar.', 'widget' => $sc_trustindex],
             ['type' => 'results', 'title' => 'Before & After Results', 'text' => 'Real results from patients treated at The Skinstitute.', 'cases' => [
                 ['home/case1-before.webp', 'home/case1-after.webp', 'Lentigines and sun spots', 'Q-switched laser'],
+                ['results/laser-tattoo-before.webp', 'results/laser-tattoo-after.webp', 'Tattoo removal', 'Laser tattoo removal'],
             ]],
             ['type' => 'videos', 'items' => [
                 ['Laser Tattoo Removal', 'our-services/lasers/laser-tattoo-removal', 'video/services/laser-tattoo-removal.mp4'],
@@ -303,7 +301,7 @@ $service_categories = [
                     '<strong>Aftercare Guidance:</strong> Gentle care and sunscreen use to maintain lasting results.',
                 ],
             ],
-            ['type' => 'text', 'band' => true, 'eyebrow' => 'Book a visit', 'title' => 'Experience the Science of Beautiful Skin',
+            ['type' => 'text', 'band' => true, 'eyebrow' => 'Book a visit', 'title' => 'Experience the Science', 'em' => 'of Beautiful Skin.', 'image' => 'gallery/laser-machines.webp', 'image_alt' => 'Laser machines at The Skinstitute, Bhubaneswar',
                 'paras' => [
                     'Whether addressing pigmentation, scars, or hair removal, Skinstitute provides customized laser skin treatments in Bhubaneswar that deliver real, visible results.',
                     'Enhance your journey further with <a href="/our-services/trichology-bhubaneswar/platelet-rich-plasma-in-hair">PRP therapy</a> and other aesthetic services for complete skin transformation. <a href="/contact-us">Book your consultation</a> today and start your path to glowing, youthful skin.',
@@ -342,7 +340,7 @@ $service_categories = [
                     'With proper trichology care, you can prevent severe hair fall, revive weak follicles, and restore healthy hair growth. Our dermatologists specialize in <a href="/our-services/dermatologist-bhubaneswar">clinical dermatology</a> to provide comprehensive scalp assessments using <a href="/our-services/dermatologist-bhubaneswar/dermoscopy">advanced diagnostic tools like dermoscopy</a>.',
                 ],
             ],
-            ['type' => 'text', 'eyebrow' => 'Who it is for', 'title' => 'Who Needs Trichology Treatment?',
+            ['type' => 'text', 'layout' => 'checks', 'eyebrow' => 'Who it is for', 'title' => 'Who Needs Trichology', 'em' => 'Treatment?',
                 'paras' => ['You should consider trichology treatment if you experience:'],
                 'list' => [
                     'Sudden or chronic <a href="/hair-loss-treatment">hair fall</a>',
@@ -377,27 +375,18 @@ $service_categories = [
                     '<strong>Safe, painless, and non-surgical methods:</strong> No downtime treatments',
                 ],
             ],
-            ['type' => 'text', 'eyebrow' => 'Related services', 'title' => 'Related Hair & Scalp Services',
-                'paras' => ['Our comprehensive <a href="/our-services/trichology-bhubaneswar">trichology services</a> include specialized treatments for:'],
-                'list' => [
-                    '<a href="/our-services/trichology-bhubaneswar/androgenetic-alopecia">Androgenetic Alopecia (Pattern Baldness)</a>',
-                    '<a href="/our-services/trichology-bhubaneswar/exosomes">Exosome Hair Treatments</a>',
-                    'Professional <a href="/hair-loss-treatment">hair loss treatment</a> programs',
-                    '<a href="/best-hair-specialist-bhubaneswar">Best hair specialist consultation</a>',
-                ],
-            ],
             ['type' => 'results', 'title' => 'Before & After Results', 'cases' => [
                 ['home/gfc-before.webp', 'home/gfc-after.webp', 'Hair density', 'Growth Factor Concentrate'],
                 ['home/prp-before.webp', 'home/prp-after.webp', 'Hair thinning', 'PRP for hair'],
             ], 'text' => 'Check out our <a href="/gallery">gallery</a> to see the transformation results from our trichology treatments and other dermatology services.'],
-            ['type' => 'text', 'band' => true, 'eyebrow' => 'Book a visit', 'title' => 'Book Expert Trichology Consultation Today',
+            ['type' => 'text', 'band' => true, 'eyebrow' => 'Book a visit', 'title' => 'Book Expert Trichology', 'em' => 'Consultation Today.', 'image' => 'gallery/care-team.webp', 'image_alt' => 'The care team at The Skinstitute, Bhubaneswar',
                 'paras' => [
                     'Hair fall worsens if not treated at the right time. Start early to protect your follicles and prevent permanent hair loss.',
                     '<a href="/book-appointment">Book Your Appointment</a> at The Skinstitute today and get the most trusted Trichology Treatment in Bhubaneswar for visible, long-term hair regrowth.',
                 ],
                 'button' => 'Book appointment',
             ],
-            ['type' => 'text', 'eyebrow' => 'Learn more', 'title' => 'Learn More About Skin & Hair Health',
+            ['type' => 'text', 'layout' => 'links', 'eyebrow' => 'Learn more', 'title' => 'Learn More About', 'em' => 'Skin & Hair Health.', 'icons' => ['sparkle', 'copy', 'star', 'drop', 'user'],
                 'list' => [
                     'Explore our complete <a href="/our-services">our services</a> menu',
                     'Visit our <a href="/blog">blog</a> for expert hair & skin tips',
@@ -409,7 +398,18 @@ $service_categories = [
             ],
             ['type' => 'faq'],
             ['type' => 'visit', 'title' => 'Visit Our Clinic', 'em' => 'in Bhubaneswar.'],
-            ['type' => 'explore', 'title' => 'Explore Other', 'em' => 'Treatments.', 'links' => $sc_explore],
+            ['type' => 'explore', 'title' => 'Explore Other', 'em' => 'Treatments.', 'links' => $sc_explore,
+                'related' => [
+                    'title' => 'Related Hair & Scalp', 'em' => 'Services.',
+                    'intro' => 'Our comprehensive <a href="/our-services/trichology-bhubaneswar">trichology services</a> include specialized treatments for:',
+                    'links' => [
+                        ['Androgenetic Alopecia (Pattern Baldness)', 'our-services/trichology-bhubaneswar/androgenetic-alopecia'],
+                        ['Exosome Hair Treatments', 'our-services/trichology-bhubaneswar/exosomes'],
+                        ['Professional hair loss treatment programs', 'hair-loss-treatment'],
+                        ['Best hair specialist consultation', 'best-hair-specialist-bhubaneswar'],
+                    ],
+                ],
+            ],
         ],
         'faqs' => [
             ['What is Trichology Treatment?', 'Trichology treatment focuses on diagnosing and treating hair and scalp problems such as hair fall, dandruff, alopecia, thinning hair, and scalp infections. A trichologist studies your scalp condition and provides a customised treatment plan.'],
@@ -440,7 +440,7 @@ $service_categories = [
             ['type' => 'text', 'layout' => 'media', 'eyebrow' => 'Venereology care', 'image' => 'home/offer-venereology.webp', 'image_alt' => 'Venereologist treatment at The Skinstitute, Bhubaneswar',
                 'paras' => ['Our doctor-led venereologist care at The Skinstitute in Bhubaneswar is discreet, nonjudgmental, and customized to meet your needs. Our skilled dermatologists adhere to internationally accepted clinical guidelines to guarantee precise diagnosis, efficient care, and total privacy. We offer thorough STI testing, individualized medical therapies, and unambiguous aftercare instructions, regardless of whether you’re seeking follow-up care or are experiencing symptoms for the first time. We assist you in regaining your health with dignity, safety, and self-assurance by emphasizing compassion and medical excellence.'],
             ],
-            ['type' => 'text', 'eyebrow' => 'Overview', 'title' => 'Treatment Overview',
+            ['type' => 'text', 'layout' => 'checks', 'eyebrow' => 'Overview', 'title' => 'Treatment', 'em' => 'Overview.',
                 'paras' => ['The diagnosis, management, and prevention of sexually transmitted infections (STIs), such as chlamydia, gonorrhea, syphilis, genital herpes, HPV, HIV-related skin conditions, and others, are the main goals of venereology, a subspecialty of dermatology. Our venereology care at The Skinstitute consists of:'],
                 'list' => [
                     'Thorough history-taking and clinical assessment',
@@ -462,7 +462,7 @@ $service_categories = [
                 ],
             ],
             ['type' => 'reviews', 'title' => 'What People', 'em' => 'Says.', 'widget' => $sc_trustindex],
-            ['type' => 'text', 'eyebrow' => 'Who it is for', 'title' => 'Who is it For? & How It Works (Ideal Candidates)',
+            ['type' => 'text', 'layout' => 'checks', 'eyebrow' => 'Who it is for', 'title' => 'Who is it For? & How It Works', 'em' => '(Ideal Candidates)',
                 'paras' => ['Our venereology services are best suited for those who:'],
                 'list' => [
                     'Experience genital symptoms such as rashes, discharge, itching, or sores.',
@@ -493,24 +493,25 @@ $service_categories = [
                     'The majority of treatments don’t require any downtime and are non-invasive.',
                 ]],
             ]],
-            ['type' => 'text',
-                'paras' => ['Sexually transmitted diseases (STDs), also referred to as sexually transmitted infections (STIs), are infections that spread through sexual activity, including vaginal, anal, and oral sex. STDs can affect individuals of all ages, genders, and sexual orientations. Here’s a brief overview of some common STDs in males and females:'],
-            ],
-            ['type' => 'features', 'title' => 'Common STDs', 'em' => 'in Males.', 'items' => [
+            ['type' => 'tabs', 'eyebrow' => 'Common STDs', 'label' => 'Common STDs in males and females', 'paras' => ['Sexually transmitted diseases (STDs), also referred to as sexually transmitted infections (STIs), are infections that spread through sexual activity, including vaginal, anal, and oral sex. STDs can affect individuals of all ages, genders, and sexual orientations. Here’s a brief overview of some common STDs in males and females:'],
+                'tabs' => [
+                    ['label' => 'Common STDs in Males', 'items' => [
                 ['Chlamydia', 'One of the most prevalent STDs in men is chlamydia, which is caused by the bacteria Chlamydia trachomatis. It can result in testicular soreness, penile discharge, burning or pain when urinating, and urethritis (inflammation of the urethra).'],
                 ['Gonorrhea', 'Gonorrhea is caused by the bacterium Neisseria gonorrhoeae and can cause similar symptoms to chlamydia, including urethritis, penile discharge, and pain during urination. If left untreated, gonorrhea can lead to serious complications, such as pelvic inflammatory disease (PID) in men.'],
                 ['Genital Herpes', 'Herpes simplex virus (HSV) is the source of genital herpes, which can result in painful blisters or sores on the genitalia, itching, and flu-like symptoms. Although there isn’t a treatment for genital herpes, antiviral drugs can help control symptoms and lower the chance of infection.'],
                 ['Syphilis', 'Treponema pallidum is the bacterium responsible for syphilis. In addition to rash, fever, and enlarged lymph nodes, syphilis can cause painless genital sores or ulcers in men. In the absence of treatment, syphilis can worsen and impact several organs.'],
                 ['Human Papillomavirus (HPV)', 'HPV is a common viral infection that can cause genital warts and certain types of cancer, including penile cancer. In men, HPV infection may not cause symptoms, but it can be transmitted to sexual partners.'],
-            ]],
-            ['type' => 'features', 'title' => 'Common STDs', 'em' => 'in Females.', 'items' => [
+                    ]],
+                    ['label' => 'Common STDs in Females', 'items' => [
                 ['Chlamydia', 'Like in males, chlamydia is one of the most common STDs in females. It can cause symptoms such as vaginal discharge, pain during urination, abdominal pain, and pelvic inflammatory disease (PID), which can lead to infertility if left untreated.'],
                 ['Gonorrhea', 'Similar symptoms to those seen by men and women with gonorrhea include pelvic pain, vaginal discharge, and pain during urination. Complications from untreated gonorrhea might include infertility, ectopic pregnancy, and PID.'],
                 ['Genital Herpes', 'In females, genital herpes can result in uncomfortable blisters or sores, itching, and symptoms similar to the flu. Because it might be passed to the unborn child during birthing, it can be especially problematic during pregnancy.'],
                 ['Human Papillomavirus (HPV)', 'HPV infection in females can cause genital warts, cervical dysplasia (abnormal cell changes on the cervix), and cervical cancer. Regular Pap smears and HPV testing are essential for early detection and prevention of cervical cancer.'],
                 ['Trichomoniasis', 'The parasite Trichomonas vaginalis is the cause of trichomoniasis, which manifests as vaginal burning, irritation, redness, and foul-smelling discharge. If left untreated, trichomoniasis can raise the chance of contracting more STDs and cause problems during pregnancy.'],
-            ]],
-            ['type' => 'text', 'band' => true, 'eyebrow' => 'Stay safe',
+                    ]],
+                ],
+            ],
+            ['type' => 'text', 'band' => true, 'eyebrow' => 'Stay safe', 'image' => 'gallery/consult-room.webp', 'image_alt' => 'Private consultation room at The Skinstitute, Bhubaneswar',
                 'paras' => ['It’s important for both males and females to practice safe sex, including consistent and correct use of condoms, and to undergo regular STD testing if sexually active. Early detection and treatment of STDs are crucial for preventing long-term complications and reducing the spread of infections. Additionally, vaccination against certain STDs, such as HPV, is available and recommended for both males and females to prevent infection and associated health problems.'],
                 'button' => 'Book appointment',
             ],
