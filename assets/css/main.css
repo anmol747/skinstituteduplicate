@@ -2315,8 +2315,13 @@ a:hover .ab-go .n-round { transform: rotate(45deg); }
 .page-sc .n-faq__item .accordion__btn { font-family: var(--sans); font-weight: 600; font-size: clamp(17px, .5vw + 15px, 22px); line-height: 1.35; letter-spacing: -.005em; }
 .sc-faq .n-faq__item a { color: var(--rose-deep); text-decoration: underline; text-underline-offset: 3px; }
 /* Service category pages: content blocks (includes/partials/sc-blocks.php) */
-.page-sc .i-hero__title { flex: 1 1 520px; max-width: 760px; }
-.page-sc .i-hero__right { flex: 0 1 440px; }
+/* Hero lined up like the Our Services hero: big title on the left, intro and button on the right, both ending on the same line */
+.page-sc .i-hero__grid { align-items: flex-end; flex-wrap: nowrap; gap: 24px 56px; }
+.page-sc .i-hero__title { flex: 1 1 auto; min-width: 0; max-width: 760px; }
+.page-sc main .i-hero__h1 { font-size: clamp(34px, 2.6vw + 22px, 60px) !important; line-height: 1.12 !important; letter-spacing: -.02em; }
+.page-sc .i-hero__right { flex: 0 1 560px; max-width: 560px; gap: 22px; padding-bottom: 4px; }
+.page-sc main .i-hero__right p { font-size: 15px; line-height: 1.6; }
+@media (max-width: 991px) { .page-sc .i-hero__grid { flex-wrap: wrap; } .page-sc .i-hero__title, .page-sc .i-hero__right { flex-basis: 100%; max-width: none; } }
 .page-sc .section { padding-block: clamp(48px, 5vw, 88px); }
 .page-sc .section + .section { padding-top: 0; }
 .page-sc .i-hero + .section { padding-top: 24px; }
