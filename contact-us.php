@@ -65,14 +65,8 @@ require __DIR__ . '/includes/partials/page-hero.php';
               <span class="field__error" aria-live="polite"></span>
             </div>
             <div class="field">
-              <label for="c-topic">Topic</label>
-              <select id="c-topic" name="topic" required>
-                <option value="">Choose a topic</option>
-                <option>Book a consultation</option>
-                <option>Question about a treatment</option>
-                <option>Aftercare question</option>
-                <option>Something else</option>
-              </select>
+              <label for="c-date">Pick a date</label>
+              <input id="c-date" name="date" type="date" min="<?= e(date('Y-m-d')) ?>" required>
               <span class="field__error" aria-live="polite"></span>
             </div>
             <div class="field field--full">

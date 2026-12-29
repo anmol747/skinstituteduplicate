@@ -345,6 +345,7 @@
       if (input.validity.valueMissing) msg = 'Please fill this in.';
       else if (input.validity.typeMismatch && input.type === 'email') msg = 'Please enter a valid email address.';
       else if (input.validity.patternMismatch) msg = input.dataset.patternMsg || 'Please check this.';
+      else if (input.validity.rangeUnderflow && input.type === 'date') msg = 'Please pick today or a later date.';
       else msg = 'Please check this.';
     }
     field.classList.toggle('is-invalid', !!msg);
