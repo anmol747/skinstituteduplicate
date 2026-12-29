@@ -18,7 +18,12 @@ $page['title'] = $sc['seo_title'];
 $page['description'] = $sc['seo_desc'];
 $page['path'] = $sc['path'];
 $page['header'] = 'dark';
-$page['body_class'] = trim(($page['body_class'] ?? '') . ' page-sc');
+// Same font as the live site (Montserrat, bold headings), like the service pages.
+$page['body_class'] = trim(($page['body_class'] ?? '') . ' page-sc page-treatment');
+$page['css'] = [
+    'https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap',
+    asset('css/service-fonts.css'),
+];
 
 $page['schema'][] = [
     '@context' => 'https://schema.org',

@@ -2307,11 +2307,10 @@ a:hover .ab-go .n-round { transform: rotate(45deg); }
 .summary dd.is-empty { font-weight: 400; color: rgba(245, 239, 238, .7); }
 .summary dd[data-sum="message"] { max-width: 68%; }
 /* Service category pages (/our-services/asthetics and the like) */
-/* Longer category titles ("Aesthetic treatments / in Bhubaneswar.") stay beside the intro, like the Our Services hero */
-.page-sc .i-hero__h1 { font-size: clamp(46px, 3.4vw + 30px, 80px); }
 .page-sc .i-hero__right { max-width: 440px; }
 .sc-card .t-card__body p { flex: none; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 .i-quiz.sc-why p a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
 .sc-why__points-title { margin: 0 0 14px; font: 600 12px/1.2 var(--sans); letter-spacing: .1em; text-transform: uppercase; }
 .i-quiz p.sc-why__note { margin: 16px 0 0; max-width: none; font-size: 14px; line-height: 1.6; opacity: .85; }
+.page-sc .n-faq__item .accordion__btn { font-family: var(--sans); font-weight: 600; font-size: clamp(17px, .5vw + 15px, 22px); line-height: 1.35; letter-spacing: -.005em; }
 .sc-faq .n-faq__item a { color: var(--rose-deep); text-decoration: underline; text-underline-offset: 3px; }
