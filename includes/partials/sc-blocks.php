@@ -99,19 +99,23 @@ case 'text':
     $has_head = !empty($b['title']);
     if (!empty($b['band'])): ?>
 <section class="section sc-ctasec"<?= $has_head ? ' aria-labelledby="' . e($bid) . '"' : ' aria-label="' . e($b['eyebrow'] ?? 'Book a visit') . '"' ?>>
-  <div class="container">
-    <div class="sc-cta" data-reveal>
-      <svg class="sc-cta__deco sc-cta__deco--circle" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="99" fill="none" stroke="currentColor"/></svg>
-      <svg class="sc-cta__deco sc-cta__deco--arches" viewBox="0 0 520 560" aria-hidden="true" preserveAspectRatio="none"><path d="M1 560V260a259 259 0 0 1 518 0v300M61 560V270a199 199 0 0 1 398 0v290" fill="none" stroke="currentColor"/></svg>
-      <div class="sc-cta__body">
-        <?= eyebrow($b['eyebrow'] ?? 'Book a visit', 'eyebrow--glass') ?>
-        <?php if ($has_head): ?><?= $sc_heading('h2', $bid, $b['title'], $b['em'] ?? '') ?><?php endif; ?>
-        <?php if (!empty($b['subtitle'])): ?><h3 class="sc-cta__sub"><?= e($b['subtitle']) ?></h3><?php endif; ?>
-        <div class="sc-cta__text"><?= $sc_paras($b['paras'] ?? []) ?></div>
-        <?= button($b['button'] ?? 'Book appointment', url($b['button_href'] ?? 'book-appointment'), 'light') ?>
-      </div>
-      <figure class="sc-cta__photo"><img src="<?= e(img($b['image'] ?? 'gallery/consult-room.webp')) ?>" alt="<?= e($b['image_alt'] ?? 'Inside The Skinstitute clinic, Bhubaneswar') ?>" loading="lazy" width="900" height="1000"></figure>
+  <div class="td-plate td-cta td-cta--doc" data-reveal>
+    <div class="td-cta__copy">
+      <?= eyebrow($b['eyebrow'] ?? 'Book a visit', 'eyebrow--glass') ?>
+      <?php if ($has_head): ?><h2 id="<?= e($bid) ?>"><?= e($b['title']) ?></h2><?php endif; ?>
+      <?php if (!empty($b['subtitle'])): ?><h3 class="sc-ctasec__sub"><?= e($b['subtitle']) ?></h3><?php endif; ?>
+      <?php foreach ($b['paras'] ?? [] as $para): ?><p class="td-plate__lead"><?= $para ?></p><?php endforeach; ?>
+      <?= button($b['button'] ?? 'Book appointment', url($b['button_href'] ?? 'book-appointment'), 'light') ?>
     </div>
+    <figure class="td-cta__doc">
+      <img src="<?= e(img('about/doc.webp')) ?>" alt="Dr. Kumar Abhishek, dermatologist in Bhubaneswar" loading="lazy" decoding="async" width="560" height="856">
+      <figcaption class="td-cta__glass">
+        <small>Your dermatologist</small>
+        <strong>Dr. Kumar Abhishek</strong>
+        <span>MD, Dermatology, Venereology &amp; Leprosy · 10 years of expertise</span>
+        <a class="td-cta__rating" href="<?= e($site['reviews_url']) ?>" target="_blank" rel="noopener"><span class="stars"><?= str_repeat(icon('star'), 5) ?></span><span><b>Excellent</b> · <?= e($site['reviews_count']) ?> Google reviews</span></a>
+      </figcaption>
+    </figure>
   </div>
 </section>
 <?php break; endif;

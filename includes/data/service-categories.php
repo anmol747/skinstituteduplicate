@@ -160,7 +160,7 @@ $service_categories = [
                 ],
             ],
             ['type' => 'results', 'title' => 'Before & After Results', 'cases' => true, 'text' => 'Real results from patients treated at The Skinstitute.'],
-            ['type' => 'text', 'band' => true, 'eyebrow' => 'Book a visit', 'title' => 'Book Your Appointment', 'em' => 'Today.', 'image' => 'gallery/consult-room-doctor.webp', 'image_alt' => 'Consultation room at The Skinstitute, Bhubaneswar', 'subtitle' => 'Get Expert Evaluation for Your Skin Concern',
+            ['type' => 'text', 'band' => true, 'eyebrow' => 'Book a visit', 'title' => 'Book Your Appointment Today', 'subtitle' => 'Get Expert Evaluation for Your Skin Concern',
                 'paras' => [
                     'Don’t let skin conditions affect your quality of life. Our dermatologists are ready to provide expert diagnosis and personalized treatment plans for your specific skin concerns.',
                     '<a href="/book-appointment">Book Your Consultation</a> at The Skinstitute Bhubaneswar today and take the first step toward healthier, clearer skin.',
@@ -232,7 +232,7 @@ $service_categories = [
                     'We also combine post-surgical maintenance with <a href="/our-services/asthetics">aesthetic treatments</a> for comprehensive skin restoration.',
                 ],
             ],
-            ['type' => 'text', 'band' => true, 'eyebrow' => 'Book a visit', 'title' => 'Book Your Dermatosurgery', 'em' => 'Consultation.', 'image' => 'gallery/procedure-room.webp', 'image_alt' => 'Procedure room at The Skinstitute, Bhubaneswar',
+            ['type' => 'text', 'band' => true, 'eyebrow' => 'Book a visit', 'title' => 'Book Your Dermatosurgery Consultation',
                 'paras' => [
                     'If you’re seeking trusted dermatosurgery in Bhubaneswar, choose Skinstitute for safe, ethical, and result-driven care.',
                     'Schedule your appointment today, book your consultation and take the first step toward confident, healthy skin.',
@@ -301,7 +301,7 @@ $service_categories = [
                     '<strong>Aftercare Guidance:</strong> Gentle care and sunscreen use to maintain lasting results.',
                 ],
             ],
-            ['type' => 'text', 'band' => true, 'eyebrow' => 'Book a visit', 'title' => 'Experience the Science', 'em' => 'of Beautiful Skin.', 'image' => 'gallery/laser-machines.webp', 'image_alt' => 'Laser machines at The Skinstitute, Bhubaneswar',
+            ['type' => 'text', 'band' => true, 'eyebrow' => 'Book a visit', 'title' => 'Experience the Science of Beautiful Skin',
                 'paras' => [
                     'Whether addressing pigmentation, scars, or hair removal, Skinstitute provides customized laser skin treatments in Bhubaneswar that deliver real, visible results.',
                     'Enhance your journey further with <a href="/our-services/trichology-bhubaneswar/platelet-rich-plasma-in-hair">PRP therapy</a> and other aesthetic services for complete skin transformation. <a href="/contact-us">Book your consultation</a> today and start your path to glowing, youthful skin.',
@@ -379,7 +379,7 @@ $service_categories = [
                 ['home/gfc-before.webp', 'home/gfc-after.webp', 'Hair density', 'Growth Factor Concentrate'],
                 ['home/prp-before.webp', 'home/prp-after.webp', 'Hair thinning', 'PRP for hair'],
             ], 'text' => 'Check out our <a href="/gallery">gallery</a> to see the transformation results from our trichology treatments and other dermatology services.'],
-            ['type' => 'text', 'band' => true, 'eyebrow' => 'Book a visit', 'title' => 'Book Expert Trichology', 'em' => 'Consultation Today.', 'image' => 'gallery/care-team.webp', 'image_alt' => 'The care team at The Skinstitute, Bhubaneswar',
+            ['type' => 'text', 'band' => true, 'eyebrow' => 'Book a visit', 'title' => 'Book Expert Trichology Consultation Today',
                 'paras' => [
                     'Hair fall worsens if not treated at the right time. Start early to protect your follicles and prevent permanent hair loss.',
                     '<a href="/book-appointment">Book Your Appointment</a> at The Skinstitute today and get the most trusted Trichology Treatment in Bhubaneswar for visible, long-term hair regrowth.',
@@ -511,7 +511,7 @@ $service_categories = [
                     ]],
                 ],
             ],
-            ['type' => 'text', 'band' => true, 'eyebrow' => 'Stay safe', 'image' => 'gallery/consult-room.webp', 'image_alt' => 'Private consultation room at The Skinstitute, Bhubaneswar',
+            ['type' => 'text', 'band' => true, 'eyebrow' => 'Stay safe',
                 'paras' => ['It’s important for both males and females to practice safe sex, including consistent and correct use of condoms, and to undergo regular STD testing if sexually active. Early detection and treatment of STDs are crucial for preventing long-term complications and reducing the spread of infections. Additionally, vaccination against certain STDs, such as HPV, is available and recommended for both males and females to prevent infection and associated health problems.'],
                 'button' => 'Book appointment',
             ],
