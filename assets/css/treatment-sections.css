@@ -167,3 +167,11 @@
 @media (min-width: 992px) { .td-cards--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 /* Space between the booking box and the next section when a page has no FAQ */
 .td-cta + .n-section { padding-top: clamp(72px, 8vw, 120px) !important; }
+/* Internal links inside the page text: theme pink, no underline */
+.page-treatment .td-hero__lead a,
+.page-treatment .td-sec p a { color: var(--rose-deep); font-weight: 600; text-decoration: none; transition: opacity .2s; }
+/* On the dark plum cards and the booking box, a light pink so the link stays readable */
+.page-treatment .td-cards--plum .td-card p a,
+.page-treatment .td-plate__lead a { color: #f7b5d4; font-weight: 600; text-decoration: none; transition: opacity .2s; }
+.page-treatment .td-hero__lead a:hover, .page-treatment .td-sec p a:hover,
+.page-treatment .td-cards--plum .td-card p a:hover, .page-treatment .td-plate__lead a:hover { opacity: .75; }
