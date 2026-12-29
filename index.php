@@ -325,7 +325,7 @@ $c0 = $cases[0];
         <strong><?= e($site['reviews_count']) ?></strong>
         <span class="stars"><?= str_repeat(icon('star'), 5) ?></span>
         <p class="n-score__text">Rated <?= e($site['reviews_rating']) ?> out of 5 by our patients on Google.</p>
-        <?= button('Read Google reviews', $site['gmb_reviews_url'], 'dark', ' target="_blank" rel="noopener"') ?>
+        <?= button('See patient experiences', $site['gmb_reviews_url'], 'dark', ' target="_blank" rel="noopener"') ?>
       </div>
     </div>
 
