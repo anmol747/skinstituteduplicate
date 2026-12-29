@@ -2302,3 +2302,7 @@ a:hover .ab-go .n-round { transform: rotate(45deg); }
   .n-reviews__dots button { position: relative; }
   .n-reviews__dots button::after { content: ""; position: absolute; inset: -12px -5px; }
 }
+/* Book page: live "Your booking" box for the contact style form */
+.summary dd { min-width: 0; overflow-wrap: anywhere; }
+.summary dd.is-empty { font-weight: 400; color: rgba(245, 239, 238, .7); }
+.summary dd[data-sum="message"] { max-width: 68%; }

@@ -402,75 +402,36 @@
     });
   });
 
-  /* ---------- Booking steps ---------- */
+  /* ---------- Booking form: live "Your booking" box ---------- */
   $$('[data-booking]').forEach((form) => {
-    const panes = $$('.pane', form);
-    const steps = $$('.stepper li');
     const sum = $('[data-summary]');
-    let current = 0;
-    const show = (i) => {
-      current = i;
-      panes.forEach((p, n) => { p.hidden = n !== i; });
-      steps.forEach((s, n) => {
-        s.classList.toggle('is-current', n === i);
-        s.classList.toggle('is-done', n < i);
-        s.toggleAttribute('aria-current', n === i);
-      });
-      const h = $('h2', panes[i]);
-      if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); }
-      scrollTo(form.closest('section') || form);
-      if (hasGsap && !calm) gsap.from(panes[i], { y: 24, opacity: 0, duration: 0.6, ease: 'power3.out' });
-    };
-    const val = (name) => {
-      const el = form.elements[name];
-      if (!el) return '';
-      if (el instanceof RadioNodeList) { const c = [...el].find((r) => r.checked); return c ? (c.dataset.label || c.value) : ''; }
-      return el.value;
-    };
+    const val = (name) => { const el = form.elements[name]; return el ? el.value.trim() : ''; };
+    const short = (t) => { const one = t.replace(/\s+/g, ' '); if (one.length <= 60) return one; const cut = one.slice(0, 60); return cut.slice(0, cut.lastIndexOf(' ') > 30 ? cut.lastIndexOf(' ') : 60) + '...'; };
     const updateSummary = () => {
       if (!sum) return;
       const date = val('date');
       const map = {
-        concern: val('concern') || 'Not chosen yet',
-        date: date ? new Date(date + 'T00:00').toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short' }) : 'Not chosen yet',
-        time: val('time') || 'Not chosen yet',
-        name: val('name') || 'Not added yet',
+        name: val('name'),
+        phone: val('phone'),
+        email: val('email'),
+        date: date ? (() => { const d = new Date(date + 'T00:00'); const f = (o) => d.toLocaleDateString('en-IN', o); return `${f({ weekday: 'short' })}, ${d.getDate()} ${f({ month: 'short' })} ${d.getFullYear()}`; })() : '',
+        message: short(val('message')),
       };
-      Object.entries(map).forEach(([k, v]) => { const dd = $(`[data-sum="${k}"]`, sum); if (dd) dd.textContent = v; });
-      const review = $('[data-review]', form);
-      if (review) {
-        review.innerHTML = '';
-        [['Concern', map.concern], ['Date', map.date], ['Time', map.time], ['Name', val('name')], ['Phone', val('phone')], ['Email', val('email') || 'Not given']].forEach(([k, v]) => {
-          const row = document.createElement('div');
-          const dt = document.createElement('dt'); dt.textContent = k;
-          const dd = document.createElement('dd'); dd.textContent = v;
-          row.append(dt, dd); review.appendChild(row);
-        });
-      }
+      Object.entries(map).forEach(([k, v]) => { const dd = $(`[data-sum="${k}"]`, sum); if (dd) { dd.textContent = v || 'Not added yet'; dd.classList.toggle('is-empty', !v); } });
     };
-    form.addEventListener('change', updateSummary);
     form.addEventListener('input', updateSummary);
-    $$('[data-next]', form).forEach((b) => b.addEventListener('click', () => {
-      if (!validateAll(panes[current])) return;
-      updateSummary();
-      show(Math.min(current + 1, panes.length - 1));
-    }));
-    $$('[data-prev]', form).forEach((b) => b.addEventListener('click', () => show(Math.max(current - 1, 0))));
-    const dateInput = form.elements.date;
-    if (dateInput) {
-      const t = new Date();
-      dateInput.min = `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, '0')}-${String(t.getDate()).padStart(2, '0')}`;
-    }
+    form.addEventListener('change', updateSummary);
     form.addEventListener('submit', (e) => {
       e.preventDefault();
-      if (!validateAll(panes[current])) return;
+      if (!validateAll(form)) return;
       const done = $('[data-booking-done]');
       if (done) {
         form.hidden = true;
+        const h = $('h2', form.parentElement); if (h && h !== $('h2', done)) h.hidden = true;
         done.hidden = false;
         const nm = $('[data-done-name]', done);
         if (nm) nm.textContent = val('name').split(' ')[0] || 'there';
-        steps.forEach((s) => { s.classList.remove('is-current'); s.classList.add('is-done'); });
+        done.focus();
         scrollTo(done);
       }
     });
