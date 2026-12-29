@@ -2315,17 +2315,16 @@ a:hover .ab-go .n-round { transform: rotate(45deg); }
 .page-sc .n-faq__item .accordion__btn { font-family: var(--sans); font-weight: 600; font-size: clamp(17px, .5vw + 15px, 22px); line-height: 1.35; letter-spacing: -.005em; }
 .sc-faq .n-faq__item a { color: var(--rose-deep); text-decoration: underline; text-underline-offset: 3px; }
 /* Service category pages: content blocks (includes/partials/sc-blocks.php) */
-/* Hero lined up like the Our Services hero: big title on the left, intro and button on the right, both ending on the same line */
-.page-sc .i-hero { padding-bottom: clamp(40px, 5vw, 80px); }
-.page-sc .i-hero__grid { align-items: flex-end; flex-wrap: nowrap; gap: 24px 64px; }
-.page-sc .i-hero__title { flex: 1 1 auto; min-width: 0; max-width: 900px; }
-.page-sc main .i-hero__h1 { font-size: clamp(36px, 3.4vw + 18px, 68px) !important; line-height: 1.08 !important; letter-spacing: -.025em; }
-.page-sc .i-hero__right { flex: 0 1 420px; max-width: 420px; gap: 24px; padding-bottom: 6px; }
-.page-sc main .i-hero__right p { font-size: 16px; line-height: 1.6; }
-@media (max-width: 991px) { .page-sc .i-hero__grid { flex-wrap: wrap; } .page-sc .i-hero__title, .page-sc .i-hero__right { flex-basis: 100%; max-width: none; } }
+/* Hero: title on the left, the live intro and button on the right. The first screen
+   shows only the hero, with the next section's badge at the bottom edge. */
+.page-sc .i-hero { min-height: calc(100svh - var(--sc-peek, 56px)); padding-bottom: 0; }
+.page-sc .i-hero__title { flex: 1 1 520px; max-width: 760px; }
+.page-sc .i-hero__right { flex: 0 1 440px; }
+.page-sc .sc-cards__head .eyebrow, .page-sc .sc-text__side .eyebrow, .page-sc .sc-feat__head .eyebrow { margin-bottom: 28px; }
+@media (min-width: 992px) { .sc-text__body--offset { padding-top: 62px; } }
 .page-sc .section { padding-block: clamp(48px, 5vw, 88px); }
 .page-sc .section + .section { padding-top: 0; }
-.page-sc .i-hero + .section { padding-top: 0; }
+.page-sc .i-hero + .section, .page-sc .i-hero + script + .section { padding-top: 0; }
 .sc-whysec .i-quiz { margin-top: 0; }
 .sc-cards__head .eyebrow { margin-bottom: 14px; }
 .page-sc main .sc-cards__intro { max-width: 760px; margin: 18px 0 0; color: var(--muted); font-size: 17px; line-height: 1.7; }

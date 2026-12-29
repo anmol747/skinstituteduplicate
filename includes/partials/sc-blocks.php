@@ -99,15 +99,15 @@ case 'text':
     $has_head = !empty($b['title']); ?>
 <section class="section sc-text<?= $has_head ? '' : ' sc-text--plain' ?><?= !empty($b['band']) ? ' sc-text--band' : '' ?>"<?= $has_head ? ' aria-labelledby="' . e($bid) . '"' : '' ?>>
   <div class="container">
-    <div class="sc-text__grid<?= !empty($b['image']) ? ' sc-text__grid--img' : '' ?>" data-reveal>
+    <div class="sc-text__grid<?= !empty($b['image']) ? ' sc-text__grid--img' : '' ?>">
       <?php if ($has_head || !empty($b['image'])): ?>
       <div class="sc-text__side">
         <?php if (!empty($b['eyebrow'])): ?><?= eyebrow($b['eyebrow']) ?><?php endif; ?>
         <?php if ($has_head): ?><h2 id="<?= e($bid) ?>" class="sc-text__title"><?= e($b['title']) ?></h2><?php endif; ?>
-        <?php if (!empty($b['image'])): ?><figure class="sc-text__img"><img src="<?= e(img($b['image'])) ?>" alt="<?= e($b['image_alt'] ?? ($b['title'] ?? $sc['crumb'])) ?>" loading="lazy" width="900" height="640"></figure><?php endif; ?>
+        <?php if (!empty($b['image'])): ?><figure class="sc-text__img" data-reveal><img src="<?= e(img($b['image'])) ?>" alt="<?= e($b['image_alt'] ?? ($b['title'] ?? $sc['crumb'])) ?>" loading="lazy" width="900" height="640"></figure><?php endif; ?>
       </div>
       <?php endif; ?>
-      <div class="sc-text__body">
+      <div class="sc-text__body<?= !empty($b['eyebrow']) ? ' sc-text__body--offset' : '' ?>" data-reveal>
         <?php if (!empty($b['subtitle'])): ?><h3 class="sc-text__sub"><?= e($b['subtitle']) ?></h3><?php endif; ?>
         <?= $sc_paras($b['paras'] ?? []) ?>
         <?= $sc_list($b['list'] ?? []) ?>
