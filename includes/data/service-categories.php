@@ -61,7 +61,7 @@ $service_categories = [
         'pill'      => 'aes-hydrafacial.jpg',
         'lead'      => 'Rediscover confidence with advanced aesthetic treatments in Bhubaneswar at Skinstitute. Our goal is to help you look naturally radiant through safe, dermatologist-led cosmetic procedures that enhance your features, improve skin texture, and restore youthful glow, all while maintaining authenticity and balance.',
         'blocks' => [
-            ['type' => 'cards', 'title' => 'Aesthetic', 'em' => 'treatments we offer.', 'items' => [
+            ['type' => 'cards', 'eyebrow' => 'Treatments', 'title' => 'Aesthetic', 'em' => 'treatments we offer.', 'items' => [
                 ['Botulinum Toxin', 'our-services/asthetics/botulinum-toxin', 'Botulinum Toxin isn’t just about looking younger; it’s about reclaiming confidence and feeling your best.', 'services/asthetics/botulinum-toxin.webp'],
                 ['Microbotox', 'our-services/asthetics/microbotox', 'Microbotox, also known as intradermal botulinum toxin or mesobotox, is a specialized technique in cosmetic dermatology that involves injecting small doses of botulinum toxin into the superficial layers of the skin.', 'services/asthetics/microbotox.webp'],
                 ['Hydrafacial', 'our-services/asthetics/hydrafacial', 'A popular non-invasive skincare procedure called a HydraFacial includes cleansing, extraction, exfoliation, hydration, and antioxidant protection.', 'services/asthetics/hydrafacial.webp'],
@@ -79,6 +79,16 @@ $service_categories = [
                 ['Skin Booster', 'our-services/asthetics/skin-booster', 'Skin boosters provide a flexible and efficient way to get bright, youthful-looking skin, revolutionizing the area of cosmetic dermatology.', 'services/asthetics/skin-booster.webp'],
                 ['Low Level Laser Therapy With Face Mask', 'our-services/asthetics/low-level-laser-therapy-with-face-mask', 'Low-Level Laser Therapy (LLLT), sometimes referred to as photobiomodulation or cold laser therapy, is a non-invasive medical procedure that stimulates cellular activity and encourages tissue regeneration.', 'step-treat.webp'],
             ]],
+            ['type' => 'reviews', 'title' => 'Real experiences shared by', 'em' => 'our patients in Bhubaneswar.', 'widget' => $sc_trustindex],
+            ['type' => 'videos', 'items' => [
+                ['Botulinum Toxin', 'our-services/asthetics/botulinum-toxin', 'video/services/botulinum-toxin.mp4'],
+                ['Microbotox', 'our-services/asthetics/microbotox', 'video/services/microbotox.mp4'],
+                ['Hydrafacial', 'our-services/asthetics/hydrafacial', 'video/services/hydrafacial.mp4'],
+                ['Dark Circle Treatment', 'our-services/asthetics/dark-circle-treatment', 'video/services/dark-circle-treatment.mp4'],
+                ['Thread Lift', 'our-services/asthetics/thread-lift', 'video/services/thread-lift.mp4'],
+                ['Platelet Rich Plasma in Face', 'our-services/asthetics/platelet-rich-plasma-in-face', 'video/services/platelet-rich-plasma-in-face.mp4'],
+                ['Low Level Laser Therapy With Face Mask', 'our-services/asthetics/low-level-laser-therapy-with-face-mask', 'video/services/low-level-laser-therapy-with-face-mask.mp4'],
+            ]],
             ['type' => 'why', 'title' => 'Why choose Skinstitute for aesthetic care?',
                 'paras' => [
                     'At Skinstitute, artistry meets science. Every treatment is planned and performed by board-certified dermatologists using US-FDA-approved products and devices. Whether it’s restoring volume, reducing wrinkles, or refining skin tone, our experts tailor each session to your skin’s unique needs.',
@@ -94,6 +104,8 @@ $service_categories = [
                 'note' => 'Each service is performed under expert guidance in our Bhubaneswar clinic, ensuring safety, comfort, and precision every step of the way.',
             ],
             ['type' => 'faq'],
+            ['type' => 'visit', 'title' => 'Visit Our Clinic', 'em' => 'in Bhubaneswar.'],
+            ['type' => 'explore', 'title' => 'Explore Other', 'em' => 'Treatments.', 'links' => $sc_explore],
         ],
         'faqs' => [
             ['Are aesthetic treatments safe for all skin types?', 'Yes. Our procedures are dermatologist-supervised and safe for Indian skin tones, using globally tested equipment and products.'],
@@ -183,7 +195,7 @@ $service_categories = [
         'pill'      => 'surg-tray.jpg',
         'lead'      => 'At The Skinstitute, we offer advanced dermatosurgery services in Bhubaneswar, where dermatological precision meets surgical expertise. From mole and cyst removals to scar revisions and skin cancer excisions, every procedure is performed with safety, accuracy, and aesthetic finesse by our board-certified dermatologists.',
         'blocks' => [
-            ['type' => 'cards', 'title' => 'Dermatosurgery', 'em' => 'treatments we offer.', 'items' => [
+            ['type' => 'cards', 'eyebrow' => 'Treatments', 'title' => 'Dermatosurgery', 'em' => 'treatments we offer.', 'items' => [
                 ['Acne Scar Surgery', 'our-services/dermatosurgery/acne-scar-surgery', 'A variety of operations are used in acne scar surgeries with the goal of lessening the visibility of scars.', 'step-patch.jpg'],
                 ['Vitiligo Surgery', 'our-services/dermatosurgery/vitiligo-surgery', 'Vitiligo, a chronic skin condition characterized by depigmented patches, can significantly impact an individual’s self-esteem.', 'step-consult.jpg'],
                 ['Keloids', 'our-services/dermatosurgery/keloids', 'Keloids are fibrous growths that develop at the site of a healed skin injury, characterized by an overproduction.', 'surg-tray.jpg'],
@@ -195,6 +207,13 @@ $service_categories = [
                 ['Earlobe Surgery', 'our-services/dermatosurgery/earlobe-surgery', 'Earlobe restoration is a popular cosmetic surgery used to address earlobe damage or abnormalities.', 'surg-earlobe.jpg'],
                 ['Scar Revision', 'our-services/dermatosurgery/scar-revision', 'Radiofrequency surgery, also known as radiofrequency ablation (RFA) or radiofrequency therapy.', 'treat-neck.jpg'],
                 ['Xanthelasma Removal', 'our-services/dermatosurgery/xanthelasma-removal', 'A variety of operations are used in acne scar surgeries with the goal.', 'treat-profile.jpg'],
+            ]],
+            ['type' => 'reviews', 'title' => 'Real experiences shared by', 'em' => 'our patients in Bhubaneswar.', 'widget' => $sc_trustindex],
+            ['type' => 'results', 'title' => 'Before & After Results', 'text' => 'Real results from patients treated at The Skinstitute.', 'cases' => [
+                ['home/case3-before.webp', 'home/case3-after.webp', 'Xanthelasma removal', 'Surgical removal'],
+            ]],
+            ['type' => 'videos', 'items' => [
+                ['Wart Treatment', 'our-services/dermatosurgery/wart-treatment', 'video/services/wart-treatment.mp4'],
             ]],
             ['type' => 'why', 'title' => 'Why Choose Skinstitute for Dermatosurgery?',
                 'paras' => [
@@ -210,7 +229,7 @@ $service_categories = [
                     '<strong>Post-Operative Care:</strong> Includes proper wound care, sun protection, and follow-up sessions, occasionally supported by <a href="/our-services/lasers">laser skin treatments</a> for refined healing.',
                 ],
             ],
-            ['type' => 'text', 'eyebrow' => 'Our approach', 'title' => 'Safe, Skilled, and Scientifically Guided',
+            ['type' => 'text', 'layout' => 'media', 'eyebrow' => 'Our approach', 'title' => 'Safe, Skilled, and Scientifically Guided', 'image' => 'home/offer-dermatosurgery.webp', 'image_alt' => 'Dermatosurgery procedure at The Skinstitute, Bhubaneswar',
                 'paras' => [
                     'Every patient at Skinstitute receives personalized care rooted in clinical expertise. Whether it’s cosmetic mole removal, reconstructive repair, or biopsy, our approach ensures minimal scarring, maximum comfort, and medically verified results.',
                     'We also combine post-surgical maintenance with <a href="/our-services/asthetics">aesthetic treatments</a> for comprehensive skin restoration.',
@@ -225,6 +244,8 @@ $service_categories = [
                 'button' => 'Book appointment',
             ],
             ['type' => 'faq'],
+            ['type' => 'visit', 'title' => 'Visit Our Clinic', 'em' => 'in Bhubaneswar.'],
+            ['type' => 'explore', 'title' => 'Explore Other', 'em' => 'Treatments.', 'links' => $sc_explore],
         ],
         'faqs' => [
             ['What is dermatosurgery?', 'It involves minor surgical procedures to treat or improve skin conditions, lesions, and cosmetic concerns.'],
@@ -247,7 +268,7 @@ $service_categories = [
         'pill'      => 'pill-treat-laser.jpg',
         'lead'      => 'Discover radiant, healthy skin with advanced laser treatments at Skinstitute, Bhubaneswar’s trusted dermatology and aesthetic care clinic. Our board-certified dermatologists combine precision technology with expert care to treat a wide range of concerns, from pigmentation and acne scars to hair removal and skin rejuvenation.',
         'blocks' => [
-            ['type' => 'cards', 'title' => 'Laser', 'em' => 'treatments we offer.', 'items' => [
+            ['type' => 'cards', 'eyebrow' => 'Treatments', 'title' => 'Laser', 'em' => 'treatments we offer.', 'items' => [
                 ['Laser Tattoo Removal', 'our-services/lasers/laser-tattoo-removal', 'Laser Tattoo Removal is a popular and effective method for removing unwanted tattoos.', 'laser-tattoo.jpg'],
                 ['Laser Hair Removal', 'our-services/lasers/hair-removal', 'A common cosmetic surgery called laser hair reduction, sometime referred to as laser hair removal.', 'laser-hair.jpg'],
                 ['Laser Toning', 'our-services/lasers/laser-toning', 'A non-invasive cosmetic produce called laser toning, sometime referred to as laser skin toning or laser facial toning.', 'about-glow.jpg'],
@@ -257,6 +278,17 @@ $service_categories = [
                 ['Laser Acne Reduction', 'our-services/lasers/laser-acne-reduction', 'Using laser technology, laser acne treatment also referred to as laser therapy.', 'step-treat.jpg'],
                 ['Freckless Removal', 'our-services/lasers/freckles-and-lentigenes-removal', 'Laser therapy for freckless and lentigenes, sometimes referred to as laser pigmentation removal or laser freckle removal.', 'treat-complexion.jpg'],
                 ['CO2 Laser', 'our-services/lasers/co2-laser', 'A CO2 (carbon dioxide) laser is a type of laser commonly used in medical and cosmetic procedures.', 'pill-treat-laser.jpg'],
+            ]],
+            ['type' => 'reviews', 'title' => 'Real experiences shared by', 'em' => 'our patients in Bhubaneswar.', 'widget' => $sc_trustindex],
+            ['type' => 'results', 'title' => 'Before & After Results', 'text' => 'Real results from patients treated at The Skinstitute.', 'cases' => [
+                ['home/case1-before.webp', 'home/case1-after.webp', 'Lentigines and sun spots', 'Q-switched laser'],
+            ]],
+            ['type' => 'videos', 'items' => [
+                ['Laser Tattoo Removal', 'our-services/lasers/laser-tattoo-removal', 'video/services/laser-tattoo-removal.mp4'],
+                ['Laser Toning', 'our-services/lasers/laser-toning', 'video/services/laser-toning.mp4'],
+                ['Laser Carbon Peel', 'our-services/lasers/laser-carbon-peel', 'video/services/laser-carbon-peel.mp4'],
+                ['Laser Acne Reduction', 'our-services/lasers/laser-acne-reduction', 'video/services/laser-acne-reduction.mp4'],
+                ['CO2 Laser', 'our-services/lasers/co2-laser', 'video/services/co2-laser.mp4'],
             ]],
             ['type' => 'why', 'title' => 'Why Choose Skinstitute for Laser Treatments?',
                 'paras' => [
@@ -280,6 +312,8 @@ $service_categories = [
                 'button' => 'Book appointment',
             ],
             ['type' => 'faq'],
+            ['type' => 'visit', 'title' => 'Visit Our Clinic', 'em' => 'in Bhubaneswar.'],
+            ['type' => 'explore', 'title' => 'Explore Other', 'em' => 'Treatments.', 'links' => $sc_explore],
         ],
         'faqs' => [
             ['Are laser skin treatments safe for Indian skin types?', 'Yes, our dermatologist-led procedures use US-FDA-approved lasers, ensuring safe and irritation-free results for Indian skin.'],
@@ -302,7 +336,7 @@ $service_categories = [
         'pill'      => 'hair-scalp-exam.jpg',
         'lead'      => 'If you are experiencing hair fall, dandruff, thinning, or scalp-related issues, our Trichology Treatment in Bhubaneswar offers advanced and medically approved solutions. At The Skinstitute, our dermatologists use evidence-based trichology techniques to diagnose the root cause of your hair concerns and create a personalised treatment plan for long-lasting results.',
         'blocks' => [
-            ['type' => 'text', 'eyebrow' => 'Trichology', 'title' => 'What Is Trichology?', 'image' => 'home/offer-trichology.webp', 'image_alt' => 'Trichology treatment in Bhubaneswar at The Skinstitute',
+            ['type' => 'text', 'layout' => 'media', 'eyebrow' => 'Trichology', 'title' => 'What Is Trichology?', 'image' => 'home/offer-trichology.webp', 'image_alt' => 'Trichology treatment in Bhubaneswar at The Skinstitute',
                 'paras' => [
                     'Trichology is the field of dermatology that deals with hair and scalp problems. It helps identify underlying causes such as hormonal imbalance, nutritional deficiencies, stress, genetics, infections, and lifestyle triggers.',
                     'With proper trichology care, you can prevent severe hair fall, revive weak follicles, and restore healthy hair growth. Our dermatologists specialize in <a href="/our-services/dermatologist-bhubaneswar">clinical dermatology</a> to provide comprehensive scalp assessments using <a href="/our-services/dermatologist-bhubaneswar/dermoscopy">advanced diagnostic tools like dermoscopy</a>.',
@@ -322,39 +356,16 @@ $service_categories = [
                 ],
                 'after' => ['Our dermatologists provide medical-grade diagnosis for long-term improvement and create customized plans whether you need <a href="/best-hair-specialist-bhubaneswar">hair specialist consultation</a> or comprehensive <a href="/hair-loss-treatment">hair loss treatment</a>.'],
             ],
-            ['type' => 'features', 'eyebrow' => 'Treatments', 'title' => 'Our Trichology Treatments in Bhubaneswar', 'items' => [
-                ['PRP (Platelet-Rich Plasma) Hair Regrowth Therapy', [
-                    'A highly effective treatment that uses your own growth factors to boost hair density, strengthen roots, and promote natural regrowth. Learn more about our <a href="/our-services/trichology-bhubaneswar/platelet-rich-plasma-in-hair">Platelet-Rich Plasma in Hair</a> treatment.',
-                    '<strong>Best for:</strong> Pattern baldness, thinning, post-COVID hair fall.',
-                    '<strong>How it works:</strong> PRP therapy combines the power of your body’s natural healing with advanced dermatology. It’s often combined with <a href="/our-services/lasers/exosome-mesotherapy">exosome therapy</a> for enhanced results.',
-                ]],
-                ['Mesotherapy for Hair Fall Control', [
-                    'Nutrient-rich solutions containing vitamins, peptides, and minerals are delivered into the scalp to stop hair fall and stimulate follicles. This technique is similar to <a href="/our-services/asthetics/skin-booster">skin booster treatments</a> but specifically formulated for hair rejuvenation.',
-                    '<strong>Best for:</strong> Severe hair fall & poor scalp nutrition.',
-                ]],
-                ['Low-Level Laser Therapy (LLLT)', [
-                    'A non-invasive, US-FDA approved laser treatment that increases cellular activity and supports new hair growth. Discover our comprehensive <a href="/our-services/asthetics/low-level-laser-therapy-with-face-mask">Low-Level Laser Therapy with Face Mask</a> technology, which can be adapted for scalp treatment.',
-                    '<strong>Best for:</strong> Hair thinning & slow follicle activity.',
-                    '<strong>Related treatments:</strong> Our <a href="/our-services/lasers">laser technologies</a> include various advanced options for skin and scalp health.',
-                ]],
-                ['Anti-Dandruff & Scalp Treatments', [
-                    'Medical trichology protocols including medicated shampoos, peels, and scalp therapies to treat dandruff, seborrheic dermatitis, and fungal infections. Our dermatologists use clinically proven methods similar to our <a href="/our-services/asthetics/chemical-peeling">chemical peeling</a> techniques, adapted for scalp care. We also offer <a href="/our-services/dermatologist-bhubaneswar/dermoscopy">dermoscopy analysis</a> to identify underlying scalp conditions.',
-                    '<strong>Best for:</strong> Chronic dandruff and scalp infections.',
-                ]],
-                ['Hair Strengthening & Repair Treatment', [
-                    'Targets dry, damaged, brittle, or chemically treated hair to restore softness, shine, and strength. Our comprehensive approach includes treatments similar to <a href="/our-services/asthetics/micro-needling">micro-needling therapy</a> adapted for scalp rejuvenation, combined with <a href="/advanced-dermal-fillers-treatment-bhubaneswar-2025-a-complete-guide">advanced dermal fillers</a> and nutrient infusions.',
-                    '<strong>Best for:</strong> Chemically damaged or weak hair strands.',
-                ]],
-                ['Customized Hair Fall Management Program', [
-                    'A tailored combination of diet, medication, scalp analysis, nutritional support, and lifestyle guidance for complete hair recovery. Our personalized approach to hair treatment parallels our <a href="/the-science-behind-combination-therapy-why-modern-traditional-skincare-works">skin-specific treatment philosophy</a>.',
-                    '<strong>Best for:</strong> Long-term, sustainable hair health.',
-                ]],
-            ]],
-            ['type' => 'cards', 'eyebrow' => 'Specialised care', 'title' => 'Specialised Trichology', 'em' => 'treatments at The Skinstitute.', 'items' => [
+            ['type' => 'cards', 'eyebrow' => 'Treatments', 'title' => 'Our Trichology Treatments', 'em' => 'in Bhubaneswar.', 'items' => [
                 ['Androgenetic Alopecia', 'our-services/trichology-bhubaneswar/androgenetic-alopecia', 'Male or female pattern baldness, also referred to as androgenetic alopecia.', 'hair-men.jpg'],
-                ['Platelet Rich Plasma in hair', 'our-services/trichology-bhubaneswar/platelet-rich-plasma-in-hair', '(PRP) therapy is a non-surgical treatment option for individuals experiencing hair loss or thinning.', 'hair-scalp-exam.jpg'],
-                ['Exosome & Mesotherapy', 'our-services/lasers/exosome-mesotherapy', 'A novel strategy in regenerative medicine called “exosomes for hair” aims to treat hair loss and stimulate hair growth.', 'services/asthetics/exosome-mesotherapy.webp'],
+                ['Platelet Rich Plasma in hair', 'our-services/trichology-bhubaneswar/platelet-rich-plasma-in-hair', 'A highly effective treatment that uses your own growth factors to boost hair density, strengthen roots, and promote natural regrowth.', 'home/offer-prp-hair.webp'],
+                ['Exosome & Mesotherapy', 'our-services/lasers/exosome-mesotherapy', 'Nutrient-rich solutions containing vitamins, peptides, and minerals are delivered into the scalp to stop hair fall and stimulate follicles.', 'services/asthetics/exosomes.webp'],
+                ['Low-Level Laser Therapy (LLLT)', null, 'A non-invasive, US-FDA approved laser treatment that increases cellular activity and supports new hair growth.', 'hair-scalp-exam.jpg'],
+                ['Anti-Dandruff & Scalp Treatments', null, 'Medical trichology protocols including medicated shampoos, peels, and scalp therapies to treat dandruff, seborrheic dermatitis, and fungal infections.', 'home/offer-alopecia.webp'],
+                ['Hair Strengthening & Repair Treatment', null, 'Targets dry, damaged, brittle, or chemically treated hair to restore softness, shine, and strength.', 'home/t-tricho.webp'],
+                ['Customized Hair Fall Management Program', null, 'A tailored combination of diet, medication, scalp analysis, nutritional support, and lifestyle guidance for complete hair recovery.', 'home/pill-consult.webp'],
             ]],
+            ['type' => 'reviews', 'title' => 'Real experiences shared by', 'em' => 'our patients in Bhubaneswar.', 'widget' => $sc_trustindex],
             ['type' => 'why', 'title' => 'Why Choose The Skinstitute for Trichology Treatment in Bhubaneswar?',
                 'paras' => ['We focus on identifying the root cause so your hair grows back healthier and stronger. If you’re interested in other aesthetic enhancements, explore our <a href="/our-services/asthetics/botulinum-toxin">botox treatments</a>, <a href="/our-services/asthetics/thread-lift">thread lift</a>, and <a href="/our-services/asthetics/vampire-lift">vampire lift</a> services.'],
                 'points' => [
@@ -375,7 +386,10 @@ $service_categories = [
                     '<a href="/best-hair-specialist-bhubaneswar">Best hair specialist consultation</a>',
                 ],
             ],
-            ['type' => 'results', 'title' => 'Before & After Results', 'text' => 'Check out our <a href="/gallery">gallery</a> to see the transformation results from our trichology treatments and other dermatology services.'],
+            ['type' => 'results', 'title' => 'Before & After Results', 'cases' => [
+                ['home/gfc-before.webp', 'home/gfc-after.webp', 'Hair density', 'Growth Factor Concentrate'],
+                ['home/prp-before.webp', 'home/prp-after.webp', 'Hair thinning', 'PRP for hair'],
+            ], 'text' => 'Check out our <a href="/gallery">gallery</a> to see the transformation results from our trichology treatments and other dermatology services.'],
             ['type' => 'text', 'band' => true, 'eyebrow' => 'Book a visit', 'title' => 'Book Expert Trichology Consultation Today',
                 'paras' => [
                     'Hair fall worsens if not treated at the right time. Start early to protect your follicles and prevent permanent hair loss.',
@@ -394,9 +408,8 @@ $service_categories = [
                 'after' => ['<strong>About The Skinstitute:</strong> We are <a href="/best-skin-clinic-bhubaneswar">Bhubaneswar’s best skin clinic</a> offering advanced dermatology, aesthetic treatments, and specialized trichology care. <a href="/about-us">Learn more about us</a>.'],
             ],
             ['type' => 'faq'],
-            ['type' => 'reviews', 'title' => 'Real experiences shared by our patients in Bhubaneswar', 'widget' => $sc_trustindex],
-            ['type' => 'visit', 'title' => 'Visit Our Clinic in Bhubaneswar'],
-            ['type' => 'explore', 'title' => 'Explore Other Treatments', 'links' => $sc_explore],
+            ['type' => 'visit', 'title' => 'Visit Our Clinic', 'em' => 'in Bhubaneswar.'],
+            ['type' => 'explore', 'title' => 'Explore Other', 'em' => 'Treatments.', 'links' => $sc_explore],
         ],
         'faqs' => [
             ['What is Trichology Treatment?', 'Trichology treatment focuses on diagnosing and treating hair and scalp problems such as hair fall, dandruff, alopecia, thinning hair, and scalp infections. A trichologist studies your scalp condition and provides a customised treatment plan.'],
@@ -424,7 +437,7 @@ $service_categories = [
         'pill'      => 'clinic-consult-room.jpg',
         'lead'      => 'Are you suffering from strange rashes, discharge, itching, or genital lesions? These signs could point to a sexually transmitted infection (STI) that needs to be treated by a professional right away.',
         'blocks' => [
-            ['type' => 'text', 'eyebrow' => 'Venereology care', 'image' => 'home/offer-venereology.webp', 'image_alt' => 'Venereologist treatment at The Skinstitute, Bhubaneswar',
+            ['type' => 'text', 'layout' => 'media', 'eyebrow' => 'Venereology care', 'image' => 'home/offer-venereology.webp', 'image_alt' => 'Venereologist treatment at The Skinstitute, Bhubaneswar',
                 'paras' => ['Our doctor-led venereologist care at The Skinstitute in Bhubaneswar is discreet, nonjudgmental, and customized to meet your needs. Our skilled dermatologists adhere to internationally accepted clinical guidelines to guarantee precise diagnosis, efficient care, and total privacy. We offer thorough STI testing, individualized medical therapies, and unambiguous aftercare instructions, regardless of whether you’re seeking follow-up care or are experiencing symptoms for the first time. We assist you in regaining your health with dignity, safety, and self-assurance by emphasizing compassion and medical excellence.'],
             ],
             ['type' => 'text', 'eyebrow' => 'Overview', 'title' => 'Treatment Overview',
@@ -448,6 +461,7 @@ $service_categories = [
                     'Vaccination facilities (HPV, Hepatitis B)',
                 ],
             ],
+            ['type' => 'reviews', 'title' => 'What People', 'em' => 'Says.', 'widget' => $sc_trustindex],
             ['type' => 'text', 'eyebrow' => 'Who it is for', 'title' => 'Who is it For? & How It Works (Ideal Candidates)',
                 'paras' => ['Our venereology services are best suited for those who:'],
                 'list' => [
@@ -459,7 +473,7 @@ $service_categories = [
                 ],
                 'after' => ['Targeted diagnostic testing comes after a private consultation. Our experts help you with follow-ups and preventative measures and suggest a customized treatment plan based on the results.'],
             ],
-            ['type' => 'features', 'eyebrow' => 'Procedure', 'title' => 'Step-by-Step Procedure: Venereologist Treatment at Skinstitute', 'items' => [
+            ['type' => 'features', 'eyebrow' => 'Procedure', 'title' => 'Step-by-Step Procedure:', 'em' => 'Venereologist Treatment at Skinstitute.', 'items' => [
                 ['Before Your Visit', '', [
                     'Making a private appointment over the phone or online',
                     'Advice on pre-care, such as not using topical creams 24 hours prior to the visit',
@@ -482,14 +496,14 @@ $service_categories = [
             ['type' => 'text',
                 'paras' => ['Sexually transmitted diseases (STDs), also referred to as sexually transmitted infections (STIs), are infections that spread through sexual activity, including vaginal, anal, and oral sex. STDs can affect individuals of all ages, genders, and sexual orientations. Here’s a brief overview of some common STDs in males and females:'],
             ],
-            ['type' => 'features', 'title' => 'Common STDs in Males', 'items' => [
+            ['type' => 'features', 'title' => 'Common STDs', 'em' => 'in Males.', 'items' => [
                 ['Chlamydia', 'One of the most prevalent STDs in men is chlamydia, which is caused by the bacteria Chlamydia trachomatis. It can result in testicular soreness, penile discharge, burning or pain when urinating, and urethritis (inflammation of the urethra).'],
                 ['Gonorrhea', 'Gonorrhea is caused by the bacterium Neisseria gonorrhoeae and can cause similar symptoms to chlamydia, including urethritis, penile discharge, and pain during urination. If left untreated, gonorrhea can lead to serious complications, such as pelvic inflammatory disease (PID) in men.'],
                 ['Genital Herpes', 'Herpes simplex virus (HSV) is the source of genital herpes, which can result in painful blisters or sores on the genitalia, itching, and flu-like symptoms. Although there isn’t a treatment for genital herpes, antiviral drugs can help control symptoms and lower the chance of infection.'],
                 ['Syphilis', 'Treponema pallidum is the bacterium responsible for syphilis. In addition to rash, fever, and enlarged lymph nodes, syphilis can cause painless genital sores or ulcers in men. In the absence of treatment, syphilis can worsen and impact several organs.'],
                 ['Human Papillomavirus (HPV)', 'HPV is a common viral infection that can cause genital warts and certain types of cancer, including penile cancer. In men, HPV infection may not cause symptoms, but it can be transmitted to sexual partners.'],
             ]],
-            ['type' => 'features', 'title' => 'Common STDs in Females', 'items' => [
+            ['type' => 'features', 'title' => 'Common STDs', 'em' => 'in Females.', 'items' => [
                 ['Chlamydia', 'Like in males, chlamydia is one of the most common STDs in females. It can cause symptoms such as vaginal discharge, pain during urination, abdominal pain, and pelvic inflammatory disease (PID), which can lead to infertility if left untreated.'],
                 ['Gonorrhea', 'Similar symptoms to those seen by men and women with gonorrhea include pelvic pain, vaginal discharge, and pain during urination. Complications from untreated gonorrhea might include infertility, ectopic pregnancy, and PID.'],
                 ['Genital Herpes', 'In females, genital herpes can result in uncomfortable blisters or sores, itching, and symptoms similar to the flu. Because it might be passed to the unborn child during birthing, it can be especially problematic during pregnancy.'],
@@ -500,8 +514,9 @@ $service_categories = [
                 'paras' => ['It’s important for both males and females to practice safe sex, including consistent and correct use of condoms, and to undergo regular STD testing if sexually active. Early detection and treatment of STDs are crucial for preventing long-term complications and reducing the spread of infections. Additionally, vaccination against certain STDs, such as HPV, is available and recommended for both males and females to prevent infection and associated health problems.'],
                 'button' => 'Book appointment',
             ],
-            ['type' => 'reviews', 'title' => 'What People Says', 'widget' => $sc_trustindex],
             ['type' => 'faq'],
+            ['type' => 'visit', 'title' => 'Visit Our Clinic', 'em' => 'in Bhubaneswar.'],
+            ['type' => 'explore', 'title' => 'Explore Other', 'em' => 'Treatments.', 'links' => $sc_explore],
         ],
         'faqs' => [
             ['Where in Bhubaneswar can I get a STI test?', 'The Skinstitute in Bhubaneswar offers discreet, professional STI testing and treatment from qualified dermatologists.'],

@@ -5,7 +5,7 @@
  * order of its live page. Text fields may hold simple HTML (links, bold): the
  * data file is ours, not visitor input.
  *
- * Block types: cards, why, text, features, results, reviews, visit, explore, faq.
+ * Block types: cards, why, text, features, results, reviews, videos, visit, explore, faq.
  * @var array $sc  The category being shown.
  * @var array $site
  */
@@ -98,17 +98,17 @@ case 'why': ?>
 case 'text':
     $has_head = !empty($b['title']);
     if (($b['layout'] ?? '') === 'media'): ?>
-<section class="section sc-text sc-media" aria-labelledby="<?= e($bid) ?>">
+<section class="section sc-text sc-media"<?= $has_head ? ' aria-labelledby="' . e($bid) . '"' : '' ?>>
   <div class="container">
     <?php if (!empty($b['eyebrow'])): ?><?= eyebrow($b['eyebrow']) ?><?php endif; ?>
     <div class="sc-media__grid">
       <div class="sc-media__text sc-text__body" data-reveal>
-        <?= !empty($b['em']) ? $sc_heading('h2', $bid, $b['title'], $b['em']) : '<h2 id="' . e($bid) . '" class="sc-text__title">' . e($b['title']) . '</h2>' ?>
+        <?php if ($has_head): ?><?= !empty($b['em']) ? $sc_heading('h2', $bid, $b['title'], $b['em']) : '<h2 id="' . e($bid) . '" class="sc-text__title">' . e($b['title']) . '</h2>' ?><?php endif; ?>
         <?= $sc_paras($b['paras'] ?? []) ?>
         <?= $sc_list($b['list'] ?? []) ?>
         <?= $sc_paras($b['after'] ?? []) ?>
       </div>
-      <figure class="sc-media__img" data-reveal><img src="<?= e(img($b['image'])) ?>" alt="<?= e($b['image_alt'] ?? $b['title']) ?>" loading="lazy" width="900" height="640"></figure>
+      <figure class="sc-media__img" data-reveal><img src="<?= e(img($b['image'])) ?>" alt="<?= e($b['image_alt'] ?? ($b['title'] ?? $sc['crumb'])) ?>" loading="lazy" width="900" height="640"></figure>
     </div>
   </div>
 </section>
@@ -158,7 +158,7 @@ case 'features': ?>
 <?php break;
 
 case 'results':
-    $cases = [
+    $cases = is_array($b['cases'] ?? null) ? $b['cases'] : [
         ['home/case1-before.webp', 'home/case1-after.webp', 'Lentigines and sun spots', 'Q-switched laser'],
         ['home/case2-before.webp', 'home/case2-after.webp', 'Acne and pigmentation', 'Acne treatment plan'],
         ['home/case3-before.webp', 'home/case3-after.webp', 'Xanthelasma removal', 'Surgical removal'],
@@ -176,7 +176,7 @@ case 'results':
       </div>
     </div>
     <?php if (!empty($b['cases'])): ?>
-    <div class="cases sc-cases" data-reveal-group>
+    <div class="cases sc-cases sc-cases--n<?= min(count($cases), 3) ?>" data-reveal-group>
       <?php foreach ($cases as [$before, $after, $title, $treat]): ?>
         <article class="case-card" data-reveal-item>
           <?= case_media(['before' => $before, 'after' => $after, 'title' => $title], 'ba') ?>
@@ -251,6 +251,30 @@ case 'visit': ?>
 </section>
 <?php break;
 
+case 'videos':
+    $vids = array_values(array_filter($b['items'], fn ($v) => is_file(__DIR__ . '/../../assets/' . $v[2])));
+    if (!$vids) { break; } ?>
+<section class="section sc-videos sc-videos--n<?= count($vids) ?><?= count($vids) === 1 ? ' sc-videos--single' : '' ?>" aria-labelledby="<?= e($bid) ?>">
+  <div class="container">
+    <div class="sc-videos__wrap">
+      <div class="n-head sc-videos__head">
+        <?= eyebrow($b['eyebrow'] ?? 'Videos') ?>
+        <?= $sc_heading('h2', $bid, $b['title'] ?? 'Treatment videos', $b['em'] ?? 'from our clinic.') ?>
+        <p class="sc-cards__intro"><?= e($b['intro'] ?? 'Short clips recorded at The Skinstitute, Bhubaneswar. Tap a video to play it.') ?></p>
+      </div>
+      <div class="sc-videos__grid" data-reveal-group>
+        <?php foreach ($vids as [$name, $path, $file]): ?>
+          <figure class="sc-video" data-reveal-item>
+            <div class="sc-video__frame"><video src="<?= e(asset($file)) ?>#t=0.1" controls playsinline preload="metadata" aria-label="<?= e($name) ?> video at The Skinstitute"></video></div>
+            <figcaption><a href="<?= e(url($path)) ?>"><span><?= e($name) ?></span><span class="n-round"><?= icon('arrow-ur') ?></span></a></figcaption>
+          </figure>
+        <?php endforeach; ?>
+      </div>
+    </div>
+  </div>
+</section>
+<?php break;
+
 case 'explore': ?>
 <section class="section sc-explore" aria-labelledby="<?= e($bid) ?>">
   <div class="container">
@@ -263,7 +287,7 @@ case 'explore': ?>
         <?= button('All services', url('our-services'), 'dark') ?>
       </div>
       <ul class="sc-explore__grid" data-reveal-group>
-        <?php foreach ($b['links'] as [$label, $path]): ?>
+        <?php foreach ($b['links'] as [$label, $path]): if (trim($path, '/') === trim($sc['path'], '/')) { continue; } ?>
           <li data-reveal-item><a href="<?= e(url($path)) ?>"><span><?= e($label) ?></span><span class="n-round"><?= icon('arrow-ur') ?></span></a></li>
         <?php endforeach; ?>
       </ul>
