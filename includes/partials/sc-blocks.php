@@ -49,7 +49,7 @@ case 'cards': ?>
         <?= eyebrow($b['eyebrow'] ?? 'Our services') ?>
         <?= $sc_heading('h2', $bid, $b['title'], $b['em'] ?? '') ?>
       </div>
-      <p class="n-intro"><?= e($b['intro'] ?? (count($b['items']) . ' treatments, each planned and performed by our dermatologists.')) ?></p>
+      <?php if (!empty($b['intro'])): ?><p class="n-intro sc-cards__intro"><?= e($b['intro']) ?></p><?php endif; ?>
     </div>
     <div class="t-grid sc-grid" data-reveal-group>
       <?php foreach ($b['items'] as [$name, $path, $text, $image]): ?>

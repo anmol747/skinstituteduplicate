@@ -56,9 +56,9 @@ $service_categories = [
         'title'     => 'Aesthetic treatments',
         'title_em'  => 'in Bhubaneswar.',
         'pill'      => 'aes-hydrafacial.jpg',
-        'lead'      => 'Rediscover confidence with advanced aesthetic treatments in Bhubaneswar at Skinstitute. Our goal is to help you look naturally radiant through safe, dermatologist-led cosmetic procedures that enhance your features, improve skin texture, and restore youthful glow, all while maintaining authenticity and balance.',
+        'lead'      => 'Rediscover confidence with advanced aesthetic treatments in Bhubaneswar at Skinstitute.',
         'blocks' => [
-            ['type' => 'cards', 'title' => 'Aesthetic', 'em' => 'treatments we offer.', 'items' => [
+            ['type' => 'cards', 'title' => 'Aesthetic', 'em' => 'treatments we offer.', 'intro' => 'Our goal is to help you look naturally radiant through safe, dermatologist-led cosmetic procedures that enhance your features, improve skin texture, and restore youthful glow, all while maintaining authenticity and balance.', 'items' => [
                 ['Botulinum Toxin', 'our-services/asthetics/botulinum-toxin', 'Botulinum Toxin isn’t just about looking younger; it’s about reclaiming confidence and feeling your best.', 'services/asthetics/botulinum-toxin.webp'],
                 ['Microbotox', 'our-services/asthetics/microbotox', 'Microbotox, also known as intradermal botulinum toxin or mesobotox, is a specialized technique in cosmetic dermatology that involves injecting small doses of botulinum toxin into the superficial layers of the skin.', 'services/asthetics/microbotox.webp'],
                 ['Hydrafacial', 'our-services/asthetics/hydrafacial', 'A popular non-invasive skincare procedure called a HydraFacial includes cleansing, extraction, exfoliation, hydration, and antioxidant protection.', 'services/asthetics/hydrafacial.webp'],
@@ -111,10 +111,10 @@ $service_categories = [
         'title'     => 'Best Dermatologist in Bhubaneswar',
         'title_em'  => 'for Clinical & Medical Skin Treatments',
         'pill'      => 'derm-dermoscopy.jpg',
-        'lead'      => 'The Skinstitute Bhubaneswar brings expert-led clinical dermatology solutions in Bhubaneswar for all major skin concerns. From chronic skin diseases to advanced medical treatments, our dermatologists ensure accurate diagnosis, safe procedures, and long-term results.',
+        'lead'      => 'The Skinstitute Bhubaneswar brings expert-led clinical dermatology solutions in Bhubaneswar for all major skin concerns.',
         'blocks' => [
             ['type' => 'text', 'eyebrow' => 'Clinical dermatology', 'title' => 'What is Clinical Dermatology?', 'image' => 'home/offer-dermatology.webp', 'image_alt' => 'Clinical dermatology consultation at The Skinstitute, Bhubaneswar',
-                'paras' => ['Clinical dermatology in Bhubaneswar focuses on diagnosing and treating medical skin conditions including infections, allergies, pigmentation issues, chronic diseases, and autoimmune disorders. At The Skinstitute, every treatment is doctor-supervised, customized, and medically safe. Our <a href="/">dermatologists in Bhubaneswar</a> use advanced diagnostic tools like <a href="/our-services/dermatologist-bhubaneswar/dermoscopy">dermoscopy</a> to identify the root cause of your skin concerns and create personalized treatment plans for lasting results.'],
+                'paras' => ['From chronic skin diseases to advanced medical treatments, our dermatologists ensure accurate diagnosis, safe procedures, and long-term results.', 'Clinical dermatology in Bhubaneswar focuses on diagnosing and treating medical skin conditions including infections, allergies, pigmentation issues, chronic diseases, and autoimmune disorders. At The Skinstitute, every treatment is doctor-supervised, customized, and medically safe. Our <a href="/">dermatologists in Bhubaneswar</a> use advanced diagnostic tools like <a href="/our-services/dermatologist-bhubaneswar/dermoscopy">dermoscopy</a> to identify the root cause of your skin concerns and create personalized treatment plans for lasting results.'],
             ],
             ['type' => 'features', 'eyebrow' => 'Treatments', 'title' => 'Our Dermatology Treatments in Bhubaneswar', 'items' => [
                 ['Acne Treatment', 'Customized medical plans including oral/topical medication, peels, and lasers. Our dermatologists conduct thorough diagnosis to determine whether your acne is hormonal, bacterial, or inflammatory. We combine prescription medications with professional <a href="/our-services/lasers/laser-acne-reduction">laser acne reduction</a> and <a href="/our-services/dermatosurgery/acne-scar-surgery">acne scar surgery</a> for comprehensive results.'],
@@ -125,7 +125,7 @@ $service_categories = [
                 ['Pigmentation Treatment', 'Targeted medical treatments to reduce dark spots and uneven tone. Our solutions include prescription lightening creams, <a href="/our-services/lasers/laser-toning">laser toning</a>, <a href="/our-services/asthetics/chemical-peeling">chemical peels</a>, and <a href="/our-services/asthetics/dark-circle-treatment">dark circle treatment</a> for comprehensive skin tone improvement.'],
                 ['Keloid & Scar Management', 'Injections, medications & laser-supported treatment. We provide <a href="/our-services/dermatosurgery/keloids">keloid removal</a>, <a href="/our-services/dermatosurgery/scar-revision">scar revision surgery</a>, steroid injections, and <a href="/our-services/lasers/co2-laser">laser resurfacing</a> for optimal results.'],
             ]],
-            ['type' => 'cards', 'eyebrow' => 'Conditions', 'title' => 'Conditions', 'em' => 'we treat.', 'intro' => 'Each condition is diagnosed and treated by our dermatologists at the clinic in Nayapalli.', 'items' => [
+            ['type' => 'cards', 'eyebrow' => 'Conditions', 'title' => 'Conditions', 'em' => 'we treat.', 'items' => [
                 ['Acne', 'our-services/dermatologist-bhubaneswar/acne', 'Usually affecting the face, neck, chest, shoulders, and back, acne is a widespread skin disorder marked by the growth of pimples, blackheads, whiteheads, cysts, or nodules on the skin.', 'treat-calm.jpg'],
                 ['Geriatic Dermatology', 'our-services/dermatologist-bhubaneswar/geriatic-dermatology', 'The diagnosis, treatment, and management of skin diseases affecting older adults.', 'about-skin.jpg'],
                 ['Psoriasis', 'our-services/dermatologist-bhubaneswar/psoriasis', 'The fast overproduction of skin cells that causes thick, red, scaly patches to grow on the skin’s surface.', 'treat-neck.jpg'],
@@ -187,9 +187,9 @@ $service_categories = [
         'title'     => 'Dermatosurgery treatments',
         'title_em'  => 'in Bhubaneswar.',
         'pill'      => 'surg-tray.jpg',
-        'lead'      => 'At The Skinstitute, we offer advanced dermatosurgery services in Bhubaneswar, where dermatological precision meets surgical expertise. From mole and cyst removals to scar revisions and skin cancer excisions, every procedure is performed with safety, accuracy, and aesthetic finesse by our board-certified dermatologists.',
+        'lead'      => 'At The Skinstitute, we offer advanced dermatosurgery services in Bhubaneswar, where dermatological precision meets surgical expertise.',
         'blocks' => [
-            ['type' => 'cards', 'title' => 'Dermatosurgery', 'em' => 'treatments we offer.', 'items' => [
+            ['type' => 'cards', 'title' => 'Dermatosurgery', 'em' => 'treatments we offer.', 'intro' => 'From mole and cyst removals to scar revisions and skin cancer excisions, every procedure is performed with safety, accuracy, and aesthetic finesse by our board-certified dermatologists.', 'items' => [
                 ['Acne Scar Surgery', 'our-services/dermatosurgery/acne-scar-surgery', 'A variety of operations are used in acne scar surgeries with the goal of lessening the visibility of scars.', 'step-patch.jpg'],
                 ['Vitiligo Surgery', 'our-services/dermatosurgery/vitiligo-surgery', 'Vitiligo, a chronic skin condition characterized by depigmented patches, can significantly impact an individual’s self-esteem.', 'step-consult.jpg'],
                 ['Keloids', 'our-services/dermatosurgery/keloids', 'Keloids are fibrous growths that develop at the site of a healed skin injury, characterized by an overproduction.', 'surg-tray.jpg'],
@@ -251,9 +251,9 @@ $service_categories = [
         'title'     => 'Laser skin treatments',
         'title_em'  => 'in Bhubaneswar.',
         'pill'      => 'pill-treat-laser.jpg',
-        'lead'      => 'Discover radiant, healthy skin with advanced laser treatments at Skinstitute, Bhubaneswar’s trusted dermatology and aesthetic care clinic. Our board-certified dermatologists combine precision technology with expert care to treat a wide range of concerns, from pigmentation and acne scars to hair removal and skin rejuvenation.',
+        'lead'      => 'Discover radiant, healthy skin with advanced laser treatments at Skinstitute, Bhubaneswar’s trusted dermatology and aesthetic care clinic.',
         'blocks' => [
-            ['type' => 'cards', 'title' => 'Laser', 'em' => 'treatments we offer.', 'items' => [
+            ['type' => 'cards', 'title' => 'Laser', 'em' => 'treatments we offer.', 'intro' => 'Our board-certified dermatologists combine precision technology with expert care to treat a wide range of concerns, from pigmentation and acne scars to hair removal and skin rejuvenation.', 'items' => [
                 ['Laser Tattoo Removal', 'our-services/lasers/laser-tattoo-removal', 'Laser Tattoo Removal is a popular and effective method for removing unwanted tattoos.', 'laser-tattoo.jpg'],
                 ['Laser Hair Removal', 'our-services/lasers/hair-removal', 'A common cosmetic surgery called laser hair reduction, sometime referred to as laser hair removal.', 'laser-hair.jpg'],
                 ['Laser Toning', 'our-services/lasers/laser-toning', 'A non-invasive cosmetic produce called laser toning, sometime referred to as laser skin toning or laser facial toning.', 'about-glow.jpg'],
@@ -306,10 +306,11 @@ $service_categories = [
         'title'     => 'Trichology treatment',
         'title_em'  => 'in Bhubaneswar.',
         'pill'      => 'hair-scalp-exam.jpg',
-        'lead'      => 'If you are experiencing hair fall, dandruff, thinning, or scalp-related issues, our Trichology Treatment in Bhubaneswar offers advanced and medically approved solutions. At The Skinstitute, our dermatologists use evidence-based trichology techniques to diagnose the root cause of your hair concerns and create a personalised treatment plan for long-lasting results.',
+        'lead'      => 'If you are experiencing hair fall, dandruff, thinning, or scalp-related issues, our Trichology Treatment in Bhubaneswar offers advanced and medically approved solutions.',
         'blocks' => [
             ['type' => 'text', 'eyebrow' => 'Trichology', 'title' => 'What Is Trichology?', 'image' => 'home/offer-trichology.webp', 'image_alt' => 'Trichology treatment in Bhubaneswar at The Skinstitute',
                 'paras' => [
+                    'At The Skinstitute, our dermatologists use evidence-based trichology techniques to diagnose the root cause of your hair concerns and create a personalised treatment plan for long-lasting results.',
                     'Trichology is the field of dermatology that deals with hair and scalp problems. It helps identify underlying causes such as hormonal imbalance, nutritional deficiencies, stress, genetics, infections, and lifestyle triggers.',
                     'With proper trichology care, you can prevent severe hair fall, revive weak follicles, and restore healthy hair growth. Our dermatologists specialize in <a href="/our-services/dermatologist-bhubaneswar">clinical dermatology</a> to provide comprehensive scalp assessments using <a href="/our-services/dermatologist-bhubaneswar/dermoscopy">advanced diagnostic tools like dermoscopy</a>.',
                 ],
