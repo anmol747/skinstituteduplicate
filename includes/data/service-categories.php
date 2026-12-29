@@ -92,7 +92,6 @@ $service_categories = [
             ['type' => 'why', 'title' => 'Why choose Skinstitute for aesthetic care?',
                 'paras' => [
                     'At Skinstitute, artistry meets science. Every treatment is planned and performed by board-certified dermatologists using US-FDA-approved products and devices. Whether it’s restoring volume, reducing wrinkles, or refining skin tone, our experts tailor each session to your skin’s unique needs.',
-                    'Your skin deserves the best care. Trust Skinstitute, the leading clinic for aesthetic treatments in Bhubaneswar, for customized solutions that deliver visible and lasting beauty. Contact us to book your appointment and start your transformation today. Explore expert skincare advice on our <a href="/blog">skincare blog</a>.',
                 ],
                 'points_title' => 'What makes our approach unique',
                 'points' => [
@@ -102,6 +101,13 @@ $service_categories = [
                     'Focus on long-term skin health, not just quick fixes',
                 ],
                 'note' => 'Each service is performed under expert guidance in our Bhubaneswar clinic, ensuring safety, comfort, and precision every step of the way.',
+            ],
+            ['type' => 'text', 'band' => true, 'eyebrow' => 'Book a visit', 'title' => 'Book Your Consultation Today',
+                'paras' => [
+                    'Your skin deserves the best care. Trust Skinstitute, the leading clinic for aesthetic treatments in Bhubaneswar, for customized solutions that deliver visible and lasting beauty.',
+                    'Contact us to book your appointment and start your transformation today. Explore expert skincare advice on our <a href="/blog">skincare blog</a>.',
+                ],
+                'button' => 'Book appointment',
             ],
             ['type' => 'faq'],
             ['type' => 'visit', 'title' => 'Visit Our Clinic', 'em' => 'in Bhubaneswar.'],
@@ -277,17 +283,6 @@ $service_categories = [
                 ['CO2 Laser', 'our-services/lasers/co2-laser', 'A CO2 (carbon dioxide) laser is a type of laser commonly used in medical and cosmetic procedures.', 'pill-treat-laser.jpg'],
             ]],
             ['type' => 'reviews', 'title' => 'Real experiences shared by', 'em' => 'our patients in Bhubaneswar.', 'widget' => $sc_trustindex],
-            ['type' => 'results', 'title' => 'Before & After Results', 'text' => 'Real results from patients treated at The Skinstitute.', 'cases' => [
-                ['home/case1-before.webp', 'home/case1-after.webp', 'Lentigines and sun spots', 'Q-switched laser'],
-                ['results/laser-tattoo-before.webp', 'results/laser-tattoo-after.webp', 'Tattoo removal', 'Laser tattoo removal'],
-            ]],
-            ['type' => 'videos', 'items' => [
-                ['Laser Tattoo Removal', 'our-services/lasers/laser-tattoo-removal', 'video/services/laser-tattoo-removal.mp4'],
-                ['Laser Toning', 'our-services/lasers/laser-toning', 'video/services/laser-toning.mp4'],
-                ['Laser Carbon Peel', 'our-services/lasers/laser-carbon-peel', 'video/services/laser-carbon-peel.mp4'],
-                ['Laser Acne Reduction', 'our-services/lasers/laser-acne-reduction', 'video/services/laser-acne-reduction.mp4'],
-                ['CO2 Laser', 'our-services/lasers/co2-laser', 'video/services/co2-laser.mp4'],
-            ]],
             ['type' => 'why', 'title' => 'Why Choose Skinstitute for Laser Treatments?',
                 'paras' => [
                     'At Skinstitute, we understand that every skin type is unique. That’s why we use US-FDA-approved laser systems designed specifically for Indian skin tones. Our laser procedures are safe, effective, and minimally invasive, ensuring maximum results with minimal downtime.',
@@ -301,6 +296,17 @@ $service_categories = [
                     '<strong>Aftercare Guidance:</strong> Gentle care and sunscreen use to maintain lasting results.',
                 ],
             ],
+            ['type' => 'results', 'title' => 'Before & After Results', 'text' => 'Real results from patients treated at The Skinstitute.', 'cases' => [
+                ['home/case1-before.webp', 'home/case1-after.webp', 'Lentigines and sun spots', 'Q-switched laser'],
+                ['results/laser-tattoo-before.webp', 'results/laser-tattoo-after.webp', 'Tattoo removal', 'Laser tattoo removal'],
+            ]],
+            ['type' => 'videos', 'items' => [
+                ['Laser Tattoo Removal', 'our-services/lasers/laser-tattoo-removal', 'video/services/laser-tattoo-removal.mp4'],
+                ['Laser Toning', 'our-services/lasers/laser-toning', 'video/services/laser-toning.mp4'],
+                ['Laser Carbon Peel', 'our-services/lasers/laser-carbon-peel', 'video/services/laser-carbon-peel.mp4'],
+                ['Laser Acne Reduction', 'our-services/lasers/laser-acne-reduction', 'video/services/laser-acne-reduction.mp4'],
+                ['CO2 Laser', 'our-services/lasers/co2-laser', 'video/services/co2-laser.mp4'],
+            ]],
             ['type' => 'text', 'band' => true, 'eyebrow' => 'Book a visit', 'title' => 'Experience the Science of Beautiful Skin',
                 'paras' => [
                     'Whether addressing pigmentation, scars, or hair removal, Skinstitute provides customized laser skin treatments in Bhubaneswar that deliver real, visible results.',
