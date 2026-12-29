@@ -93,7 +93,7 @@ $offer_tabs = [
             ['Aesthetics', 'Elevate your beauty with our curated aesthetic treatments designed to enhance your natural features', ['HydraFacial', 'Botulinum toxin'], 'our-services?cat=aesthetics', 'home/offer-aesthetics.webp'],
             ['Clinical Dermatology', 'Explore the science of skin health with our clinical dermatology services for personalized skincare solutions', ['Acne', 'Psoriasis', 'Vitiligo'], 'our-services?cat=dermatology', 'home/offer-dermatology.webp'],
             ['Dermatosurgery', "Unlock the artistry of dermatosurgery for precise, transformative results in enhancing your skin's appearance and health.", ['Scar revision', 'Mole removal'], 'our-services?cat=dermatosurgery', 'home/offer-dermatosurgery.webp'],
-            ['Venereology', 'Receive comprehensive care for sexually transmitted infections and related conditions through our venereology expertise.', ['Confidential', 'Doctor led'], 'treatments/venereology', 'home/offer-venereology.webp'],
+            ['Venereology', 'Receive comprehensive care for sexually transmitted infections and related conditions through our venereology expertise.', ['Confidential', 'Doctor led'], 'our-services/venereology', 'home/offer-venereology.webp'],
         ],
     ],
     'hair' => [

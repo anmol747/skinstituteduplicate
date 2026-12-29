@@ -14,10 +14,10 @@ if ($path !== '/' && is_file($file)) { return false; } // serve assets as they a
 
 $path = rtrim($path, '/');
 if ($path === '') { require __DIR__ . '/index.php'; return; }
-$moved = ['/about' => '/about-us', '/treatments' => '/our-services', '/contact' => '/contact-us', '/book' => '/book-appointment', '/treatments/hydrafacial' => '/our-services/asthetics/hydrafacial'];
+$moved = ['/about' => '/about-us', '/treatments' => '/our-services', '/contact' => '/contact-us', '/book' => '/book-appointment', '/treatments/hydrafacial' => '/our-services/asthetics/hydrafacial', '/treatments/venereology' => '/our-services/venereology'];
 if (isset($moved[$path])) { header('Location: ' . $moved[$path] . (empty($_SERVER['QUERY_STRING']) ? '' : '?' . $_SERVER['QUERY_STRING']), true, 301); return; }
 if ($path === '/sitemap.xml') { require __DIR__ . '/sitemap.php'; return; }
-if (preg_match('#^/our-services/(asthetics)$#', $path, $m)) { $_GET['cat'] = $m[1]; require __DIR__ . '/service-category.php'; return; }
+if (preg_match('#^/our-services/(asthetics|dermatologist-bhubaneswar|dermatosurgery|lasers|trichology-bhubaneswar|venereology)$#', $path, $m)) { $_GET['cat'] = $m[1]; require __DIR__ . '/service-category.php'; return; }
 if (preg_match('#^/our-services/asthetics/(hydrafacial)$#', $path, $m)) { $_GET['slug'] = $m[1]; require __DIR__ . '/treatment.php'; return; }
 if (preg_match('#^/treatments/([a-z0-9-]+)$#', $path, $m)) { $_GET['slug'] = $m[1]; require __DIR__ . '/treatment.php'; return; }
 if (preg_match('#^/blog/([a-z0-9-]+)$#', $path, $m)) { $_GET['slug'] = $m[1]; require __DIR__ . '/article.php'; return; }

@@ -143,14 +143,20 @@ function find_treatment(string $slug): ?array
  */
 function treatment_path(string $slug): string
 {
-    static $live = ['hydrafacial' => 'our-services/asthetics/hydrafacial'];
+    static $live = ['hydrafacial' => 'our-services/asthetics/hydrafacial', 'venereology' => 'our-services/venereology'];
     return $live[$slug] ?? 'treatments/' . $slug;
 }
 
 /** Category page at its live site address, or null when it is not built yet. */
 function category_page(string $cat): ?array
 {
-    static $pages = ['aesthetics' => ['path' => 'our-services/asthetics', 'name' => 'Aesthetic Treatments']];
+    static $pages = [
+        'aesthetics'     => ['path' => 'our-services/asthetics', 'name' => 'Aesthetic Treatments'],
+        'dermatology'    => ['path' => 'our-services/dermatologist-bhubaneswar', 'name' => 'Dermatology Treatments'],
+        'dermatosurgery' => ['path' => 'our-services/dermatosurgery', 'name' => 'Dermatosurgery Treatments'],
+        'lasers'         => ['path' => 'our-services/lasers', 'name' => 'Laser Skin Treatments'],
+        'trichology'     => ['path' => 'our-services/trichology-bhubaneswar', 'name' => 'Trichology Treatments'],
+    ];
     return $pages[$cat] ?? null;
 }
 
