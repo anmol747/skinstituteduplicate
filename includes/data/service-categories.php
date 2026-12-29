@@ -130,6 +130,7 @@ $service_categories = [
                 ['Biologicals', 'our-services/dermatologist-bhubaneswar/biologicals', 'Usually affecting the face, neck, chest, shoulders, and back, acne is a widespread skin disorder.', 'clinic-consult-room.jpg'],
                 ['Bacterial Skin Infections', null, 'Caused by harmful bacteria, leading to redness, swelling, and small pus-filled bumps. Easily treatable with timely care.', 'treat-complexion.jpg'],
             ]],
+            ['type' => 'reviews', 'title' => 'Real experiences shared by', 'em' => 'our patients in Bhubaneswar.', 'widget' => $sc_trustindex],
             ['type' => 'features', 'eyebrow' => 'Our care', 'title' => 'What Makes Our Dermatology', 'em' => 'Care Different?', 'cols' => 2, 'items' => [
                 ['Doctor-Led Diagnosis & Treatment Plans', 'All treatments are performed by certified dermatologists who conduct thorough evaluations and create customized solutions for your specific condition.'],
                 ['Evidence-Based Medical Approach', 'Every treatment plan is based on medical guidelines and comprehensive skin type assessment, ensuring safe and effective results backed by clinical research.'],
@@ -146,7 +147,6 @@ $service_categories = [
                     'High patient satisfaction, see our <a href="/testimonials">testimonials</a>',
                 ],
             ],
-            ['type' => 'reviews', 'title' => 'Real experiences shared by', 'em' => 'our patients in Bhubaneswar.', 'widget' => $sc_trustindex],
             ['type' => 'results', 'title' => 'Before & After Results', 'cases' => true, 'text' => 'Real results from patients treated at The Skinstitute.'],
             ['type' => 'text', 'band' => true, 'eyebrow' => 'Book a visit', 'title' => 'Book Your Appointment Today', 'subtitle' => 'Get Expert Evaluation for Your Skin Concern',
                 'paras' => [
