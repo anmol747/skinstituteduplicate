@@ -2318,8 +2318,9 @@ a:hover .ab-go .n-round { transform: rotate(45deg); }
 /* Hero: title on the left, the live intro and button on the right. The first screen
    shows only the hero, with the next section's badge at the bottom edge. */
 .page-sc .i-hero { min-height: calc(100svh - var(--sc-peek, 56px)); padding-bottom: 0; }
+.page-sc .i-hero__grid { align-items: flex-start; }
 .page-sc .i-hero__title { flex: 1 1 520px; max-width: 760px; }
-.page-sc .i-hero__right { flex: 0 1 440px; }
+.page-sc .i-hero__right { flex: 0 1 440px; padding-bottom: 0; }
 .page-sc .sc-cards__head .eyebrow, .page-sc .sc-text__side .eyebrow, .page-sc .sc-feat__head .eyebrow { margin-bottom: 28px; }
 @media (min-width: 992px) { .sc-text__body--offset { padding-top: 62px; } }
 .page-sc .section { padding-block: clamp(48px, 5vw, 88px); }
