@@ -1,0 +1,179 @@
+/* EntityMap and AI Instructions pages: the live pages' own styles, kept inside .ai-doc
+   so they do not change the site header and footer. */
+.ai-doc {
+  --bg: #FFF7F1;
+  --surface: #FFFFFF;
+  --surface-alt: #F5EFEE;
+  --border: #e0d2cc;
+  --text: #000000;
+  --text-muted: #785546;
+  --primary: #663130;
+  --secondary: #D25239;
+  --accent: #8A014B;
+  --accent-berry: #9B2464;
+  --golden: #FCC802;
+  --brown: #785546;
+  --gray: #707070;
+  --radius: 5px;
+  font-family: 'Montserrat', sans-serif;
+  color: var(--text);
+  font-weight: 400;
+  font-size: 16px;
+  font-variation-settings: normal;
+  overflow-wrap: anywhere;
+}
+.ai-doc, .ai-doc * { box-sizing: border-box; }
+.ai-doc :where(h1, h2, h3, h4, p, ul, li, blockquote) { margin: 0; padding: 0; }
+.ai-doc :where(h1, h2, h3, h4) { font-family: 'Montserrat', sans-serif; letter-spacing: normal; }
+.ai-doc-sec { padding: 8px 0 clamp(56px, 7vw, 96px); }
+
+/* ---------- AI Instructions ---------- */
+.ai-doc--ai { line-height: 1.8; }
+.ai-doc--ai a { color: var(--secondary); text-decoration: none; font-weight: 500; }
+.ai-doc--ai a:hover { text-decoration: underline; }
+.ai-doc--ai .tag { font-size: 0.75rem; color: var(--text-muted); letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 0.5rem; }
+.ai-doc--ai h1 { font-size: 2rem; font-weight: 700; color: var(--primary); margin-bottom: 1.5rem; line-height: 1.3; }
+.ai-doc--ai h2 { font-size: 1rem; font-weight: 700; color: var(--text-muted); margin-top: 2.5rem; margin-bottom: 1rem; line-height: 1.8; }
+.ai-doc--ai p { margin-bottom: 1rem; }
+.ai-doc--ai .info-line { margin-bottom: 0.4rem; }
+.ai-doc--ai .info-line strong { color: var(--primary); font-weight: 600; }
+.ai-doc--ai ul { margin-left: 1.25rem; margin-bottom: 1rem; list-style: disc; }
+.ai-doc--ai li { margin-bottom: 0.4rem; }
+.ai-doc--ai .methodology { margin-bottom: 1rem; }
+.ai-doc--ai .methodology strong { color: var(--primary); }
+.ai-doc--ai .instruction-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--primary);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  margin-top: 1rem;
+  margin-bottom: 1.5rem;
+}
+.ai-doc--ai .instruction-box ul { margin-left: 1.25rem; }
+.ai-doc--ai .cta-section {
+  background: var(--surface-alt);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  margin-top: 2rem;
+  text-align: center;
+}
+.ai-doc--ai .cta-section a {
+  display: inline-block;
+  background: var(--primary);
+  color: #fff;
+  padding: 10px 28px;
+  border-radius: var(--radius);
+  font-weight: 600;
+  font-size: 0.9rem;
+  margin: 0.5rem;
+  text-decoration: none;
+}
+.ai-doc--ai .cta-section a:hover { background: var(--secondary); }
+.ai-doc--ai .footer-note {
+  margin-top: 2rem;
+  padding-top: 1rem;
+  border-top: 2px solid var(--primary);
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+/* ---------- EntityMap ---------- */
+.ai-doc--em { line-height: 2; }
+.ai-doc--em a { color: var(--accent); text-decoration: none; }
+.ai-doc--em a:hover { text-decoration: underline; color: var(--secondary); }
+.ai-doc--em .header { margin-bottom: 2rem; border-bottom: 3px solid var(--primary); padding-bottom: 1.5rem; }
+.ai-doc--em .badge {
+  display: inline-block;
+  background: var(--primary);
+  color: #ffffff;
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 3px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 0.5rem;
+  line-height: 2;
+}
+.ai-doc--em .header h1 { font-size: 1.6rem; font-weight: 700; margin-bottom: 0.5rem; color: var(--primary); line-height: 2; }
+.ai-doc--em .header-meta { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.75rem; }
+.ai-doc--em .header-meta span { margin-right: 1rem; }
+.ai-doc--em .header-meta strong { color: var(--primary); }
+.ai-doc--em .header-intro { font-size: 0.9rem; color: var(--text-muted); margin-bottom: 1rem; line-height: 1.7; }
+.ai-doc--em .header-links { font-size: 0.85rem; }
+.ai-doc--em .header-links a { margin-right: 1.5rem; color: var(--secondary); font-weight: 600; }
+/* Evidence tier legend */
+.ai-doc--em .legend { margin-bottom: 2rem; padding: 1rem; background: var(--surface-alt); border: 1px solid var(--border); border-radius: var(--radius); }
+.ai-doc--em .legend h3 { font-size: 0.85rem; color: var(--primary); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.5rem; font-weight: 700; line-height: 2; }
+.ai-doc--em .legend-item { font-size: 0.8rem; color: var(--text-muted); margin-bottom: 0.25rem; }
+.ai-doc--em .legend-item strong { color: var(--text); }
+/* Entity cards */
+.ai-doc--em .entity {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--primary);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  margin-bottom: 1.25rem;
+  box-shadow: 0 2px 8px rgba(102,49,48,0.06);
+  scroll-margin-top: calc(var(--header-h, 80px) + 20px);
+}
+.ai-doc--em .entity-type {
+  display: inline-block;
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 2px 8px;
+  border-radius: 3px;
+  margin-bottom: 0.5rem;
+  line-height: 2;
+}
+.ai-doc--em .type-organization { background: rgba(102,49,48,0.1); color: var(--primary); }
+.ai-doc--em .type-person { background: rgba(155,36,100,0.1); color: var(--accent-berry); }
+.ai-doc--em .type-service { background: rgba(210,82,57,0.1); color: var(--secondary); }
+.ai-doc--em .type-concept { background: rgba(252,200,2,0.15); color: #9a7600; }
+.ai-doc--em .type-place { background: rgba(120,85,70,0.1); color: var(--brown); }
+.ai-doc--em .type-platform { background: rgba(112,112,112,0.1); color: var(--gray); }
+.ai-doc--em .type-methodology { background: rgba(252,200,2,0.15); color: #9a7600; }
+.ai-doc--em .type-medicalspecialty { background: rgba(138,1,75,0.1); color: var(--accent); }
+.ai-doc--em .type-equipment { background: rgba(120,85,70,0.1); color: var(--brown); }
+.ai-doc--em .type-condition { background: rgba(138,1,75,0.1); color: var(--accent); }
+.ai-doc--em .entity h3 { font-size: 1.15rem; font-weight: 700; color: var(--primary); margin-bottom: 0.25rem; line-height: 2; }
+.ai-doc--em .entity .alias { font-size: 0.8rem; color: var(--text-muted); margin-bottom: 0.5rem; }
+.ai-doc--em .entity .desc { font-size: 0.9rem; color: var(--text); margin-bottom: 0.75rem; line-height: 1.7; }
+.ai-doc--em .entity .wikidata { font-size: 0.8rem; margin-bottom: 0.75rem; }
+.ai-doc--em .entity .wikidata a { color: var(--secondary); }
+/* Relations */
+.ai-doc--em .relations { margin-bottom: 0.75rem; }
+.ai-doc--em .relations h4 { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--primary); margin-bottom: 0.4rem; font-weight: 700; line-height: 2; }
+.ai-doc--em .relations ul { list-style: none; padding: 0; }
+.ai-doc--em .relations li { font-size: 0.85rem; margin-bottom: 0.2rem; padding-left: 0.5rem; }
+.ai-doc--em .rel { font-weight: 700; font-size: 0.75rem; color: var(--secondary); margin-right: 0.4rem; font-family: 'SFMono-Regular', Consolas, 'Montserrat', monospace; }
+.ai-doc--em .declared { font-size: 0.7rem; color: var(--text-muted); font-style: italic; }
+/* Evidence */
+.ai-doc--em .evidence { border-top: 1px solid var(--border); padding-top: 0.75rem; }
+.ai-doc--em .evidence h4 { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--primary); margin-bottom: 0.5rem; font-weight: 700; line-height: 2; }
+.ai-doc--em .evidence-item { margin-bottom: 0.75rem; }
+.ai-doc--em .evidence-item blockquote {
+  font-size: 0.85rem;
+  color: var(--text);
+  border-left: 3px solid var(--secondary);
+  padding-left: 0.75rem;
+  margin-bottom: 0.3rem;
+  font-style: italic;
+}
+.ai-doc--em .evidence-item .source { font-size: 0.75rem; color: var(--text-muted); }
+.ai-doc--em .evidence-item .source a { color: var(--secondary); }
+/* Footer of the index */
+.ai-doc--em .footer { margin-top: 2rem; padding-top: 1rem; border-top: 3px solid var(--primary); font-size: 0.8rem; color: var(--text-muted); }
+.ai-doc--em .footer a { margin-right: 1.5rem; color: var(--secondary); font-weight: 600; }
+
+/* Phones */
+@media (max-width: 600px) {
+  .ai-doc--ai h1 { font-size: 1.6rem; }
+  .ai-doc--em .header h1 { font-size: 1.35rem; line-height: 1.5; }
+  .ai-doc--em .entity, .ai-doc--ai .instruction-box, .ai-doc--ai .cta-section { padding: 1rem; }
+  .ai-doc--em .header-meta span { display: inline-block; }
+}
