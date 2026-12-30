@@ -18,7 +18,14 @@ return [
     'steps' => [],
     'good_for' => ['Yellowish Eyelid Patches', 'Growing Deposits', 'Cosmetic Concerns'],
     'not_for' => [],
-    'faqs' => [],
+    'faq_title' => ['Frequently Asked', 'Questions (FAQ)'],
+    'faqs' => [
+        ['What is xanthelasma?', 'Xanthelasma are yellowish, flat deposits of cholesterol that form on or near the eyelids.'],
+        ['Is xanthelasma harmful?', 'Xanthelasma is usually harmless.'],
+        ['Why do people get xanthelasma removed?', 'Many patients choose removal for cosmetic reasons or because the deposits keep growing.'],
+        ['How is the removal method chosen?', 'The dermatologist assesses each case for size, depth and any underlying lipid concerns before recommending a removal method.'],
+        ['Where can I get xanthelasma removed in Bhubaneswar?', 'Xanthelasma removal is done at The Skinstitute in Nayapalli, Bhubaneswar, by Dr Kumar Abhishek, MD dermatologist, after a consultation and assessment.'],
+    ],
     'sections' => [
         [
             'type' => 'cards',
@@ -27,7 +34,7 @@ return [
             'h2' => 'Procedure:',
             'items' => [
                 ['Dermabrasion:', 'Using a revolving brush or an instrument with a diamond tip, the top layer of skin is removed during this procedure. Dermabrasion lessens the visibility of acne scars by leveling out the surface of the skin. This process can significantly improve the texture and tone of the skin, and it is especially useful for shallow scars.'],
-                ['Microneedling:', 'Microneedling, also known as collagen induction therapy, uses fine needles to create controlled micro-injuries in the skin. This encourages the body\'s natural healing process, which results in the synthesis of fresh elastin and collagen fibers. Microneedling can gradually enhance the texture of the skin and lessen the visibility of acne scars. It is a minimally invasive therapy that works well for a variety of skin types and has minimum recovery time.'],
+                ['Microneedling:', '<a href="/our-services/asthetics/micro-needling">Microneedling</a>, also known as collagen induction therapy, uses fine needles to create controlled micro-injuries in the skin. This encourages the body\'s natural healing process, which results in the synthesis of fresh elastin and collagen fibers. Microneedling can gradually enhance the texture of the skin and lessen the visibility of acne scars. It is a minimally invasive therapy that works well for a variety of skin types and has minimum recovery time.'],
                 ['Subcision:', 'A surgical method for treating connected or depressed acne scars is subcision. During the process, the fibrous bands that pull the skin downward and cause depression are broken up by inserting a needle or blade beneath the scar tissue. Subcision reduces the visibility of the scars by releasing these bands, which causes the skin to smooth out and raise. This process works very well for boxcar or rolling scars.'],
                 ['Punch Excision:', 'Punch excision may be advised for thin and deep ice-pick scars. The scar tissue is removed during this surgery with a little circular tool, and the surrounding skin is then sutured together. The end effect is less indentation and a smoother skin surface. Punch excision is a precise surgical method appropriate for scars that are isolated.'],
             ],
@@ -58,7 +65,7 @@ return [
             'image_alt' => 'Before and after xanthelasma removal on the upper eyelid at Skinstitute',
             'h4' => 'Conclusion',
             'paras' => [
-                'People who are coping with the psychological and physical ramifications of severe acne scarring may find that acne scar procedures are helpful. Whether by punch excision, dermabrasion, microneedling, laser resurfacing, or subcision, these treatments offer noticeable advantages like better skin texture, boosted self-esteem, and long-lasting effects. A skilled <a href="/our-services/dermatologist-bhubaneswar">dermatologist\'s advice</a> might be helpful in deciding which surgical procedure is best for you depending on your needs and preferences.',
+                'People who are coping with the psychological and physical ramifications of severe acne scarring may find that <a href="/our-services/dermatosurgery/acne-scar-surgery">acne scar procedures</a> are helpful. Whether by punch excision, dermabrasion, microneedling, laser resurfacing, or subcision, these treatments offer noticeable advantages like better skin texture, boosted self-esteem, and long-lasting effects. A skilled <a href="/our-services/dermatologist-bhubaneswar">dermatologist\'s advice</a> might be helpful in deciding which surgical procedure is best for you depending on your needs and preferences.',
             ],
         ],
         [

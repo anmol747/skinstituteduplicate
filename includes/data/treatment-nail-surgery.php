@@ -17,7 +17,15 @@ return [
     'steps' => [],
     'good_for' => ['Ingrown Toenails', 'Nail Infections', 'Suspicious Nail Lesions'],
     'not_for' => [],
-    'faqs' => [],
+    'faq_title' => ['Frequently Asked', 'Questions (FAQ)'],
+    'faqs' => [
+        ['What is nail surgery?', 'Nail surgery covers a range of procedures used to treat diseases and abnormalities of the nails, such as ingrown toenails and nail tumors, to ease discomfort and improve nail health.'],
+        ['When is surgery needed for an ingrown toenail?', 'Surgery may be needed when an ingrown toenail is severe or keeps coming back and does not improve with simple care like soaking and trimming the nail, or when granulation tissue or an abscess forms.'],
+        ['What is nail avulsion?', 'Nail avulsion is the complete or partial removal of the nail plate. It is used for nail injuries, fungal infections and chronic paronychia, and it can help topical antifungal medicines work better.'],
+        ['Why would I need a nail biopsy?', 'A nail biopsy checks suspicious nail lesions, dark streaks or long-standing nail changes that may point to an underlying problem such as melanoma or a fungal infection. The tissue is examined in a lab to guide treatment.'],
+        ['Does nail surgery relieve pain?', 'Yes. By treating the cause of the pain and swelling, such as an ingrown toenail or chronic paronychia, nail surgery can greatly reduce discomfort and improve mobility.'],
+        ['Can nail surgery improve how my nails look?', 'Yes. For nail deformities, dystrophies or tumors, procedures such as nail avulsion followed by nail bed repair can restore the natural look of the nail.'],
+    ],
     'sections' => [
         [
             'type' => 'cards',
@@ -66,7 +74,7 @@ return [
                     'Procedures such as nail avulsion followed by nail bed repair or reconstruction can restore the natural appearance of the nail and improve overall aesthetics.',
                 ]],
                 ['Diagnostic Clarity:', '', [
-                    'A nail biopsy yields important diagnostic data that enables the proper diagnosis and treatment of cancers, suspicious lesions, and nail diseases.',
+                    'A nail biopsy yields important diagnostic data that enables the proper diagnosis and treatment of cancers, <a href="/our-services/dermatologist-bhubaneswar/dermoscopy">suspicious lesions</a>, and nail diseases.',
                     'When biopsying nail tissue, histopathological analysis of the sample helps inform treatment choices and guarantees prompt action when required.',
                 ]],
             ],
@@ -78,7 +86,7 @@ return [
             'image_alt' => 'Before and after: excellent results in a finger wart near the nail at Skinstitute',
             'h4' => 'Conclusion:',
             'paras' => [
-                'Nail surgery plays a crucial role in the management of various nail disorders and conditions, offering relief from pain, resolution of infections, and cosmetic improvement. From addressing ingrown toenails and performing nail avulsion to conducting diagnostic biopsies, surgical interventions provide effective solutions to improve the health and appearance of the nails. With careful consideration of indications and patient-specific factors, nail surgery can achieve favorable outcomes and enhance the overall well-being of individuals affected by nail-related issues.',
+                'Nail surgery plays a crucial role in the management of various nail disorders and conditions, offering relief from pain, resolution of infections, and cosmetic improvement. From addressing ingrown toenails and performing nail avulsion to conducting diagnostic biopsies, <a href="/our-services/dermatosurgery">surgical interventions</a> provide effective solutions to improve the health and appearance of the nails. With careful consideration of indications and patient-specific factors, nail surgery can achieve favorable outcomes and enhance the overall well-being of individuals affected by nail-related issues.',
             ],
         ],
         [

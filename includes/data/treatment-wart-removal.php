@@ -17,7 +17,16 @@ return [
     'steps' => [],
     'good_for' => ['Persistent Warts', 'Recurring Warts', 'Numerous Warts'],
     'not_for' => [],
-    'faqs' => [],
+    'faq_title' => ['Frequently Asked', 'Questions (FAQ)'],
+    'faqs' => [
+        ['What causes warts?', 'Warts are skin growths caused by human papillomavirus (HPV) infection. They can appear in many shapes and sizes.'],
+        ['Are warts harmful?', 'Warts are mostly harmless, but they can be uncomfortable and unattractive, which is why many people choose to have them treated.'],
+        ['What treatment options are there for warts?', 'Options include cryotherapy, surgical removal (curettage, excision or electrosurgery), laser therapy and immunotherapy. The choice depends on the wart\'s size and location, your preference and how it responded to earlier treatment.'],
+        ['How does cryotherapy work on warts?', 'Liquid nitrogen freezes and destroys the wart tissue, so the wart blisters and falls off. It is usually done in a few sessions spaced a few weeks apart and may cause brief discomfort or blistering.'],
+        ['When is surgical removal needed?', 'Surgical removal is used for larger, persistent or recurring warts that do not respond to topical medicines or cryotherapy. It is done in the clinic under local anesthesia.'],
+        ['How many laser sessions will I need?', 'Complete removal may need several laser sessions. Some discomfort or temporary skin changes can happen after treatment.'],
+        ['What if I have many warts or they keep coming back?', 'Immunotherapy, which boosts the body\'s own immune response against the wart, may be an option for numerous, widespread or treatment-resistant warts.'],
+    ],
     'sections' => [
         [
             'type' => 'cards',

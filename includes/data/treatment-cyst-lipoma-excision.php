@@ -11,13 +11,21 @@ return [
     'seo_title' => 'Cyst & Lipoma Excision: Causes, Procedures, and Care',
     'seo_desc' => 'Discover the causes, symptoms, and surgical procedures for cyst and lipoma excision. Learn about recovery and aftercare to ensure optimal healing.',
     'short' => 'Excision of cysts and lipomas is a frequent surgical treatment used to remove benign growths or lumps under the skin.',
-    'lead' => 'Excision of cysts and lipomas is a frequent surgical treatment used to remove benign growths or lumps under the skin. Cysts and lipomas can both result in pain, aesthetic issues, or functional impairment that requires surgery to correct. This is a brief synopsis of the steps involved in these procedures and the anticipated outcomes:',
+    'lead' => 'Excision of cysts and lipomas is a frequent <a href="/our-services/dermatosurgery">surgical treatment</a> used to remove benign growths or lumps under the skin. Cysts and lipomas can both result in pain, aesthetic issues, or functional impairment that requires surgery to correct. This is a brief synopsis of the steps involved in these procedures and the anticipated outcomes:',
     'facts' => ['Removes' => 'Benign lumps under the skin', 'Scarring' => 'Minimal', 'Result' => 'Long-term relief'],
     'overview' => [],
     'steps' => [],
     'good_for' => ['Symptom Relief', 'Cosmetic Improvement', 'Prevention of Recurrence'],
     'not_for' => [],
-    'faqs' => [],
+    'faq_title' => ['Frequently Asked', 'Questions (FAQ)'],
+    'faqs' => [
+        ['What is cyst and lipoma excision?', 'It is a common surgical treatment to remove benign growths or lumps under the skin that cause pain, cosmetic concern or problems with movement.'],
+        ['How is the procedure done?', 'A small incision is made over the lump, the cyst or lipoma is removed along with its surrounding capsule, the wound is closed with sutures or surgical glue, and a sterile dressing is applied.'],
+        ['Will the removal leave a scar?', 'The incision is placed to keep scarring low. With careful surgical technique and good wound care, the scar usually fades over time.'],
+        ['Can a cyst or lipoma come back after removal?', 'Removing the whole cyst or lipoma together with its surrounding capsule lowers the chance of it coming back and gives long-term relief.'],
+        ['How should I care for the wound?', 'Keep the area clean and dry and follow the dressing instructions given to you during the healing phase. In some cases a small drain is placed to stop fluid from building up.'],
+        ['What results can I expect?', 'Most patients get relief from the pain or discomfort caused by the lump and a smoother skin surface, with minimal scarring and a low risk of complications.'],
+    ],
     'sections' => [
         [
             'type' => 'steps',
@@ -45,7 +53,7 @@ return [
             'items' => [
                 ['Symptom Relief', 'Cyst and lipoma excision usually provides instant relief from growth-related symptoms like pain, soreness, or discomfort.'],
                 ['Cosmetic Improvement', 'Excision can result in a smoother, more aesthetically attractive skin appearance by removing the unsightly or palpable bulge.'],
-                ['Minimal Scarring', 'The scar left behind after removing a cyst or lipoma usually disappears with time with careful surgical technique and wound care.'],
+                ['Minimal Scarring', 'The <a href="/our-services/dermatosurgery/scar-revision">scar</a> left behind after removing a cyst or lipoma usually disappears with time with careful surgical technique and wound care.'],
                 ['Prevention of Recurrence', 'Surgically removing the entire cyst or lipoma together with the surrounding capsule lowers the risk of recurrence and gives the patient long-term relief.'],
             ],
         ],
@@ -54,7 +62,7 @@ return [
             'eyebrow' => 'In summary',
             'h2' => 'Conclusion:',
             'paras' => [
-                'Cyst and lipoma excision are effective and straightforward surgical procedures aimed at removing benign growths or lumps beneath the skin\'s surface. By carefully excising the lesion and surrounding tissue, surgeons can provide patients with symptom relief, cosmetic improvement, and long-term resolution. With minimal scarring and low risk of complications, cyst and lipoma excision offer favorable outcomes and enhanced quality of life for individuals affected by these common skin conditions.',
+                'Cyst and lipoma excision are effective and straightforward surgical procedures aimed at removing benign growths or lumps beneath the skin\'s surface. By carefully excising the lesion and surrounding tissue, surgeons can provide patients with symptom relief, cosmetic improvement, and long-term resolution. With minimal scarring and low risk of complications, cyst and lipoma excision offer favorable outcomes and enhanced quality of life for individuals affected by these common <a href="/our-services/dermatologist-bhubaneswar">skin conditions</a>.',
             ],
         ],
         [

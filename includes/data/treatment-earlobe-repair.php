@@ -41,7 +41,7 @@ return [
             'items' => [
                 ['', 'Conducted by skilled aesthetic surgeons and board-certified dermatologists'],
                 ['', 'A brief outpatient process that takes 20 to 30 minutes'],
-                ['', 'Cosmetic-grade suturing techniques minimize scarring'],
+                ['', 'Cosmetic-grade suturing techniques <a href="/our-services/dermatosurgery/scar-revision">minimize scarring</a>'],
                 ['', 'Customized consultation and design of ear shapes'],
                 ['', 'After healing, the option to get another piercing'],
                 ['', 'A modern, clean, and safe clinical setting'],
@@ -95,7 +95,7 @@ return [
             'eyebrow' => 'Benefits',
             'h2' => 'Benefits of Earlobe Repair:',
             'paras' => [
-                'Earlobe restoration is a popular cosmetic surgery used to address earlobe damage or abnormalities. Earlobe problems can impact a person\'s look and self-esteem, regardless of the cause: trauma, straining from heavy earrings, or congenital anomalies. This process provides an easy way to bring the earlobes back to their original shape and contour.',
+                'Earlobe restoration is a popular <a href="/our-services/dermatosurgery">cosmetic surgery</a> used to address earlobe damage or abnormalities. Earlobe problems can impact a person\'s look and self-esteem, regardless of the cause: trauma, straining from heavy earrings, or congenital anomalies. This process provides an easy way to bring the earlobes back to their original shape and contour.',
             ],
             'items' => [
                 ['Enhanced Aesthetics', 'By bringing back the symmetry and proportion of the face, earlobe restoration can greatly enhance the earlobes\' visual appeal.'],

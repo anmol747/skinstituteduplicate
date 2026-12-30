@@ -17,7 +17,15 @@ return [
     'steps' => [],
     'good_for' => ['Improved Skin Texture', 'Enhanced Self-Confidence', 'Long-lasting Results'],
     'not_for' => [],
-    'faqs' => [],
+    'faq_title' => ['Frequently Asked', 'Questions (FAQ)'],
+    'faqs' => [
+        ['What is scar revision?', 'Scar revision is a group of dermatological procedures that reduce the appearance of scars left by injuries, surgeries or skin conditions like acne.'],
+        ['How is the right treatment chosen?', 'It starts with a clinical assessment of the scar\'s type, depth and surrounding skin. A treatment plan is then recommended based on what the assessment shows.'],
+        ['Which procedures are used for scar revision?', 'Common procedures include dermabrasion, microneedling, subcision and punch excision, used alone or together depending on the scar.'],
+        ['Which procedure suits which type of scar?', 'Dermabrasion suits shallow scars, subcision works well for rolling or boxcar scars, punch excision suits thin and deep ice-pick scars, and microneedling gradually improves overall skin texture.'],
+        ['How many sessions will I need?', 'Several sessions may be needed for the best result. Once achieved, the improvement usually lasts a long time.'],
+        ['Is there much downtime?', 'Microneedling is minimally invasive with little recovery time. Downtime for other procedures depends on the method chosen, and the dermatologist will explain it during your assessment.'],
+    ],
     'sections' => [
         [
             'type' => 'cards',
@@ -27,7 +35,7 @@ return [
             'items' => [
                 ['Dermabrasion:', 'Using a revolving brush or an instrument with a diamond tip, the top layer of skin is removed during this procedure. Dermabrasion lessens the visibility of acne scars by leveling out the surface of the skin. This process can significantly improve the texture and tone of the skin, and it is especially useful for shallow scars.'],
                 ['Microneedling:', '<a href="/our-services/asthetics/micro-needling">Microneedling</a>, also known as collagen induction therapy, uses fine needles to create controlled micro-injuries in the skin. This encourages the body\'s natural healing process, which results in the synthesis of fresh elastin and collagen fibers. Microneedling can gradually enhance the texture of the skin and lessen the visibility of acne scars. It is a minimally invasive therapy that works well for a variety of skin types and has minimum recovery time.'],
-                ['Subcision:', 'A surgical method for treating connected or depressed acne scars is subcision. During the process, the fibrous bands that pull the skin downward and cause depression are broken up by inserting a needle or blade beneath the scar tissue. Subcision reduces the visibility of the scars by releasing these bands, which causes the skin to smooth out and raise. This process works very well for boxcar or rolling scars.'],
+                ['Subcision:', 'A surgical method for treating connected or depressed acne scars is subcision. During the process, the fibrous bands that pull the skin downward and cause depression are broken up by inserting a needle or blade beneath the scar tissue. Subcision reduces the visibility of the scars by releasing these bands, which causes the skin to smooth out and raise. This process works very well for <a href="/acne-scar-surgery-treatment-bhubaneswar-scar-type-options">boxcar or rolling scars</a>.'],
                 ['Punch Excision:', 'Punch excision may be advised for thin and deep ice-pick scars. The scar tissue is removed during this surgery with a little circular tool, and the surrounding skin is then sutured together. The end effect is less indentation and a smoother skin surface. Punch excision is a precise surgical method appropriate for scars that are isolated.'],
             ],
         ],
