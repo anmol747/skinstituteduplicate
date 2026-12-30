@@ -112,13 +112,13 @@ $treatments = [
     // ---------- Lasers ----------
     require __DIR__ . '/treatment-laser-hair-removal.php', // full live-page content
     require __DIR__ . '/treatment-laser-toning.php', // full live-page content
-    ['slug' => 'laser-tattoo-removal', 'name' => 'Laser tattoo removal', 'cat' => 'lasers', 'short' => 'Laser sessions that break tattoo ink into tiny particles the body slowly clears.'],
+    require __DIR__ . '/treatment-laser-tattoo-removal.php', // full live-page content
     ['slug' => 'laser-carbon-peel', 'name' => 'Laser carbon peel', 'cat' => 'lasers', 'short' => 'A carbon mask and laser that deep-clean pores and leave the skin brighter.'],
     require __DIR__ . '/treatment-laser-birthmark-removal.php', // full live-page content
     ['slug' => 'laser-beard-shaping', 'name' => 'Laser beard shaping', 'cat' => 'lasers', 'short' => 'Clean, defined beard lines on the cheeks and neck with laser hair reduction.'],
     require __DIR__ . '/treatment-laser-acne-reduction.php', // full live-page content
     require __DIR__ . '/treatment-freckles-lentigines-removal.php', // full live-page content
-    ['slug' => 'co2-laser', 'name' => 'CO2 laser', 'cat' => 'lasers', 'short' => 'Fractional CO2 resurfacing for acne scars, deep texture and skin growths.'],
+    require __DIR__ . '/treatment-co2-laser.php', // full live-page content
 
     // ---------- Trichology ----------
     [
@@ -181,7 +181,6 @@ $image_map = [
     'venereology'                => 'clinic-consult-room.jpg',
     'hydrafacial'                => 'aes-hydrafacial.jpg',
     'microneedling'              => 'aes-microneedling.jpg',
-    'laser-tattoo-removal'       => 'laser-tattoo.jpg',
     'laser-carbon-peel'          => 'laser-carbon-peel.jpg',
     'prp-hair-treatment'         => 'hair-scalp-exam.jpg',
     'androgenetic-alopecia'      => 'hair-men.jpg',

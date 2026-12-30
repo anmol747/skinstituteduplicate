@@ -173,6 +173,8 @@ function treatment_path(string $slug): string
         'exosome-mesotherapy'     => 'our-services/lasers/exosome-mesotherapy',
         'laser-toning'            => 'our-services/lasers/laser-toning',
         'laser-hair-removal'      => 'our-services/lasers/hair-removal',
+        'co2-laser'               => 'our-services/lasers/co2-laser',
+        'laser-tattoo-removal'    => 'our-services/lasers/laser-tattoo-removal',
         'venereology'             => 'our-services/venereology',
     ];
     return $live[$slug] ?? 'treatments/' . $slug;
