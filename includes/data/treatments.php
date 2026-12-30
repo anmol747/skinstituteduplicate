@@ -98,31 +98,9 @@ $treatments = [
     require __DIR__ . '/treatment-co2-laser.php', // full live-page content
 
     // ---------- Trichology ----------
-    [
-        'slug' => 'prp-hair-treatment', 'name' => 'PRP for hair', 'cat' => 'trichology', 'featured' => true,
-        'image' => 'treat-profile.jpg',
-        'short' => 'Platelet rich plasma from your own blood, used to support thinning hair.',
-        'lead'  => 'PRP for hair uses a concentrate of platelets from your own blood, injected into the scalp. It is often part of a plan for pattern hair loss and thinning.',
-        'facts' => ['Session' => '45 to 60 minutes', 'Course' => 'Usually 3 to 4 monthly sessions', 'Downtime' => 'Mild scalp soreness for a day'],
-        'overview' => [
-            'A small amount of blood is taken and spun to separate the platelet-rich plasma. This is injected into thinning areas of the scalp to support the hair follicles.',
-            'PRP works best as part of a complete plan that may also include medicines and nutrition advice. Results build slowly over several months.',
-        ],
-        'steps' => [
-            ['Scalp check', 'The cause and pattern of hair loss is checked, with blood tests if needed.'],
-            ['Prepare PRP', 'A small blood sample is processed to collect the platelet-rich plasma.'],
-            ['Scalp injections', 'PRP is injected into the thinning areas, with numbing for comfort.'],
-            ['Track progress', 'Photos at each visit show how your hair is responding.'],
-        ],
-        'good_for' => ['Male and female pattern hair loss', 'Early thinning at the crown or parting', 'Support alongside hair medicines'],
-        'not_for'  => ['Complete baldness in an area', 'Some blood disorders', 'Active scalp infection'],
-        'faqs' => [
-            ['When will I see results?', 'Most people start seeing less hair fall and some improvement after 3 to 4 months.'],
-            ['Is PRP painful?', 'The scalp is numbed first, so most people feel only mild discomfort.'],
-            ['Do I still need medicines?', 'Often, yes. PRP usually works best together with the medicines your dermatologist prescribes.'],
-        ],
-    ],
-    ['slug' => 'androgenetic-alopecia', 'name' => 'Androgenetic alopecia', 'cat' => 'trichology', 'short' => 'Treatment for male and female pattern hair loss, planned around the cause.'],
+    require __DIR__ . '/treatment-prp-hair-treatment.php', // full live-page content
+    require __DIR__ . '/treatment-exosomes.php', // full live-page content
+    require __DIR__ . '/treatment-androgenetic-alopecia.php', // full live-page content
     require __DIR__ . '/treatment-exosome-mesotherapy.php', // full live-page content
 
     // ---------- Dermatosurgery ----------
@@ -157,8 +135,6 @@ $image_map = [
     'hydrafacial'                => 'aes-hydrafacial.jpg',
     'microneedling'              => 'aes-microneedling.jpg',
     'laser-carbon-peel'          => 'laser-carbon-peel.jpg',
-    'prp-hair-treatment'         => 'hair-scalp-exam.jpg',
-    'androgenetic-alopecia'      => 'hair-men.jpg',
 ];
 $pool_i = [];
 

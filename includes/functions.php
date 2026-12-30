@@ -180,6 +180,9 @@ function treatment_path(string $slug): string
         'biologicals'             => 'our-services/dermatologist-bhubaneswar/biologicals',
         'fungal-infection-treatment' => 'our-services/dermatologist-bhubaneswar/fungal-infection',
         'geriatric-dermatology'   => 'our-services/dermatologist-bhubaneswar/geriatic-dermatology',
+        'prp-hair-treatment'      => 'our-services/trichology-bhubaneswar/platelet-rich-plasma-in-hair',
+        'exosomes'                => 'our-services/trichology-bhubaneswar/exosomes',
+        'androgenetic-alopecia'   => 'our-services/trichology-bhubaneswar/androgenetic-alopecia',
         'venereology'             => 'our-services/venereology',
     ];
     return $live[$slug] ?? 'treatments/' . $slug;
