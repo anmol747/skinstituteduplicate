@@ -9,6 +9,12 @@ if ($live !== '') {
         foreach ($treatments as $x) {
             if (treatment_path($x['slug']) === 'our-services/' . $live) { $t = $x; break; }
         }
+    } elseif (preg_match('#^[a-z0-9-]+$#', $live)) {
+        // Live landing pages right under /our-services/, e.g. our-services/keloid-treatment-bhubaneswar.
+        // They are not listed on the Our Services or category pages.
+        foreach (require __DIR__ . '/includes/data/landing-pages.php' as $x) {
+            if (treatment_path($x['slug']) === 'our-services/' . $live) { $t = $x + ['landing' => true]; break; }
+        }
     }
 } else {
     $slug = preg_replace('/[^a-z0-9-]/', '', strtolower($_GET['slug'] ?? ''));
@@ -28,6 +34,8 @@ $page['title'] = $t['seo_title'] ?? ($t['name'] . ' in Bhubaneswar | The Skinsti
 $page['description'] = $t['seo_desc'] ?? ($t['short'] . ' At The Skinstitute, Nayapalli, Bhubaneswar, with ' . $site['doctor'] . '.');
 $tpath = treatment_path($t['slug']);
 $cp = category_page($t['cat']);
+// Landing pages sit right under Our Services, so their breadcrumb skips the category.
+$crumb_cp = !empty($t['landing']) ? null : $cp;
 $page['path'] = str_starts_with($tpath, 'treatments/') ? $tpath : $tpath . '/';
 $page['image'] = $t['image'];
 $page['header'] = 'dark';
@@ -39,7 +47,7 @@ $page['css'] = [
     asset('css/service-fonts.css'),
 ];
 $page['preload'] = $t['image'];
-$page['schema'][] = [
+if (($t['procedure_schema'] ?? true)) $page['schema'][] = [
     '@context' => 'https://schema.org',
     '@type' => 'MedicalProcedure',
     'name' => $t['name'],
@@ -59,8 +67,8 @@ $page['schema'][] = [
     'itemListElement' => [
         ['@type' => 'ListItem', 'position' => 1, 'name' => 'Home', 'item' => absolute_url()],
         ['@type' => 'ListItem', 'position' => 2, 'name' => 'Our Services', 'item' => absolute_url('our-services/')],
-        ...($cp ? [['@type' => 'ListItem', 'position' => 3, 'name' => $cp['name'], 'item' => absolute_url($cp['path'] . '/')]] : []),
-        ['@type' => 'ListItem', 'position' => $cp ? 4 : 3, 'name' => $t['name'], 'item' => absolute_url($page['path'])],
+        ...($crumb_cp ? [['@type' => 'ListItem', 'position' => 3, 'name' => $crumb_cp['name'], 'item' => absolute_url($crumb_cp['path'] . '/')]] : []),
+        ['@type' => 'ListItem', 'position' => $crumb_cp ? 4 : 3, 'name' => $t['name'], 'item' => absolute_url($page['path'])],
     ],
 ];
 
@@ -69,7 +77,7 @@ usort($related, fn ($a, $b) => (int) $b['featured'] <=> (int) $a['featured']);
 $related = array_slice($related, 0, 3);
 // Live-content pages can name their own related pages (URLs from the page list only).
 if (!empty($t['related_links'])) {
-    $related = array_map(fn ($r) => ['name' => $r[0], 'path' => $r[1], 'image' => $r[2], 'cat' => $t['cat']], $t['related_links']);
+    $related = array_map(fn ($r) => ['name' => $r[0], 'path' => $r[1], 'image' => $r[2], 'cat' => $r[3] ?? $t['cat']], $t['related_links']);
 }
 $facts = $t['facts'];
 // Service pages do not mention the consultation fee.
@@ -90,7 +98,7 @@ require __DIR__ . '/includes/partials/header.php';
         <nav class="td-crumbs" aria-label="Breadcrumb">
           <a href="<?= e(url()) ?>">Home</a><span aria-hidden="true">/</span>
           <a href="<?= e(url('our-services')) ?>">Our Services</a><span aria-hidden="true">/</span>
-          <a href="<?= e(url($cp ? $cp['path'] : 'our-services?cat=' . $t['cat'])) ?>"><?= e($cp ? $cp['name'] : $c['short']) ?></a><span aria-hidden="true">/</span>
+          <?php if (empty($t['landing'])): ?><a href="<?= e(url($cp ? $cp['path'] : 'our-services?cat=' . $t['cat'])) ?>"><?= e($cp ? $cp['name'] : $c['short']) ?></a><span aria-hidden="true">/</span><?php endif; ?>
           <span aria-current="page"><?= e($t['h1'] ?? $t['name']) ?></span>
         </nav>
         <h1 data-split><?= e($t['h1'] ?? $t['name']) ?></h1>
@@ -98,7 +106,7 @@ require __DIR__ . '/includes/partials/header.php';
         <?php if (!empty($t['lead2'])): ?><p class="td-hero__lead" data-reveal><?= rich($t['lead2']) ?></p><?php endif; ?>
         <?php if (!empty($t['lead3'])): ?><p class="td-hero__lead" data-reveal><?= rich($t['lead3']) ?></p><?php endif; ?>
         <div class="td-tags" data-reveal><?php foreach ($facts as $v): ?><span class="tag"><?= e($v) ?></span><?php endforeach; ?></div>
-        <?= button('Book this treatment', url('book-appointment?concern=' . urlencode($t['name'])), 'dark', ' data-reveal') ?>
+        <?= button($t['book_label'] ?? 'Book this treatment', url('book-appointment?concern=' . urlencode($t['name'])), 'dark', ' data-reveal') ?>
       </div>
       <figure class="td-hero__photo" data-reveal>
         <img src="<?= e(img($t['image'])) ?>" alt="<?= e($t['image_alt'] ?? ($t['name'] . ' at The Skinstitute')) ?>" fetchpriority="high" width="1400" height="1400"<?= !empty($t['image_pos']) ? ' style="object-position:' . e($t['image_pos']) . '"' : '' ?>>

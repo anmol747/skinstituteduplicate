@@ -2,7 +2,7 @@
 /**
  * Long-form treatment page sections (used when a treatment has 'sections').
  * Types: steps, cards (style: white | blush | plum), timeline, schedule, panel,
- * compare, media, cta, reviews, text.
+ * compare, media, gallery, cta, reviews, text.
  * An item title may be '' when the live page lists sentences without titles.
  */
 foreach ($t['sections'] as $si => $s):
@@ -33,15 +33,16 @@ foreach ($t['sections'] as $si => $s):
   <div class="container">
     <div class="td-sec__head" data-reveal>
       <?= eyebrow($s['eyebrow']) ?>
-      <h2 class="td-sec__title" data-split><?= e($s['h2']) ?></h2>
+      <?php if (!empty($s['h2'])): ?><h2 class="td-sec__title" data-split><?= e($s['h2']) ?></h2><?php endif; ?>
       <?php foreach ($s['paras'] ?? [] as $p): ?><p><?= rich($p) ?></p><?php endforeach; ?>
     </div>
-    <div class="td-cards td-cards--<?= e($s['style'] ?? 'white') ?><?= $n === 5 ? ' td-cards--32' : ($n === 4 ? ' td-cards--4' : ($n === 7 ? ' td-cards--43' : '')) ?>" data-reveal-group>
+    <div class="td-cards td-cards--<?= e($s['style'] ?? 'white') ?><?= $n === 5 ? ' td-cards--32' : ($n === 4 ? ' td-cards--4' : ($n === 7 ? ' td-cards--43' : ($n === 2 ? ' td-cards--2' : ''))) ?>" data-reveal-group>
       <?php foreach ($s['items'] as $i => $it): [$st, $sd] = $it; ?>
         <div class="td-card" data-reveal-item>
           <?php if (($s['style'] ?? 'white') === 'plum'): ?><span class="td-card__num"><?= sprintf('%02d', $i + 1) ?></span><?php else: ?><span class="td-card__icon"><?= icon('check') ?></span><?php endif; ?>
           <?php if ($st !== ''): ?><h3><?= e($st) ?></h3><?php endif; ?><?php if ($sd !== ''): ?><p><?= rich($sd) ?></p><?php endif; ?>
           <?php if (!empty($it[2])): ?><?php if (!empty($it[3])): ?><p class="td-bul-label"><?= e($it[3]) ?></p><?php endif; ?><ul class="td-bul"><?php foreach ($it[2] as $b): ?><li><?= rich($b) ?></li><?php endforeach; ?></ul><?php endif; ?>
+          <?php if (!empty($it[4])): ?><a class="td-card__more" href="<?= e(url($it[4])) ?>">Know More</a><?php endif; ?>
         </div>
       <?php endforeach; ?>
     </div>
@@ -96,7 +97,7 @@ foreach ($t['sections'] as $si => $s):
     <div class="td-panel" data-reveal>
       <div class="td-panel__head">
         <?= eyebrow($s['eyebrow']) ?>
-        <h2 class="td-sec__title"><?= e($s['h2']) ?></h2>
+        <?php if (!empty($s['h2'])): ?><h2 class="td-sec__title"><?= e($s['h2']) ?></h2><?php endif; ?>
         <?php foreach ($s['paras'] ?? [] as $p): ?><p><?= rich($p) ?></p><?php endforeach; ?>
       </div>
       <ul class="td-panel__list">
@@ -135,6 +136,22 @@ foreach ($t['sections'] as $si => $s):
       <?php if (!empty($s['h2'])): ?><h2 class="td-h4"><?= e($s['h2']) ?></h2><?php endif; ?>
       <?php if (!empty($s['h4'])): ?><h4 class="td-h4"><?= e($s['h4']) ?></h4><?php endif; ?>
       <?php foreach ($s['paras'] ?? [] as $p): ?><p><?= rich($p) ?></p><?php endforeach; ?>
+    </div>
+  </div>
+</section>
+
+<?php elseif ($type === 'gallery'): ?>
+<section class="n-section td-sec">
+  <div class="container">
+    <div class="td-sec__head" data-reveal>
+      <?= eyebrow($s['eyebrow']) ?>
+      <h2 class="td-sec__title" data-split><?= e($s['h2']) ?></h2>
+      <?php foreach ($s['paras'] ?? [] as $p): ?><p><?= rich($p) ?></p><?php endforeach; ?>
+    </div>
+    <div class="td-gal<?= count($s['items']) < 3 ? ' td-gal--' . count($s['items']) : '' ?>" data-reveal-group>
+      <?php foreach ($s['items'] as [$gi, $ga]): ?>
+        <figure class="td-gal__item" data-reveal-item><img src="<?= e(img($gi)) ?>" alt="<?= e($ga) ?>" loading="lazy" decoding="async" width="800" height="800"></figure>
+      <?php endforeach; ?>
     </div>
   </div>
 </section>

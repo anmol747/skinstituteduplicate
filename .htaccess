@@ -41,6 +41,8 @@ DirectoryIndex index.php
   RewriteRule ^our-services/(asthetics|dermatologist-bhubaneswar|dermatosurgery|lasers|trichology-bhubaneswar|venereology)$ service-category.php?cat=$1 [L,QSA]
   # Service pages at the live site's URLs
   RewriteRule ^our-services/((asthetics|dermatologist-bhubaneswar|dermatosurgery|lasers|trichology-bhubaneswar)/[a-z0-9-]+)$ treatment.php?live=$1 [L,QSA]
+  # Live landing pages right under /our-services/ (e.g. keloid-treatment-bhubaneswar)
+  RewriteRule ^our-services/([a-z0-9-]+)$ treatment.php?live=$1 [L,QSA]
   RewriteRule ^blog/([a-z0-9-]+)$ article.php?slug=$1 [L,QSA]
   RewriteRule ^sitemap\.xml$ sitemap.php [L]
   RewriteRule ^robots\.txt$ robots.php [L]

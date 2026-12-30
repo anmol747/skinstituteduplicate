@@ -183,6 +183,9 @@ function treatment_path(string $slug): string
         'prp-hair-treatment'      => 'our-services/trichology-bhubaneswar/platelet-rich-plasma-in-hair',
         'exosomes'                => 'our-services/trichology-bhubaneswar/exosomes',
         'androgenetic-alopecia'   => 'our-services/trichology-bhubaneswar/androgenetic-alopecia',
+        'keloid-treatment-bhubaneswar'     => 'our-services/keloid-treatment-bhubaneswar',
+        'open-pores-treatment-bhubaneswar' => 'our-services/open-pores-treatment-bhubaneswar',
+        'skin-specialist-bhubaneswar'      => 'our-services/skin-specialist-bhubaneswar',
         'venereology'             => 'our-services/venereology',
     ];
     return $live[$slug] ?? 'treatments/' . $slug;

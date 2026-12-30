@@ -1,0 +1,223 @@
+<?php
+/**
+ * Best Skin Specialist in Bhubaneswar, taken from the live page
+ * theskinstitute.in/our-services/skin-specialist-bhubaneswar/
+ * Text is the live wording (number ranges written with "to", dashes became commas or colons).
+ * The live Vitiligo card ends with placeholder Latin text, which is left out. The live
+ * Biologicals card repeats the Acne card text; it is kept as on live.
+ * Inline links go only to live pages from the migration sheet (the condition cards' "Know More"
+ * links point to the sheet addresses of the same pages). Photos of Dr. Kumar Abhishek are the
+ * ones on the live page; before and after photos are clinic photos from the live service pages.
+ */
+return [
+    'slug' => 'skin-specialist-bhubaneswar', 'name' => 'Skin Specialist', 'cat' => 'dermatology',
+    'image' => 'services/skin-specialist/dr-kumar-abhishek.webp',
+    'image_pos' => '70% center',
+    'image_alt' => 'Dr. Kumar Abhishek, skin specialist in Bhubaneswar, at The Skinstitute',
+    'h1' => 'Best Skin Specialist in Bhubaneswar: Advanced Dermatology & Cosmetic Skin Care',
+    'seo_title' => 'Dermatologist in Bhubaneswar | Skin Specialist Dr Abhishek',
+    'seo_desc' => 'See Dr Kumar Abhishek, MD dermatologist and skin specialist in Nayapalli, Bhubaneswar. Conditions treated, consultation fee, hours and reviews. Book a visit.',
+    'short' => 'Finding the right skin specialist in Bhubaneswar can make all the difference between temporary relief and a lasting cure.',
+    'procedure_schema' => false,
+    'book_label' => 'Book a consultation',
+    'lead' => 'Finding the right skin specialist in Bhubaneswar can make all the difference between temporary relief and a lasting cure. At The Skinstitute, Bhubaneswar\'s most trusted dermatology centre, our board-certified skin specialist Dr. Kumar Abhishek combines deep clinical expertise with the latest technology to deliver real, measurable results. From medical skin conditions to cosmetic skin transformations, we cover every aspect of skin health under one roof.',
+    'facts' => ['Doctor' => 'Dr. Kumar Abhishek', 'Degree' => 'MD Dermatology', 'First visit' => '30 to 45 minutes'],
+    'overview' => [],
+    'steps' => [],
+    'good_for' => ['Clinical & Medical Dermatology', 'Cosmetic & Aesthetic Dermatology', 'Laser Dermatology'],
+    'not_for' => [],
+    'faq_title' => ['Frequently Asked', 'Questions (FAQ)'],
+    'sections' => [
+        [
+            'type' => 'text',
+            'eyebrow' => 'Skin specialist',
+            'h2' => 'Skin Specialist vs. General Physician: What\'s the Difference?',
+            'paras' => [
+                'A skin specialist, also called a dermatologist, undergoes years of additional post-graduate training specifically focused on the skin, hair, nails, and mucous membranes. This specialized knowledge allows them to diagnose conditions that general practitioners often miss, recognize rare presentations of common diseases, and offer treatment options that are simply not available in a general medical setting.',
+                'At The Skinstitute Bhubaneswar, our skin specialist does not just prescribe a basic cream or antibiotic. Every patient receives a structured evaluation, including <a href="/our-services/dermatologist-bhubaneswar/dermoscopy">dermoscopy</a> where needed, that identifies the exact type, severity, and underlying cause of the condition, leading to a treatment plan that actually works.',
+            ],
+        ],
+        [
+            'type' => 'media',
+            'shape' => 'square',
+            'image' => 'services/skin-specialist/dr-kumar-abhishek-dermacon.webp',
+            'image_alt' => 'Dr. Kumar Abhishek, skin specialist in Bhubaneswar',
+            'h2' => 'About Our Skin Specialist in Bhubaneswar: Dr. Kumar Abhishek',
+            'paras' => [
+                'Dr. Kumar Abhishek is Bhubaneswar\'s highly regarded skin specialist with an MD in Dermatology, Venereology & Leprosy. He founded The Skinstitute with a singular vision: to bring world-class dermatology care to the people of Bhubaneswar and Odisha, with complete transparency, medical integrity, and genuine patient-first values.',
+            ],
+        ],
+        [
+            'type' => 'cards',
+            'style' => 'white',
+            'eyebrow' => 'Dr. Kumar Abhishek',
+            'items' => [
+                ['Areas of Specialization', '', [
+                    '<a href="/our-services/dermatologist-bhubaneswar">Clinical & Medical Dermatology</a>: acne, psoriasis, vitiligo, eczema, infections',
+                    '<a href="/our-services/asthetics">Cosmetic & Aesthetic Dermatology</a>: Botulinum toxin, fillers, HydraFacial, skin brightening',
+                    '<a href="/our-services/lasers">Laser Dermatology</a>: hair removal, toning, tattoo removal, CO2 resurfacing',
+                    '<a href="/our-services/trichology-bhubaneswar">Trichology</a>: diagnosis and treatment of all hair loss and scalp conditions',
+                    '<a href="/our-services/dermatosurgery">Dermatosurgery</a>: mole removal, cyst excision, acne scar surgery, keloids',
+                    '<a href="/our-services/venereology">Venereology</a>: diagnosis and confidential treatment of STIs',
+                ]],
+                ['What Sets Dr. Kumar Abhishek Apart', '', [
+                    'Uses dermoscopy for magnified, non-invasive skin diagnosis',
+                    'Designs treatment plans customized to individual skin type and lifestyle',
+                    'Follows international dermatology guidelines for every treatment protocol',
+                    'Explains the diagnosis and treatment clearly in a language patients understand',
+                    'Provides realistic expectations, no exaggerated claims or unnecessary procedures',
+                ]],
+            ],
+        ],
+        [
+            'type' => 'steps',
+            'eyebrow' => 'When to visit',
+            'h2' => '7 Signs You Urgently Need a Skin Specialist in Bhubaneswar',
+            'paras' => [
+                'Many people delay consulting a skin specialist until their condition has become chronic or has left permanent marks. Here are clear signs you should <a href="/book-appointment">book an appointment</a> at The Skinstitute right away:',
+            ],
+            'items' => [
+                ['', 'Your skin problem has lasted more than 2 weeks despite basic remedies or over-the-counter creams.'],
+                ['', 'You are losing hair rapidly or noticing significant thinning: early intervention gives far better results.'],
+                ['', 'You have developed white patches on your skin that are spreading: early <a href="/our-services/dermatologist-bhubaneswar/vitiligo">vitiligo treatment</a> significantly improves outcomes.'],
+                ['', 'A skin growth, mole, or spot has changed in colour, shape, or size: this needs immediate specialist evaluation.'],
+                ['', 'Your <a href="/our-services/dermatologist-bhubaneswar/acne">acne</a> is cystic, nodular, or leaving dark scars: prescription treatment from a skin specialist is required.'],
+                ['', 'You have recurring <a href="/our-services/dermatologist-bhubaneswar/fungal-infection">fungal infections</a> that keep coming back: this indicates an underlying issue that needs specialist diagnosis.'],
+                ['', 'Pigmentation, melasma, or <a href="/our-services/asthetics/dark-circle-treatment">dark circles</a> are affecting your confidence and are not responding to home remedies.'],
+            ],
+        ],
+        [
+            'type' => 'cards',
+            'style' => 'blush',
+            'eyebrow' => 'Treatments',
+            'h2' => 'Treatments Offered by Our Skin Specialist in Bhubaneswar',
+            'paras' => [
+                'The Skinstitute is a full-service dermatology and skin care centre. Our skin specialist in Bhubaneswar handles everything from chronic medical skin conditions to the most advanced cosmetic skin treatments, ensuring you never need to visit multiple clinics.',
+            ],
+            'items' => [
+                ['Medical (Clinical) Dermatology', 'Our skin specialist provides comprehensive medical management for all major skin diseases using evidence-based treatment protocols, advanced diagnostic tools, and regular follow-up care.', [
+                    '<a href="/our-services/dermatologist-bhubaneswar/acne">Acne</a> & cystic pimples (hormonal, bacterial & inflammatory)',
+                    '<a href="/our-services/dermatologist-bhubaneswar/psoriasis">Psoriasis</a> (plaque, guttate, pustular)',
+                    '<a href="/our-services/dermatologist-bhubaneswar/vitiligo">Vitiligo</a>: medical, phototherapy & surgical options',
+                    'Eczema, contact dermatitis & atopic dermatitis',
+                    '<a href="/our-services/dermatologist-bhubaneswar/fungal-infection">Fungal</a>, bacterial & viral skin infections',
+                    'Pigmentation disorders: melasma, post-inflammatory hyperpigmentation',
+                    'Urticaria (chronic hives) & allergic skin reactions',
+                    'Rosacea & sebaceous skin disorders',
+                    '<a href="/our-services/dermatologist-bhubaneswar/phototherapy">Phototherapy</a> (NBUVB) for psoriasis & vitiligo',
+                    '<a href="/our-services/dermatologist-bhubaneswar/biologicals">Biological therapy</a> for severe, treatment-resistant conditions',
+                    '<a href="/our-services/dermatologist-bhubaneswar/geriatic-dermatology">Geriatric dermatology</a> for elderly skin management',
+                ]],
+                ['Cosmetic & Aesthetic Treatments', 'Looking your best is not vanity: it is self-confidence. Our skin specialist offers medically supervised cosmetic treatments that deliver visible results safely.', [
+                    '<a href="/our-services/asthetics/botulinum-toxin">Botulinum Toxin</a> (Botulinum toxin): forehead lines, crow\'s feet, brow lift',
+                    '<a href="/our-services/asthetics/dermal-fillers">Dermal Fillers</a>: lip enhancement, cheek volume, nasolabial folds',
+                    '<a href="/our-services/asthetics/hydrafacial">HydraFacial</a>: deep cleansing, exfoliation & intense hydration',
+                    '<a href="/our-services/asthetics/chemical-peeling">Chemical Peels</a>: for pigmentation, acne marks & skin renewal',
+                    '<a href="/our-services/asthetics/micro-needling">Microneedling</a> (Collagen Induction Therapy): acne scars & skin texture',
+                    '<a href="/our-services/asthetics/platelet-rich-plasma-in-face">PRP (Platelet-Rich Plasma) Therapy</a>: face rejuvenation & hair regrowth',
+                    '<a href="/our-services/asthetics/skin-booster">Skin Booster Injections</a>: deep dermal hydration & glow',
+                    '<a href="/our-services/asthetics/glutathione-treatment">Glutathione IV Treatment</a>: full-body skin brightening',
+                    '<a href="/our-services/asthetics/thread-lift">Thread Lift</a>: non-surgical face lifting & jawline definition',
+                    '<a href="/our-services/asthetics/double-chin-reduction">Double Chin Reduction</a>: non-surgical fat reduction',
+                    '<a href="/our-services/asthetics/dark-circle-treatment">Dark Circle Treatment</a>: under-eye hollows & pigmentation',
+                ]],
+                ['Laser Skin Treatments', 'The Skinstitute is equipped with industry-grade laser technology, operated exclusively by our certified skin specialist for precision and safety.', [
+                    '<a href="/our-services/lasers/laser-toning">Q-Switched Laser Toning</a>: pigmentation, melasma & skin brightening',
+                    '<a href="/our-services/lasers/hair-removal">Diode Laser Hair Removal</a>: permanent hair reduction for all body areas',
+                    '<a href="/our-services/lasers/co2-laser">CO2 Fractional Laser</a>: deep scar resurfacing & skin tightening',
+                    '<a href="/our-services/lasers/laser-acne-reduction">Laser Acne Reduction</a>: active acne and sebaceous gland control',
+                    '<a href="/our-services/lasers/laser-tattoo-removal">Laser Tattoo Removal</a>: multi-colour tattoo clearance',
+                    '<a href="/our-services/lasers/laser-beard-shaping">Laser Beard Shaping</a>',
+                ]],
+                ['Dermatosurgery', 'Minor skin surgeries performed by our skin specialist in a sterile, equipped procedure room with minimal downtime.', [
+                    '<a href="/our-services/dermatosurgery/acne-scar-surgery">Acne Scar Surgery</a>: subcision, punch excision & grafting',
+                    '<a href="/our-services/dermatosurgery/vitiligo-surgery">Vitiligo Surgery</a>: split thickness grafting & melanocyte transplantation',
+                    '<a href="/our-services/dermatosurgery/keloids">Keloid & Hypertrophic Scar Treatment</a>',
+                    '<a href="/our-services/dermatosurgery/mole-surgery">Mole</a>, <a href="/our-services/dermatosurgery/wart-treatment">Wart</a>, Skin Tag & <a href="/our-services/dermatosurgery/cyst-lipoma-excision">Cyst Removal</a>',
+                    '<a href="/our-services/dermatosurgery/nail-surgery">Nail Surgery</a>: ingrown toenail & nail procedures',
+                    '<a href="/our-services/dermatosurgery/radio-frequency-surgery">Radiofrequency (RF) Surgery</a>: bloodless skin growth removal',
+                    '<a href="/our-services/dermatosurgery/xanthelasma-removal">Xanthelasma</a> (cholesterol deposit) Removal',
+                    '<a href="/our-services/dermatosurgery/earlobe-surgery">Earlobe Repair Surgery</a>',
+                ]],
+            ],
+        ],
+        [
+            'type' => 'cards',
+            'style' => 'white',
+            'eyebrow' => 'Conditions',
+            'h2' => 'Conditions We Treat',
+            'items' => [
+                ['Acne', 'Usually affecting the face, neck, chest, shoulders, and back, acne is a widespread skin disorder', [], '', 'our-services/dermatologist-bhubaneswar/acne'],
+                ['Geriatric Dermatology', 'The diagnosis, treatment, and management of skin diseases affecting older adults', [], '', 'our-services/dermatologist-bhubaneswar/geriatic-dermatology'],
+                ['Psoriasis', 'The fast overproduction of skin cells that causes thick, red, scaly patches to grow on the skin\'s surface', [], '', 'our-services/dermatologist-bhubaneswar/psoriasis'],
+                ['Vitiligo', 'White patches or depigmentation are the outcome of vitiligo, a persistent skin disorder', [], '', 'our-services/dermatologist-bhubaneswar/vitiligo'],
+                ['Phototherapy', 'Phototherapy, also known as light therapy, is a treatment option for vitiligo', [], '', 'our-services/dermatologist-bhubaneswar/phototherapy'],
+                ['Dermoscopy', 'Dermatologists utilize dermoscopy, sometimes referred to as dermatoscopy or epiluminescence microscopy', [], '', 'our-services/dermatologist-bhubaneswar/dermoscopy'],
+                ['Fungal Infection', 'Fungal infections are caused by fungi, which are organisms found in soil, air, water, plants, and even in the human body.', [], '', 'our-services/dermatologist-bhubaneswar/fungal-infection'],
+                ['Biologicals', 'Usually affecting the face, neck, chest, shoulders, and back, acne is a widespread skin disorder', [], '', 'our-services/dermatologist-bhubaneswar/biologicals'],
+                ['Bacterial Skin Infections', 'Caused by harmful bacteria, leading to redness, swelling, and small pus-filled bumps. Easily treatable with timely care.'],
+            ],
+        ],
+        [
+            'type' => 'cards',
+            'style' => 'plum',
+            'eyebrow' => 'Why Skinstitute',
+            'h2' => 'Why The Skinstitute is Bhubaneswar\'s #1 Choice for a Skin Specialist',
+            'items' => [
+                ['Single Specialist, Complete Expertise', 'At The Skinstitute, you always see Dr. Kumar Abhishek himself, not a junior doctor or trainee. Every consultation, every procedure, every follow-up is personally handled by our MD dermatologist. This continuity of care means your skin specialist knows your skin history completely and can make better-informed decisions over time.'],
+                ['No Walk-in Panic: Structured Appointments', 'We respect your time. Our appointment system ensures you are seen at your scheduled time, with adequate time for a thorough consultation. You will never feel rushed or ignored.'],
+                ['Diagnostic Precision with Dermoscopy', 'Many skin conditions look similar to the naked eye. Our skin specialist uses dermoscopy, a non-invasive magnification tool, to examine the deeper layers of the skin and nail with 10x to 20x clarity. This eliminates guesswork and leads to faster, more accurate diagnosis.'],
+                ['No Unnecessary Treatment', 'Our skin specialist will only recommend what your skin genuinely needs. We do not pressure patients into procedures they do not require. If a concern can be managed with a simple prescription, that is what we will recommend.'],
+                ['Skin Type-Specific Care for Bhubaneswar\'s Climate', 'Bhubaneswar\'s humid, tropical climate creates unique skin challenges: fungal infections, heat rash, oily skin, and UV-induced pigmentation are far more common here than in cooler climates. Our skin specialist understands these local patterns and prescribes treatments specifically adapted to how skin behaves in Odisha\'s climate conditions.'],
+                ['Comprehensive Aftercare & Home Skincare Guidance', 'Our skin specialist does not just treat you in the clinic and send you home. You will receive a detailed home care plan, including a customized skincare routine, diet advice, sun protection guidance, and lifestyle tips, designed to maintain your results and prevent recurrence.'],
+            ],
+        ],
+        [
+            'type' => 'schedule',
+            'eyebrow' => 'Your visit',
+            'h2' => 'Your Journey at The Skinstitute: What Happens at Every Stage',
+            'items' => [
+                ['Pre-Visit', 'You can book your appointment by calling +91 7289828860 or through our <a href="/book-appointment">online booking system</a> on theskinstitute.in. New patients are asked to note down their symptoms, duration, any previous treatments tried, and current medications to make the consultation as productive as possible.', 'Stage 1'],
+                ['Skin Consultation (30 to 45 minutes for new patients)', 'Your first appointment is thorough. Our skin specialist will take a detailed case history covering your skin complaint, medical history, family history, lifestyle, diet, and skincare routine. This comprehensive approach helps identify not just the surface problem but the underlying triggers, whether hormonal, dietary, environmental, or genetic.', 'Stage 2'],
+                ['Clinical Examination & Diagnosis', 'The skin specialist will examine your affected area carefully. For hair concerns, trichoscopy is performed. For pigmented spots, moles, or infections, dermoscopy is used. In some cases, skin swabs, scrapings, or blood tests may be recommended for definitive diagnosis. You will receive a clear explanation of your diagnosis in simple terms.', 'Stage 3'],
+                ['Personalized Treatment Plan', 'Based on the diagnosis, Dr. Kumar Abhishek will present a structured treatment plan with realistic timelines and expected outcomes. For procedures, all details including the process, downtime, and aftercare will be explained before you commit. For prescriptions, the purpose of each medication will be discussed so you understand exactly what you are taking and why.', 'Stage 4'],
+                ['Treatment & Follow-Up', 'Treatments are carried out in our fully equipped, hygienic clinic. Follow-up consultations are scheduled at medically appropriate intervals to track your progress, address any concerns, and refine the treatment plan if needed. For patients unable to travel for follow-ups, online consultations are available.', 'Stage 5'],
+            ],
+        ],
+        [
+            'type' => 'gallery',
+            'eyebrow' => 'Results',
+            'h2' => 'Before & After Results',
+            'items' => [
+                ['results/acne-before-after.webp', 'Acne before and after treatment at The Skinstitute, Bhubaneswar'],
+                ['results/psoriasis-before-after.webp', 'Psoriasis before and after treatment at The Skinstitute, Bhubaneswar'],
+                ['results/prp-hair-4-sessions-before-after.webp', 'Hair before and after PRP sessions at The Skinstitute, Bhubaneswar'],
+                ['results/vitiligo-surgery-before-after.webp', 'Vitiligo before and after surgery at The Skinstitute, Bhubaneswar'],
+                ['results/lentigines-before-after.webp', 'Lentigines before and after laser treatment at The Skinstitute, Bhubaneswar'],
+                ['results/scar-revision-before-after.webp', 'Scar before and after treatment at The Skinstitute, Bhubaneswar'],
+            ],
+        ],
+        [
+            'type' => 'reviews',
+            'eyebrow' => 'Client reviews',
+            'h2' => 'Real experiences shared by our patients in Bhubaneswar',
+            'widget' => 'https://cdn.trustindex.io/loader.js?39fe88688a196865d726814595d',
+            'items' => [],
+        ],
+    ],
+    'faqs' => [
+        ['Is a skin specialist and a dermatologist the same thing?', 'Yes. ‘Skin specialist’ is the common term used by patients, while ‘dermatologist’ is the medical title. Both refer to a doctor who has completed an MD or equivalent postgraduate qualification specifically in dermatology, venereology, and related fields.'],
+        ['How do I know if I need a skin specialist or a general physician?', 'If your skin concern has persisted for more than two weeks, is spreading, leaving marks, or affecting your daily life, you should consult a skin specialist. For routine minor rashes or insect bites, a general physician may suffice. When in doubt, a dermatologist is always the safer and more accurate choice.'],
+        ['What should I bring to my first skin specialist appointment?', 'Bring any previous prescription or treatment history related to your skin concern, a list of your current medications, and if possible, photographs of your skin condition at different times (especially if it comes and goes). This helps the skin specialist make a more complete assessment.'],
+        ['Can a skin specialist treat both medical and cosmetic skin concerns in the same visit?', 'Yes, absolutely. At The Skinstitute, our skin specialist in Bhubaneswar handles both medical conditions (acne, psoriasis, infections) and cosmetic concerns (pigmentation, ageing, unwanted hair) in the same consultation. If you have multiple concerns, mention them all during your appointment.'],
+        ['How long does it take to see results from skin specialist treatment?', 'This varies widely by condition. For infections and minor rashes, improvement may be visible within 5 to 7 days. For acne, 4 to 8 weeks of consistent treatment is typical. Pigmentation and hair loss generally require 3 to 6 months. Laser treatments often show visible results within 2 to 4 sessions. Your skin specialist will give you a personalized timeline at your consultation.'],
+        ['Does The Skinstitute offer skin care for men?', 'Yes. Our skin specialist in Bhubaneswar treats men and women equally. Common male-specific concerns we treat include beard-related infections, male pattern baldness, excessive sweating (hyperhidrosis), razor bumps, and gynecomastia-related skin changes. We also offer laser beard shaping for men.'],
+        ['Are cosmetic treatments from a skin specialist safer than parlour treatments?', 'Significantly safer. Cosmetic procedures at The Skinstitute are performed by a qualified MD dermatologist using medical-grade, approved products and equipment. Parlour treatments are performed by non-medical staff using cosmetic-grade products that do not have the same efficacy or safety standards. For any injectable or laser treatment, always choose a certified skin specialist.'],
+        ['Do you treat skin conditions in children?', 'Yes. Our skin specialist in Bhubaneswar treats paediatric dermatology conditions including childhood eczema, atopic dermatitis, molluscum contagiosum, warts, nappy rash, and birthmarks. Treatment protocols for children are modified appropriately for age and safety.'],
+    ],
+    'related_links' => [
+        ['Acne Treatment', 'our-services/dermatologist-bhubaneswar/acne', 'services/dermatologist/acne.webp'],
+        ['Psoriasis', 'our-services/dermatologist-bhubaneswar/psoriasis', 'results/psoriasis-before-after.webp'],
+        ['Fungal Infection', 'our-services/dermatologist-bhubaneswar/fungal-infection', 'derm-nails.webp'],
+    ],
+];
