@@ -68,6 +68,16 @@ $treatments = [
     require __DIR__ . '/treatment-geriatric-dermatology.php', // full live-page content
     require __DIR__ . '/treatment-biologicals.php', // full live-page content
     ['slug' => 'venereology', 'name' => 'Venereology', 'cat' => 'dermatology', 'short' => 'Private, respectful diagnosis and treatment of sexually transmitted infections.'],
+    require __DIR__ . '/treatment-eczema.php', // new page from the keyword plan
+    require __DIR__ . '/treatment-urticaria.php', // new page from the keyword plan
+    require __DIR__ . '/treatment-melasma.php', // new page from the keyword plan
+    require __DIR__ . '/treatment-lichen-planus.php', // new page from the keyword plan
+    require __DIR__ . '/treatment-rosacea.php', // new page from the keyword plan
+    require __DIR__ . '/treatment-scabies.php', // new page from the keyword plan
+    require __DIR__ . '/treatment-hair-and-scalp-disorders.php', // new page from the keyword plan
+    require __DIR__ . '/treatment-skin-allergy.php', // new page from the keyword plan
+    require __DIR__ . '/treatment-skin-infections.php', // new page from the keyword plan
+    require __DIR__ . '/treatment-dermatitis.php', // new page from the keyword plan
 
     // ---------- Aesthetics ----------
     require __DIR__ . '/treatment-hydrafacial.php', // full live-page content
@@ -96,12 +106,15 @@ $treatments = [
     require __DIR__ . '/treatment-laser-acne-reduction.php', // full live-page content
     require __DIR__ . '/treatment-freckles-lentigines-removal.php', // full live-page content
     require __DIR__ . '/treatment-co2-laser.php', // full live-page content
+    require __DIR__ . '/treatment-pigmentation-treatment.php', // new page from the keyword plan
 
     // ---------- Trichology ----------
     require __DIR__ . '/treatment-prp-hair-treatment.php', // full live-page content
     require __DIR__ . '/treatment-exosomes.php', // full live-page content
     require __DIR__ . '/treatment-androgenetic-alopecia.php', // full live-page content
     require __DIR__ . '/treatment-exosome-mesotherapy.php', // full live-page content
+    require __DIR__ . '/treatment-hair-loss-treatment.php', // new page from the keyword plan
+    require __DIR__ . '/treatment-dandruff-treatment.php', // new page from the keyword plan
 
     // ---------- Dermatosurgery ----------
     require __DIR__ . '/treatment-vitiligo-surgery.php', // full live-page content
@@ -115,6 +128,7 @@ $treatments = [
     require __DIR__ . '/treatment-earlobe-repair.php', // full live-page content
     require __DIR__ . '/treatment-scar-revision.php', // full live-page content
     require __DIR__ . '/treatment-xanthelasma-removal.php', // full live-page content
+    require __DIR__ . '/treatment-skin-tag-removal.php', // new page from the keyword plan
 ];
 
 /** Photo pools so cards in one category do not all share one photo. */

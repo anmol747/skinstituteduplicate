@@ -188,6 +188,20 @@ function treatment_path(string $slug): string
         'open-pores-treatment-bhubaneswar' => 'our-services/open-pores-treatment-bhubaneswar',
         'skin-specialist-bhubaneswar'      => 'our-services/skin-specialist-bhubaneswar',
         'venereology'             => 'our-services/venereology',
+        'eczema'                  => 'our-services/dermatologist-bhubaneswar/eczema',
+        'urticaria'               => 'our-services/dermatologist-bhubaneswar/urticaria',
+        'melasma'                 => 'our-services/dermatologist-bhubaneswar/melasma',
+        'lichen-planus'           => 'our-services/dermatologist-bhubaneswar/lichen-planus',
+        'rosacea'                 => 'our-services/dermatologist-bhubaneswar/rosacea',
+        'scabies'                 => 'our-services/dermatologist-bhubaneswar/scabies',
+        'hair-and-scalp-disorders' => 'our-services/dermatologist-bhubaneswar/hair-and-scalp-disorders',
+        'skin-allergy'            => 'our-services/dermatologist-bhubaneswar/skin-allergy',
+        'skin-infections'         => 'our-services/dermatologist-bhubaneswar/skin-infections',
+        'dermatitis'              => 'our-services/dermatologist-bhubaneswar/dermatitis',
+        'hair-loss-treatment'     => 'our-services/trichology-bhubaneswar/hair-loss-treatment',
+        'dandruff-treatment'      => 'our-services/trichology-bhubaneswar/dandruff-treatment',
+        'pigmentation-treatment'  => 'our-services/lasers/pigmentation-treatment',
+        'skin-tag-removal'        => 'our-services/dermatosurgery/skin-tag-removal',
     ];
     return $live[$slug] ?? 'treatments/' . $slug;
 }
