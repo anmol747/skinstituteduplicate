@@ -1,6 +1,7 @@
 <?php
 /**
- * Platelet Rich Plasma in Face page (live URL /our-services/asthetics/platelet-rich-plasma-in-face).
+ * PRP Face Treatment page, now at /our-services/asthetics/prp-face-treatment. It was the Platelet Rich Plasma in Face page;
+ * the old URL /our-services/asthetics/platelet-rich-plasma-in-face redirects here with a 301 (see treatment.php).
  * Focus keyword changed to "prp face treatment" (4,400 a month, India). All live text from the live page is kept.
  * Rebuilt on the Hydrafacial template. Secondary keywords (Google Ads, India): prp treatment for face,
  * prp therapy for face, prp facial treatment, prp skin treatment, prp face, platelet rich plasma facial,

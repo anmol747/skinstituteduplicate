@@ -11,7 +11,7 @@ return [
     'seo_title' => 'Vampire Lift: Rejuvenate Skin with PRP Microneedling',
     'seo_desc' => 'The Vampire Lift uses PRP and microneedling to boost collagen, reduce wrinkles, and rejuvenate skin for a youthful glow.',
     'short' => 'The Vampire Lift, also known as Platelet-Rich Plasma (PRP) therapy with microneedling, is a cosmetic procedure that harnesses the healing properties of the patient\'s own blood to rejuvenate the skin.',
-    'lead' => 'The Vampire Lift, also known as <a href="/our-services/asthetics/platelet-rich-plasma-in-face">Platelet-Rich Plasma (PRP) therapy</a> with <a href="/our-services/asthetics/micro-needling">microneedling</a>, is a cosmetic procedure that harnesses the healing properties of the patient\'s own blood to rejuvenate the skin and improve its overall appearance. Here\'s an overview of how the Vampire Lift is performed, its benefits, and the results it can achieve:',
+    'lead' => 'The Vampire Lift, also known as <a href="/our-services/asthetics/prp-face-treatment">Platelet-Rich Plasma (PRP) therapy</a> with <a href="/our-services/asthetics/micro-needling">microneedling</a>, is a cosmetic procedure that harnesses the healing properties of the patient\'s own blood to rejuvenate the skin and improve its overall appearance. Here\'s an overview of how the Vampire Lift is performed, its benefits, and the results it can achieve:',
     'facts' => ['Type' => 'PRP with microneedling', 'Recovery' => 'A few days to a week', 'Upkeep' => 'Every 6-12 months'],
     'overview' => [],
     'steps' => [],
@@ -73,7 +73,7 @@ return [
     ],
     // Other treatments: pages from the migration sheet only.
     'related_links' => [
-        ['Platelet Rich Plasma in Face', 'our-services/asthetics/platelet-rich-plasma-in-face', 'services/asthetics/platelet-rich-plasma-in-face.webp'],
+        ['Platelet Rich Plasma in Face', 'our-services/asthetics/prp-face-treatment', 'services/asthetics/platelet-rich-plasma-in-face.webp'],
         ['Micro Needling', 'our-services/asthetics/micro-needling', 'services/asthetics/micro-needling.webp'],
         ['Skin Booster', 'our-services/asthetics/skin-booster', 'services/asthetics/skin-booster.webp'],
     ],

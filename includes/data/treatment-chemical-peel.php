@@ -50,7 +50,7 @@ return [
                 ['', 'There are options for zero downtime'],
                 ['', 'Cost-effective packs and perks of membership'],
                 ['', 'Recommendations for post-peel maintenance and aftercare products'],
-                ['', 'Advanced techniques alongside <a href="/our-services/asthetics/platelet-rich-plasma-in-face">PRP</a> or microdermabrasion if necessary'],
+                ['', 'Advanced techniques alongside <a href="/our-services/asthetics/prp-face-treatment">PRP</a> or microdermabrasion if necessary'],
             ],
         ],
         [

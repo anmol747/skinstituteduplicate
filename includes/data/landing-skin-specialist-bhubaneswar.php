@@ -114,7 +114,7 @@ return [
                     '<a href="/our-services/asthetics/hydrafacial">HydraFacial</a>: deep cleansing, exfoliation & intense hydration',
                     '<a href="/our-services/asthetics/chemical-peeling">Chemical Peels</a>: for pigmentation, acne marks & skin renewal',
                     '<a href="/our-services/asthetics/micro-needling">Microneedling</a> (Collagen Induction Therapy): acne scars & skin texture',
-                    '<a href="/our-services/asthetics/platelet-rich-plasma-in-face">PRP (Platelet-Rich Plasma) Therapy</a>: face rejuvenation & hair regrowth',
+                    '<a href="/our-services/asthetics/prp-face-treatment">PRP (Platelet-Rich Plasma) Therapy</a>: face rejuvenation & hair regrowth',
                     '<a href="/our-services/asthetics/skin-booster">Skin Booster Injections</a>: deep dermal hydration & glow',
                     '<a href="/our-services/asthetics/glutathione-treatment">Glutathione IV Treatment</a>: full-body skin brightening',
                     '<a href="/our-services/asthetics/thread-lift">Thread Lift</a>: non-surgical face lifting & jawline definition',

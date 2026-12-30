@@ -46,7 +46,7 @@ return [
                 ['', 'Customized treatment regimens according to the anatomy and goals of the skin'],
                 ['', 'Utilizing the most recent generation of FDA-approved radiofrequency devices'],
                 ['', 'No long recovery times, scars, or surgery'],
-                ['', 'Combines RF with additional therapies, such as <a href="/our-services/asthetics/platelet-rich-plasma-in-face">PRP</a> or microneedling, to maximize results.'],
+                ['', 'Combines RF with additional therapies, such as <a href="/our-services/asthetics/prp-face-treatment">PRP</a> or microneedling, to maximize results.'],
                 ['', 'Outpatient appointments that are comfortable (no anesthesia needed)'],
             ],
         ],

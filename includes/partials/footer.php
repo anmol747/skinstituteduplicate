@@ -48,7 +48,7 @@ if (empty($hide_cta)) {
         <h3>Treatments</h3>
         <a href="<?= e(url('treatments/laser-hair-removal')) ?>">Laser hair reduction</a>
         <a href="<?= e(url('treatments/laser-carbon-peel')) ?>">Carbon peel</a>
-        <a href="<?= e(url('treatments/platelet-rich-plasma')) ?>">Platelet rich plasma</a>
+        <a href="<?= e(url(treatment_path('platelet-rich-plasma'))) ?>">Platelet rich plasma</a>
         <a href="<?= e(url('treatments/botulinum-toxin')) ?>">Botulinum toxin</a>
       </div>
       <div>

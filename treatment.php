@@ -2,6 +2,12 @@
 require __DIR__ . '/includes/bootstrap.php';
 
 $live = strtolower($_GET['live'] ?? '');
+// Pages that moved to a new address: the old address sends visitors there with a 301.
+$moved = ['asthetics/platelet-rich-plasma-in-face' => 'platelet-rich-plasma']; // old live path => slug of the page now
+if (isset($moved[$live])) {
+    header('Location: ' . url(treatment_path($moved[$live])), true, 301);
+    exit;
+}
 if ($live !== '') {
     // Page at its live site address, e.g. our-services/asthetics/vampire-lift
     $t = null;

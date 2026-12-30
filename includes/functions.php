@@ -153,7 +153,7 @@ function treatment_path(string $slug): string
         'dermal-fillers'          => 'our-services/asthetics/dermal-fillers',
         'botulinum-toxin'         => 'our-services/asthetics/botulinum-toxin',
         'vampire-lift'            => 'our-services/asthetics/vampire-lift',
-        'platelet-rich-plasma'    => 'our-services/asthetics/platelet-rich-plasma-in-face',
+        'platelet-rich-plasma'    => 'our-services/asthetics/prp-face-treatment',
         'low-level-laser-therapy' => 'our-services/asthetics/low-level-laser-therapy-with-face-mask',
         'double-chin-reduction'   => 'our-services/asthetics/double-chin-reduction',
         'nail-surgery'            => 'our-services/dermatosurgery/nail-surgery',
