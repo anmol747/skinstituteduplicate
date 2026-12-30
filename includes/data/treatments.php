@@ -59,37 +59,14 @@ $default_steps = [
 
 $treatments = [
     // ---------- Clinical dermatology ----------
-    [
-        'slug' => 'acne-treatment', 'name' => 'Acne treatment', 'cat' => 'dermatology', 'featured' => true,
-        'image' => 'treat-calm.jpg',
-        'short' => 'Medical treatment to calm active breakouts and prevent new ones, planned for your skin type.',
-        'lead'  => 'Acne is a medical skin condition, not a hygiene problem. The right mix of medicines, skin care and in-clinic procedures can bring it under control and lower the risk of marks and scars.',
-        'facts' => ['Visit' => 'About 20 minutes', 'Plan' => 'Reviewed every few weeks', 'Downtime' => 'None for most medicines'],
-        'overview' => [
-            'Acne happens when oil, dead skin and bacteria block the pores, causing inflammation. Hormones, genetics, some medicines, stress and the wrong products can all make it worse.',
-            'Your plan may include creams, oral medicines, a simple skin care routine and, when it helps, chemical peels or laser acne reduction. Treating acne early is the best way to prevent scarring.',
-        ],
-        'steps' => [
-            ['Skin check', 'Your type and grade of acne is assessed, along with triggers such as products, diet or hormones.'],
-            ['Medical plan', 'Creams and, if needed, oral medicines are prescribed, with clear instructions on how to use them.'],
-            ['In-clinic support', 'Peels, extractions or laser sessions may be added to speed up clearing.'],
-            ['Review', 'Follow-up visits track progress and slowly shift you to a maintenance routine.'],
-        ],
-        'good_for' => ['Whiteheads and blackheads', 'Red, painful pimples', 'Acne on the back or chest', 'Adult and hormonal acne'],
-        'not_for'  => ['Picking or squeezing at home', 'Starting strong medicines without supervision', 'Treating deep scars before acne is controlled'],
-        'faqs' => [
-            ['How long before I see results?', 'Most people notice fewer new breakouts within 6 to 8 weeks of following the plan. Acne medicines work slowly, so stopping early is the most common reason they fail.'],
-            ['Will my acne come back?', 'Acne can return, especially with hormonal changes. A simple maintenance routine helps keep it under control after it clears.'],
-            ['Do I need to change my diet?', 'For some people, high-sugar foods and some dairy products can make acne worse. Your dermatologist will tell you if this applies to you.'],
-        ],
-    ],
-    ['slug' => 'psoriasis-treatment', 'name' => 'Psoriasis', 'cat' => 'dermatology', 'short' => 'Long-term care for scaly, itchy patches, with creams, phototherapy and newer medicines when needed.'],
+    require __DIR__ . '/treatment-acne-treatment.php', // full live-page content
+    require __DIR__ . '/treatment-psoriasis-treatment.php', // full live-page content
     ['slug' => 'vitiligo-treatment', 'name' => 'Vitiligo', 'cat' => 'dermatology', 'short' => 'Medical treatment and phototherapy to stop white patches from spreading and help colour return.'],
-    ['slug' => 'fungal-infection-treatment', 'name' => 'Fungal infection', 'cat' => 'dermatology', 'short' => 'Correct diagnosis and a full course of treatment for ringworm and other stubborn fungal infections.'],
+    require __DIR__ . '/treatment-fungal-infection-treatment.php', // full live-page content
     ['slug' => 'phototherapy', 'name' => 'Phototherapy', 'cat' => 'dermatology', 'short' => 'Controlled light treatment for conditions such as psoriasis, vitiligo and eczema.'],
     ['slug' => 'dermoscopy', 'name' => 'Dermoscopy', 'cat' => 'dermatology', 'short' => 'A magnified skin examination to study moles, pigment, hair and scalp conditions more closely.'],
-    ['slug' => 'geriatric-dermatology', 'name' => 'Geriatric skin care', 'cat' => 'dermatology', 'short' => 'Gentle care for dryness, itching, thinning skin and skin growths that come with age.'],
-    ['slug' => 'biologicals', 'name' => 'Biologicals', 'cat' => 'dermatology', 'short' => 'Advanced targeted medicines for severe skin conditions, when standard treatments are not enough.'],
+    require __DIR__ . '/treatment-geriatric-dermatology.php', // full live-page content
+    require __DIR__ . '/treatment-biologicals.php', // full live-page content
     ['slug' => 'venereology', 'name' => 'Venereology', 'cat' => 'dermatology', 'short' => 'Private, respectful diagnosis and treatment of sexually transmitted infections.'],
 
     // ---------- Aesthetics ----------
@@ -173,11 +150,9 @@ $image_pools = [
 
 /** Photos picked for a single treatment. These win over the pools above. */
 $image_map = [
-    'psoriasis-treatment'        => 'treat-neck.jpg',
     'vitiligo-treatment'         => 'step-consult.jpg',
     'phototherapy'               => 'derm-phototherapy.jpg',
     'dermoscopy'                 => 'derm-dermoscopy.jpg',
-    'fungal-infection-treatment' => 'derm-nails.jpg',
     'venereology'                => 'clinic-consult-room.jpg',
     'hydrafacial'                => 'aes-hydrafacial.jpg',
     'microneedling'              => 'aes-microneedling.jpg',

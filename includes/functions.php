@@ -175,6 +175,11 @@ function treatment_path(string $slug): string
         'laser-hair-removal'      => 'our-services/lasers/hair-removal',
         'co2-laser'               => 'our-services/lasers/co2-laser',
         'laser-tattoo-removal'    => 'our-services/lasers/laser-tattoo-removal',
+        'acne-treatment'          => 'our-services/dermatologist-bhubaneswar/acne',
+        'psoriasis-treatment'     => 'our-services/dermatologist-bhubaneswar/psoriasis',
+        'biologicals'             => 'our-services/dermatologist-bhubaneswar/biologicals',
+        'fungal-infection-treatment' => 'our-services/dermatologist-bhubaneswar/fungal-infection',
+        'geriatric-dermatology'   => 'our-services/dermatologist-bhubaneswar/geriatic-dermatology',
         'venereology'             => 'our-services/venereology',
     ];
     return $live[$slug] ?? 'treatments/' . $slug;
