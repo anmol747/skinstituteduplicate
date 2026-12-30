@@ -175,6 +175,7 @@ function treatment_path(string $slug): string
         'laser-hair-removal'      => 'our-services/lasers/hair-removal',
         'co2-laser'               => 'our-services/lasers/co2-laser',
         'laser-tattoo-removal'    => 'our-services/lasers/laser-tattoo-removal',
+        'laser-carbon-peel'       => 'our-services/lasers/laser-carbon-peel',
         'acne-treatment'          => 'our-services/dermatologist-bhubaneswar/acne',
         'psoriasis-treatment'     => 'our-services/dermatologist-bhubaneswar/psoriasis',
         'biologicals'             => 'our-services/dermatologist-bhubaneswar/biologicals',
