@@ -225,3 +225,15 @@
 .td-cards--plum .td-bul li::before { background: #f7b5d4; }
 .td-bul-label { margin: 14px 0 0 !important; font-weight: 600; font-size: 14px; letter-spacing: .02em; }
 .td-panel__list .td-bul li { display: block; }
+/* 7 cards: 4 on top, 3 below */
+.td-cards--43 { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+.td-cards--43 > * { grid-column: span 3; }
+.td-cards--43 > :nth-child(n+5) { grid-column: span 4; }
+.td-cards__after { margin: 28px 0 0; max-width: 860px; color: var(--muted); font-size: 16px; line-height: 1.7; }
+@media (max-width: 991px) {
+  .td-cards--43 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .td-cards--43 > *, .td-cards--43 > :nth-child(n+5) { grid-column: auto; }
+}
+@media (max-width: 600px) {
+  .td-cards--43 { grid-template-columns: minmax(0, 1fr); }
+}

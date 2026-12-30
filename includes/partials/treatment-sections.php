@@ -36,7 +36,7 @@ foreach ($t['sections'] as $si => $s):
       <h2 class="td-sec__title" data-split><?= e($s['h2']) ?></h2>
       <?php foreach ($s['paras'] ?? [] as $p): ?><p><?= rich($p) ?></p><?php endforeach; ?>
     </div>
-    <div class="td-cards td-cards--<?= e($s['style'] ?? 'white') ?><?= $n === 5 ? ' td-cards--32' : ($n === 4 ? ' td-cards--4' : '') ?>" data-reveal-group>
+    <div class="td-cards td-cards--<?= e($s['style'] ?? 'white') ?><?= $n === 5 ? ' td-cards--32' : ($n === 4 ? ' td-cards--4' : ($n === 7 ? ' td-cards--43' : '')) ?>" data-reveal-group>
       <?php foreach ($s['items'] as $i => $it): [$st, $sd] = $it; ?>
         <div class="td-card" data-reveal-item>
           <?php if (($s['style'] ?? 'white') === 'plum'): ?><span class="td-card__num"><?= sprintf('%02d', $i + 1) ?></span><?php else: ?><span class="td-card__icon"><?= icon('check') ?></span><?php endif; ?>
@@ -45,6 +45,7 @@ foreach ($t['sections'] as $si => $s):
         </div>
       <?php endforeach; ?>
     </div>
+    <?php foreach ((array) ($s['after'] ?? []) as $p): ?><p class="td-cards__after" data-reveal><?= rich($p) ?></p><?php endforeach; ?>
   </div>
 </section>
 
@@ -131,6 +132,7 @@ foreach ($t['sections'] as $si => $s):
       <?php endif; ?>
     </figure>
     <div class="td-result__case" data-reveal>
+      <?php if (!empty($s['h2'])): ?><h2 class="td-h4"><?= e($s['h2']) ?></h2><?php endif; ?>
       <?php if (!empty($s['h4'])): ?><h4 class="td-h4"><?= e($s['h4']) ?></h4><?php endif; ?>
       <?php foreach ($s['paras'] ?? [] as $p): ?><p><?= rich($p) ?></p><?php endforeach; ?>
     </div>

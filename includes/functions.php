@@ -167,6 +167,12 @@ function treatment_path(string $slug): string
         'radiofrequency-surgery'  => 'our-services/dermatosurgery/radio-frequency-surgery',
         'scar-revision'           => 'our-services/dermatosurgery/scar-revision',
         'xanthelasma-removal'     => 'our-services/dermatosurgery/xanthelasma-removal',
+        'laser-birthmark-removal' => 'our-services/lasers/laser-birthmark-removal',
+        'laser-acne-reduction'    => 'our-services/lasers/laser-acne-reduction',
+        'freckles-lentigines-removal' => 'our-services/lasers/freckles-and-lentigenes-removal',
+        'exosome-mesotherapy'     => 'our-services/lasers/exosome-mesotherapy',
+        'laser-toning'            => 'our-services/lasers/laser-toning',
+        'laser-hair-removal'      => 'our-services/lasers/hair-removal',
         'venereology'             => 'our-services/venereology',
     ];
     return $live[$slug] ?? 'treatments/' . $slug;

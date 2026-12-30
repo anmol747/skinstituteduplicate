@@ -110,60 +110,14 @@ $treatments = [
     require __DIR__ . '/treatment-skin-booster.php', // full live-page content
 
     // ---------- Lasers ----------
-    [
-        'slug' => 'laser-hair-removal', 'name' => 'Laser hair removal', 'cat' => 'lasers', 'featured' => true,
-        'image' => 'treat-laser.jpg',
-        'short' => 'Long-term reduction of unwanted hair on the face and body, with settings for Indian skin.',
-        'lead'  => 'Laser hair reduction targets the hair root so that fewer, finer hairs grow back. It is one of the most requested treatments at the clinic, for both women and men.',
-        'facts' => ['Session' => '15 to 60 minutes', 'Course' => 'Usually 6 to 8 sessions', 'Downtime' => 'None for most people'],
-        'overview' => [
-            'Laser light is absorbed by the pigment in the hair and heats the follicle, slowing its ability to grow hair. Because hair grows in cycles, several sessions are needed to treat each follicle at the right time.',
-            'The settings are chosen for your skin type and hair colour. Most people see a steady drop in hair growth over the course, with occasional maintenance sessions afterwards.',
-        ],
-        'steps' => [
-            ['Consult and test', 'Your skin and hair are checked and a small test area may be treated first.'],
-            ['Prepare', 'Shave the area a day before. Avoid waxing, threading and sun tanning between sessions.'],
-            ['Treatment', 'The laser is passed over the area with cooling to keep you comfortable.'],
-            ['Repeat', 'Sessions are spaced a few weeks apart to follow the natural hair cycle.'],
-        ],
-        'good_for' => ['Underarms, arms and legs', 'Upper lip, chin and face', 'Beard line shaping', 'Back and chest'],
-        'not_for'  => ['Very light, grey or white hair', 'Recently tanned or sunburnt skin', 'Areas with active infection'],
-        'faqs' => [
-            ['Is laser hair removal permanent?', 'It gives long-term hair reduction. Most people have far less hair after a full course, and a few may need occasional top-up sessions.'],
-            ['Does it hurt?', 'Most people feel a quick snap like a rubber band. Cooling makes it comfortable, and sensitive areas can be numbed.'],
-            ['Is it safe for darker skin?', 'Yes, when the right laser and settings are used. Your skin type is checked before the first session.'],
-        ],
-    ],
-    [
-        'slug' => 'laser-toning', 'name' => 'Laser toning', 'cat' => 'lasers', 'featured' => true,
-        'image' => 'about-glow.jpg',
-        'short' => 'Gentle laser sessions that even out pigmentation, tan and dull skin tone.',
-        'lead'  => 'Laser toning uses low-energy laser pulses to break up excess pigment and brighten the skin. It is gentle, quick and suits busy schedules.',
-        'facts' => ['Session' => '20 to 30 minutes', 'Course' => 'Usually 4 to 8 sessions', 'Downtime' => 'Mild redness for a few hours'],
-        'overview' => [
-            'The laser targets pigment in the skin without harming the surface. Over a series of sessions, tan, dark patches and uneven tone slowly fade.',
-            'Melasma and deep pigmentation can be stubborn and may come back with sun exposure, so laser toning is usually combined with creams and strict sun protection.',
-        ],
-        'steps' => [
-            ['Diagnosis', 'The type and depth of pigmentation is checked, sometimes with dermoscopy.'],
-            ['Plan', 'Laser sessions are combined with the right creams and sunscreen.'],
-            ['Session', 'A quick, comfortable treatment with a warm, prickly feeling.'],
-            ['Maintain', 'Sun care and occasional sessions help keep the results.'],
-        ],
-        'good_for' => ['Tanning and dull skin', 'Freckles and sun spots', 'Melasma as part of a plan', 'Uneven skin tone'],
-        'not_for'  => ['Skin that is irritated or sunburnt', 'Skipping sunscreen between sessions', 'Unchecked moles or growths'],
-        'faqs' => [
-            ['How many sessions will I need?', 'Most people need a series of 4 to 8 sessions. Your dermatologist will advise after seeing your skin.'],
-            ['Can pigmentation come back?', 'Yes, especially melasma, which is why daily sunscreen and maintenance care are part of the plan.'],
-            ['Can I go to work after a session?', 'Yes. Any mild redness usually settles within a few hours.'],
-        ],
-    ],
+    require __DIR__ . '/treatment-laser-hair-removal.php', // full live-page content
+    require __DIR__ . '/treatment-laser-toning.php', // full live-page content
     ['slug' => 'laser-tattoo-removal', 'name' => 'Laser tattoo removal', 'cat' => 'lasers', 'short' => 'Laser sessions that break tattoo ink into tiny particles the body slowly clears.'],
     ['slug' => 'laser-carbon-peel', 'name' => 'Laser carbon peel', 'cat' => 'lasers', 'short' => 'A carbon mask and laser that deep-clean pores and leave the skin brighter.'],
-    ['slug' => 'laser-birthmark-removal', 'name' => 'Laser birthmark removal', 'cat' => 'lasers', 'short' => 'Laser treatment to lighten certain pigmented birthmarks after assessment.'],
+    require __DIR__ . '/treatment-laser-birthmark-removal.php', // full live-page content
     ['slug' => 'laser-beard-shaping', 'name' => 'Laser beard shaping', 'cat' => 'lasers', 'short' => 'Clean, defined beard lines on the cheeks and neck with laser hair reduction.'],
-    ['slug' => 'laser-acne-reduction', 'name' => 'Laser acne reduction', 'cat' => 'lasers', 'short' => 'Laser sessions that calm active acne and reduce oiliness alongside medical care.'],
-    ['slug' => 'freckles-lentigines-removal', 'name' => 'Freckles and lentigines removal', 'cat' => 'lasers', 'short' => 'Targeted laser treatment for freckles, sun spots and age spots.'],
+    require __DIR__ . '/treatment-laser-acne-reduction.php', // full live-page content
+    require __DIR__ . '/treatment-freckles-lentigines-removal.php', // full live-page content
     ['slug' => 'co2-laser', 'name' => 'CO2 laser', 'cat' => 'lasers', 'short' => 'Fractional CO2 resurfacing for acne scars, deep texture and skin growths.'],
 
     // ---------- Trichology ----------
@@ -192,7 +146,7 @@ $treatments = [
         ],
     ],
     ['slug' => 'androgenetic-alopecia', 'name' => 'Androgenetic alopecia', 'cat' => 'trichology', 'short' => 'Treatment for male and female pattern hair loss, planned around the cause.'],
-    ['slug' => 'exosome-mesotherapy', 'name' => 'Exosome mesotherapy', 'cat' => 'trichology', 'short' => 'Scalp micro-injections of active ingredients to support thinning hair.'],
+    require __DIR__ . '/treatment-exosome-mesotherapy.php', // full live-page content
 
     // ---------- Dermatosurgery ----------
     require __DIR__ . '/treatment-vitiligo-surgery.php', // full live-page content
@@ -227,12 +181,10 @@ $image_map = [
     'venereology'                => 'clinic-consult-room.jpg',
     'hydrafacial'                => 'aes-hydrafacial.jpg',
     'microneedling'              => 'aes-microneedling.jpg',
-    'laser-hair-removal'         => 'laser-hair.jpg',
     'laser-tattoo-removal'       => 'laser-tattoo.jpg',
     'laser-carbon-peel'          => 'laser-carbon-peel.jpg',
     'prp-hair-treatment'         => 'hair-scalp-exam.jpg',
     'androgenetic-alopecia'      => 'hair-men.jpg',
-    'exosome-mesotherapy'        => 'hair-prp.jpg',
 ];
 $pool_i = [];
 
