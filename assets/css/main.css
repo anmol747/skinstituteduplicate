@@ -2574,3 +2574,25 @@ a:hover .ab-go .n-round { transform: rotate(45deg); }
 .mobile-menu__nav .mm-group__list a { display: flex; align-items: center; min-height: 44px; padding: 8px 0; font: 400 16px/1.35 var(--sans); letter-spacing: 0; color: rgba(245, 239, 238, .85); }
 @media (hover: hover) { .mobile-menu__nav .mm-group__list a:hover { color: var(--gold); } }
 .mobile-menu__nav .mm-group__list a:active { color: var(--gold); }
+
+/* Blog pagination: 6 articles per page, numbered pages under the grid */
+.pager { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; margin-top: 56px; }
+.pager[hidden] { display: none; }
+.pager__btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-width: 44px; height: 44px; padding: 0 14px;
+  border: 1px solid var(--line); border-radius: var(--pill); background: var(--cream); color: var(--ink);
+  font: 500 15px/1 var(--sans); cursor: pointer; transition: background .25s, color .25s, border-color .25s;
+}
+.pager__btn svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.pager__btn[aria-current="page"] { background: var(--cocoa); border-color: var(--cocoa); color: var(--cream); }
+.pager__btn:disabled { opacity: .4; cursor: default; }
+@media (hover: hover) { .pager__btn:not(:disabled):not([aria-current="page"]):hover { border-color: var(--cocoa); color: var(--cocoa); } }
+.pager__btn:focus-visible { outline: 2px solid var(--cocoa); outline-offset: 2px; }
+.pager__step { padding: 0 18px; }
+.pager__dots { min-width: 20px; text-align: center; color: var(--muted); }
+@media (max-width: 575px) {
+  .pager { gap: 6px; margin-top: 40px; }
+  .pager__btn { min-width: 40px; height: 40px; padding: 0 10px; font-size: 14px; }
+  .pager__step { padding: 0 12px; }
+  .pager__step span { display: none; }
+}

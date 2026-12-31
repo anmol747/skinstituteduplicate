@@ -375,34 +375,106 @@
   });
 
   /* ---------- Filters (treatments, results, blog) ---------- */
+  // A list with data-per-page also gets numbered pages, which follow the active filter.
+  // The page number is kept in the address (?page=2) so Refresh and Back return to it.
   $$('[data-filter]').forEach((group) => {
     const target = document.getElementById(group.dataset.filter);
     if (!target) return;
     const btns = $$('[data-filter-value]', group);
     const items = $$('[data-cat]', target);
     const empty = $('[data-empty]', target.parentElement);
-    const apply = (val, push) => {
-      btns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.filterValue === val)));
-      let shown = 0;
-      items.forEach((it) => {
-        const show = val === 'all' || it.dataset.cat.split(' ').includes(val);
-        it.hidden = !show;
-        if (show) shown++;
-      });
-      if (empty) empty.hidden = shown > 0;
+    const per = parseInt(target.dataset.perPage || '0', 10);
+    const pager = per ? $('[data-pager]', target.parentElement) : null;
+    let matched = items;
+    let cur = 1;
+    const narrow = window.matchMedia('(max-width: 575px)');
+
+    const setParam = (key, val) => {
+      const u = new URL(location.href);
+      if (val === null) u.searchParams.delete(key); else u.searchParams.set(key, val);
+      history.replaceState(null, '', u);
+    };
+
+    const pageBtn = (label, page, opts = {}) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'pager__btn' + (opts.cls ? ' ' + opts.cls : '');
+      b.innerHTML = label;
+      b.setAttribute('aria-label', opts.aria || 'Page ' + page);
+      if (opts.current) b.setAttribute('aria-current', 'page');
+      if (opts.disabled) b.disabled = true;
+      else b.addEventListener('click', () => go(page, true));
+      return b;
+    };
+
+    const buildPager = (pages) => {
+      if (!pager) return;
+      pager.replaceChildren();
+      pager.hidden = pages <= 1;
+      if (pages <= 1) return;
+      const arrowL = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg>';
+      const arrowR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>';
+      pager.append(pageBtn(arrowL + '<span>Prev</span>', cur - 1, { cls: 'pager__step', aria: 'Previous page', disabled: cur === 1 }));
+      const span = narrow.matches ? 0 : 1; // phones show fewer page numbers
+      let last = 0;
+      for (let n = 1; n <= pages; n++) {
+        const edge = n === 1 || n === pages;
+        if (!edge && Math.abs(n - cur) > span) continue;
+        if (n - last > 1) {
+          const dots = document.createElement('span');
+          dots.className = 'pager__dots';
+          dots.textContent = '…';
+          dots.setAttribute('aria-hidden', 'true');
+          pager.append(dots);
+        }
+        pager.append(pageBtn(String(n), n, { current: n === cur }));
+        last = n;
+      }
+      pager.append(pageBtn('<span>Next</span>' + arrowR, cur + 1, { cls: 'pager__step', aria: 'Next page', disabled: cur === pages }));
+    };
+
+    const show = () => {
+      const pages = per ? Math.max(1, Math.ceil(matched.length / per)) : 1;
+      cur = Math.min(Math.max(1, cur), pages);
+      const from = (cur - 1) * per;
+      items.forEach((it) => { it.hidden = true; });
+      matched.forEach((it, i) => { it.hidden = per ? i < from || i >= from + per : false; });
+      if (empty) empty.hidden = matched.length > 0;
+      buildPager(pages);
       if (hasGsap && !calm) {
-        gsap.fromTo(items.filter((i) => !i.hidden), { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, stagger: 0.04, ease: 'power3.out' });
+        gsap.fromTo(matched.filter((i) => !i.hidden), { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, stagger: 0.04, ease: 'power3.out' });
         ScrollTrigger.refresh();
       }
-      if (push && group.dataset.filterParam) {
-        const u = new URL(location.href);
-        if (val === 'all') u.searchParams.delete(group.dataset.filterParam); else u.searchParams.set(group.dataset.filterParam, val);
-        history.replaceState(null, '', u);
-      }
     };
+
+    const go = (page, user) => {
+      cur = page;
+      show();
+      if (!user) return;
+      setParam('page', cur > 1 ? String(cur) : null);
+      scrollTo(group);
+      const focusBtn = pager && $('[aria-current="page"]', pager);
+      focusBtn && focusBtn.focus({ preventScroll: true });
+    };
+
+    const apply = (val, push) => {
+      btns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.filterValue === val)));
+      matched = items.filter((it) => val === 'all' || it.dataset.cat.split(' ').includes(val));
+      if (push) {
+        cur = 1;
+        if (per) setParam('page', null);
+        if (group.dataset.filterParam) setParam(group.dataset.filterParam, val === 'all' ? null : val);
+      }
+      show();
+    };
+
     btns.forEach((b) => b.addEventListener('click', () => apply(b.dataset.filterValue, true)));
-    const initial = group.dataset.filterParam && new URL(location.href).searchParams.get(group.dataset.filterParam);
+    if (pager) narrow.addEventListener('change', () => buildPager(Math.max(1, Math.ceil(matched.length / per))));
+    const params = new URL(location.href).searchParams;
+    const initial = group.dataset.filterParam && params.get(group.dataset.filterParam);
+    if (per) cur = parseInt(params.get('page') || '1', 10) || 1;
     if (initial && btns.some((b) => b.dataset.filterValue === initial)) apply(initial, false);
+    else if (per) show();
   });
 
   /* ---------- Form validation helpers ---------- */

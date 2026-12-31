@@ -46,7 +46,7 @@ require __DIR__ . '/includes/partials/page-hero.php';
       <?php endforeach; ?>
     </div>
 
-    <div class="post-grid" id="post-list">
+    <div class="post-grid" id="post-list" data-per-page="6">
       <?php foreach ($rest as $p): ?>
         <a class="post-card" href="<?= e(url($p['slug'])) ?>" data-cat="<?= e($catSlug($p['cat'])) ?>">
           <div class="post-card__img"><img src="<?= e(img($p['image'])) ?>" alt="" loading="lazy" width="1200" height="800"></div>
@@ -57,6 +57,7 @@ require __DIR__ . '/includes/partials/page-hero.php';
       <?php endforeach; ?>
     </div>
     <p class="empty-note" data-empty hidden>More articles in this topic are coming soon.</p>
+    <nav class="pager" data-pager aria-label="Blog pages" hidden></nav>
 
   </div>
 </section>
