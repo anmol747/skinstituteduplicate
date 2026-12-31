@@ -29,7 +29,7 @@ require __DIR__ . '/includes/partials/page-hero.php';
 
 <section class="section">
   <div class="container">
-    <a class="post-feature" href="<?= e(url('blog/' . $featured['slug'])) ?>" data-reveal>
+    <a class="post-feature" href="<?= e(url($featured['slug'])) ?>" data-reveal>
       <div class="post-feature__img"><img src="<?= e(img($featured['image'])) ?>" alt="" width="1200" height="800"></div>
       <div class="post-feature__body">
         <div class="post-meta"><span class="chip chip--rose">Latest</span><span><?= e($featured['cat']) ?></span><span>·</span><span><?= e($fmtDate($featured['date'])) ?></span><span>·</span><span><?= (int) $featured['read'] ?> min read</span></div>
@@ -39,7 +39,7 @@ require __DIR__ . '/includes/partials/page-hero.php';
       </div>
     </a>
 
-    <div class="filters" data-filter="post-list" role="group" aria-label="Filter articles">
+    <div class="filters" data-filter="post-list" data-filter-param="cat" role="group" aria-label="Filter articles">
       <button class="filter-btn" type="button" data-filter-value="all" aria-pressed="true">All articles</button>
       <?php foreach ($cats as $c): ?>
         <button class="filter-btn" type="button" data-filter-value="<?= e($catSlug($c)) ?>" aria-pressed="false"><?= e($c) ?></button>
@@ -48,7 +48,7 @@ require __DIR__ . '/includes/partials/page-hero.php';
 
     <div class="post-grid" id="post-list">
       <?php foreach ($rest as $p): ?>
-        <a class="post-card" href="<?= e(url('blog/' . $p['slug'])) ?>" data-cat="<?= e($catSlug($p['cat'])) ?>">
+        <a class="post-card" href="<?= e(url($p['slug'])) ?>" data-cat="<?= e($catSlug($p['cat'])) ?>">
           <div class="post-card__img"><img src="<?= e(img($p['image'])) ?>" alt="" loading="lazy" width="1200" height="800"></div>
           <div class="post-meta"><span><?= e($p['cat']) ?></span><span>·</span><span><?= (int) $p['read'] ?> min read</span></div>
           <h3><?= e($p['title']) ?></h3>
