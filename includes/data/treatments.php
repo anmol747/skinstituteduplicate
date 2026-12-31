@@ -78,23 +78,27 @@ $treatments = [
     require __DIR__ . '/treatment-skin-allergy.php', // new page from the keyword plan
     require __DIR__ . '/treatment-skin-infections.php', // new page from the keyword plan
     require __DIR__ . '/treatment-dermatitis.php', // new page from the keyword plan
+    require __DIR__ . '/treatment-pediatric-dermatology.php', // new page from the keyword plan
+    require __DIR__ . '/treatment-nail-disorders.php', // new page from the keyword plan
 
     // ---------- Aesthetics ----------
     require __DIR__ . '/treatment-hydrafacial.php', // full live-page content
     require __DIR__ . '/treatment-chemical-peel.php', // full live-page content
     require __DIR__ . '/treatment-botulinum-toxin.php', // full live-page content
     require __DIR__ . '/treatment-microbotox.php', // full live-page content
-    ['slug' => 'dark-circle-treatment', 'name' => 'Dark circle treatment', 'cat' => 'aesthetics', 'short' => 'Peels, lasers or fillers chosen after finding the cause of dark circles.'],
+    require __DIR__ . '/treatment-dark-circle-treatment.php', // live-page content with the keyword plan
     require __DIR__ . '/treatment-glutathione.php', // full live-page content
     require __DIR__ . '/treatment-thread-lift.php', // full live-page content
     require __DIR__ . '/treatment-vampire-lift.php', // full live-page content
     require __DIR__ . '/treatment-platelet-rich-plasma.php', // full live-page content
-    ['slug' => 'microneedling', 'name' => 'Microneedling', 'cat' => 'aesthetics', 'short' => 'Fine needles that trigger collagen to improve acne scars, pores and texture.'],
+    require __DIR__ . '/treatment-micro-needling.php', // live-page content with the keyword plan
     require __DIR__ . '/treatment-low-level-laser-therapy.php', // full live-page content
     require __DIR__ . '/treatment-double-chin-reduction.php', // full live-page content
     require __DIR__ . '/treatment-dermal-fillers.php', // full live-page content
     ['slug' => 'exosomes-treatment', 'name' => 'Exosomes treatment', 'cat' => 'aesthetics', 'short' => 'An advanced skin renewal treatment, often paired with microneedling.'],
     require __DIR__ . '/treatment-skin-booster.php', // full live-page content
+    require __DIR__ . '/treatment-lip-pigmentation-treatment.php', // new page from the keyword plan
+    require __DIR__ . '/treatment-anti-aging-treatment.php', // new page from the keyword plan
 
     // ---------- Lasers ----------
     require __DIR__ . '/treatment-laser-hair-removal.php', // full live-page content
@@ -102,7 +106,7 @@ $treatments = [
     require __DIR__ . '/treatment-laser-tattoo-removal.php', // full live-page content
     require __DIR__ . '/treatment-laser-carbon-peel.php', // full live-page content
     require __DIR__ . '/treatment-laser-birthmark-removal.php', // full live-page content
-    ['slug' => 'laser-beard-shaping', 'name' => 'Laser beard shaping', 'cat' => 'lasers', 'short' => 'Clean, defined beard lines on the cheeks and neck with laser hair reduction.'],
+    require __DIR__ . '/treatment-laser-beard-shaping.php', // live-page content with the keyword plan
     require __DIR__ . '/treatment-laser-acne-reduction.php', // full live-page content
     require __DIR__ . '/treatment-freckles-lentigines-removal.php', // full live-page content
     require __DIR__ . '/treatment-co2-laser.php', // full live-page content
@@ -115,6 +119,7 @@ $treatments = [
     require __DIR__ . '/treatment-exosome-mesotherapy.php', // full live-page content
     require __DIR__ . '/treatment-hair-loss-treatment.php', // new page from the keyword plan
     require __DIR__ . '/treatment-dandruff-treatment.php', // new page from the keyword plan
+    require __DIR__ . '/treatment-alopecia-areata.php', // new page from the keyword plan
 
     // ---------- Dermatosurgery ----------
     require __DIR__ . '/treatment-vitiligo-surgery.php', // full live-page content
@@ -147,7 +152,6 @@ $image_map = [
     'dermoscopy'                 => 'derm-dermoscopy.jpg',
     'venereology'                => 'clinic-consult-room.jpg',
     'hydrafacial'                => 'aes-hydrafacial.jpg',
-    'microneedling'              => 'aes-microneedling.jpg',
 ];
 $pool_i = [];
 

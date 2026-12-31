@@ -70,7 +70,7 @@ $site = [
 // (names as in the live site menu; each 'slug' is a page in treatments.php).
 // 'cols' is the number of columns in the desktop dropdown.
 $nav = [
-    ['label' => 'Skin', 'href' => '#', 'cols' => 3, 'children' => [
+    ['label' => 'Skin', 'href' => '#', 'cols' => 4, 'children' => [
         ['label' => 'Thread Lift',              'slug' => 'thread-lift'],
         ['label' => 'Vampire Lift',             'slug' => 'vampire-lift'],
         ['label' => 'PRP Face Treatment',       'slug' => 'platelet-rich-plasma'],
@@ -83,6 +83,10 @@ $nav = [
         ['label' => 'Hydrafacial',              'slug' => 'hydrafacial'],
         ['label' => 'Double Chin Reduction',    'slug' => 'double-chin-reduction'],
         ['label' => 'LLLT with Face Mask',      'slug' => 'low-level-laser-therapy'],
+        ['label' => 'Dark Circle Treatment', 'slug' => 'dark-circle-treatment'],
+        ['label' => 'Micro-needling', 'slug' => 'microneedling'],
+        ['label' => 'Lip Pigmentation', 'slug' => 'lip-pigmentation-treatment'],
+        ['label' => 'Anti-Aging', 'slug' => 'anti-aging-treatment'],
         ['label' => 'Nail Surgery',             'slug' => 'nail-surgery'],
         ['label' => 'Cyst/Lipoma Excision',     'slug' => 'cyst-lipoma-excision'],
         ['label' => 'Wart Treatment',           'slug' => 'wart-removal'],
@@ -111,12 +115,15 @@ $nav = [
         ['label' => 'Skin Allergy',             'slug' => 'skin-allergy'],
         ['label' => 'Skin Infections',          'slug' => 'skin-infections'],
         ['label' => 'Dermatitis',               'slug' => 'dermatitis'],
+        ['label' => 'Pediatric Dermatology', 'slug' => 'pediatric-dermatology'],
+        ['label' => 'Nail Disorders', 'slug' => 'nail-disorders'],
         ['label' => 'Venereology',              'slug' => 'venereology'],
     ]],
     ['label' => 'Hair', 'href' => '#', 'cols' => 1, 'children' => [
         ['label' => 'Exosomes',                  'slug' => 'exosomes'],
         ['label' => 'PRP in Hair',               'slug' => 'prp-hair-treatment'],
         ['label' => 'Androgenetic Alopecia',     'slug' => 'androgenetic-alopecia'],
+        ['label' => 'Alopecia Areata', 'slug' => 'alopecia-areata'],
         ['label' => 'Hair Loss Treatment',       'slug' => 'hair-loss-treatment'],
         ['label' => 'Dandruff Treatment',        'slug' => 'dandruff-treatment'],
         ['label' => 'Hair and Scalp Disorders',  'slug' => 'hair-and-scalp-disorders'],
@@ -130,6 +137,7 @@ $nav = [
         ['label' => 'Laser Carbon Peel',                'slug' => 'laser-carbon-peel'],
         ['label' => 'CO2 Laser',                        'slug' => 'co2-laser'],
         ['label' => 'Laser Hair Removal',               'slug' => 'laser-hair-removal'],
+        ['label' => 'Laser Beard Shaping', 'slug' => 'laser-beard-shaping'],
         ['label' => 'Pigmentation Treatment',           'slug' => 'pigmentation-treatment'],
         ['label' => 'Laser Tattoo Removal',             'slug' => 'laser-tattoo-removal'],
     ]],

@@ -203,6 +203,14 @@ function treatment_path(string $slug): string
         'dandruff-treatment'      => 'our-services/trichology-bhubaneswar/dandruff-treatment',
         'pigmentation-treatment'  => 'our-services/lasers/pigmentation-treatment',
         'skin-tag-removal'        => 'our-services/dermatosurgery/skin-tag-removal',
+        'dark-circle-treatment'   => 'our-services/asthetics/dark-circle-treatment',
+        'microneedling'           => 'our-services/asthetics/micro-needling',
+        'laser-beard-shaping'     => 'our-services/lasers/laser-beard-shaping',
+        'alopecia-areata'         => 'our-services/trichology-bhubaneswar/alopecia-areata',
+        'lip-pigmentation-treatment' => 'our-services/asthetics/lip-pigmentation-treatment',
+        'pediatric-dermatology'   => 'our-services/dermatologist-bhubaneswar/pediatric-dermatology',
+        'nail-disorders'          => 'our-services/dermatologist-bhubaneswar/nail-disorders',
+        'anti-aging-treatment'    => 'our-services/asthetics/anti-aging-treatment',
     ];
     return $live[$slug] ?? 'treatments/' . $slug;
 }

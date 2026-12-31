@@ -78,6 +78,8 @@ $service_categories = [
                 ['Exosomes', 'our-services/trichology-bhubaneswar/exosomes', 'Tiny extracellular vesicles called exosomes, which are produced from stem cells, have become a potentially effective treatment for hair loss.', 'services/asthetics/exosomes.webp'],
                 ['Skin Booster', 'our-services/asthetics/skin-booster', 'Skin boosters provide a flexible and efficient way to get bright, youthful-looking skin, revolutionizing the area of cosmetic dermatology.', 'services/asthetics/skin-booster.webp'],
                 ['Low Level Laser Therapy With Face Mask', 'our-services/asthetics/low-level-laser-therapy-with-face-mask', 'Low-Level Laser Therapy (LLLT), sometimes referred to as photobiomodulation or cold laser therapy, is a non-invasive medical procedure that stimulates cellular activity and encourages tissue regeneration.', 'step-treat.webp'],
+                ['Lip Pigmentation Treatment', 'our-services/asthetics/lip-pigmentation-treatment', 'Dark, patchy or uneven lips lightened safely with lip-safe creams, peels and laser, after finding the cause.', 'services/asthetics/lip-pigmentation-treatment.webp'],
+                ['Anti-Aging Treatment', 'our-services/asthetics/anti-aging-treatment', 'A personal plan for fine lines, wrinkles, loose skin and dullness that combines the right treatments for natural results.', 'services/asthetics/anti-aging-treatment.webp'],
             ]],
             ['type' => 'reviews', 'title' => 'Real experiences shared by', 'em' => 'our patients in Bhubaneswar.', 'widget' => $sc_trustindex],
             ['type' => 'videos', 'items' => [
@@ -146,6 +148,8 @@ $service_categories = [
                 ['Dermoscopy', 'our-services/dermatologist-bhubaneswar/dermoscopy', 'Dermatologists utilize dermoscopy, sometimes referred to as dermatoscopy or epiluminescence microscopy.', 'derm-dermoscopy.jpg'],
                 ['Fungal Infection', 'our-services/dermatologist-bhubaneswar/fungal-infection', 'Fungal infections are caused by fungi, which are organisms found in soil, air, water, plants, and even in the human body.', 'derm-nails.jpg'],
                 ['Biologicals', 'our-services/dermatologist-bhubaneswar/biologicals', 'Usually affecting the face, neck, chest, shoulders, and back, acne is a widespread skin disorder.', 'clinic-consult-room.jpg'],
+                ['Pediatric Dermatology', 'our-services/dermatologist-bhubaneswar/pediatric-dermatology', 'Gentle, child-safe care for rashes, eczema, allergies, infections and birthmarks in babies, kids and teenagers.', 'services/dermatologist/pediatric-dermatology.webp'],
+                ['Nail Disorders', 'our-services/dermatologist-bhubaneswar/nail-disorders', 'Diagnosis and treatment for brittle, ridged, pitted, discoloured or damaged nails, starting with the cause.', 'services/dermatologist/nail-disorders.webp'],
                 ['Bacterial Skin Infections', null, 'Caused by harmful bacteria, leading to redness, swelling, and small pus-filled bumps. Easily treatable with timely care.', 'treat-complexion.jpg'],
             ]],
             ['type' => 'reviews', 'title' => 'Real experiences shared by', 'em' => 'our patients in Bhubaneswar.', 'widget' => $sc_trustindex],
@@ -362,6 +366,7 @@ $service_categories = [
             ],
             ['type' => 'cards', 'eyebrow' => 'Treatments', 'title' => 'Our Trichology Treatments', 'em' => 'in Bhubaneswar.', 'items' => [
                 ['Androgenetic Alopecia', 'our-services/trichology-bhubaneswar/androgenetic-alopecia', 'Male or female pattern baldness, also referred to as androgenetic alopecia.', 'hair-men.jpg'],
+                ['Alopecia Areata', 'our-services/trichology-bhubaneswar/alopecia-areata', 'Treatment for round, smooth bald patches on the scalp or beard caused by the immune system attacking hair roots.', 'services/trichology/alopecia-areata.webp'],
                 ['Platelet Rich Plasma in hair', 'our-services/trichology-bhubaneswar/platelet-rich-plasma-in-hair', 'A highly effective treatment that uses your own growth factors to boost hair density, strengthen roots, and promote natural regrowth.', 'home/offer-prp-hair.webp'],
                 ['Exosome & Mesotherapy', 'our-services/lasers/exosome-mesotherapy', 'Nutrient-rich solutions containing vitamins, peptides, and minerals are delivered into the scalp to stop hair fall and stimulate follicles.', 'services/asthetics/exosomes.webp'],
                 ['Low-Level Laser Therapy (LLLT)', null, 'A non-invasive, US-FDA approved laser treatment that increases cellular activity and supports new hair growth.', 'hair-scalp-exam.jpg'],

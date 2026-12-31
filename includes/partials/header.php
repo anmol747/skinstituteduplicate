@@ -17,7 +17,7 @@
           <button class="site-nav__trigger<?= $here ? ' is-current' : '' ?>" type="button" aria-expanded="false" aria-controls="nav-drop-<?= $i ?>" data-drop-toggle>
             <?= e($item['label']) ?><?= icon('chevron', 'site-nav__chev') ?>
           </button>
-          <div class="nav-drop" id="nav-drop-<?= $i ?>">
+          <div class="nav-drop nav-drop--cols-<?= (int) ($item['cols'] ?? 1) ?>" id="nav-drop-<?= $i ?>">
             <ul class="nav-drop__panel nav-drop__panel--cols-<?= (int) ($item['cols'] ?? 1) ?>">
               <?php foreach ($kids as $c): ?>
                 <li><a href="<?= e(url($c['path'])) ?>"<?= is_active($c['path']) ? ' aria-current="page"' : '' ?>><?= e($c['label']) ?></a></li>

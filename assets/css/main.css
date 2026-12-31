@@ -2550,6 +2550,9 @@ a:hover .ab-go .n-round { transform: rotate(45deg); }
 .nav-drop__panel--cols-1 { width: 300px; }
 .nav-drop__panel--cols-2 { width: 540px; columns: 2; }
 .nav-drop__panel--cols-3 { width: 820px; columns: 3; }
+.nav-drop__panel--cols-4 { width: 1040px; columns: 4; }
+/* The 4-column Skin panel starts left of its menu word so it stays on screen down to 1200px wide */
+.nav-drop--cols-4 { left: -220px; }
 .nav-drop__panel li { break-inside: avoid; }
 /* Hover, keyboard focus and the page you are on: plum background, white text (like Book a visit) */
 .site-nav .nav-drop__panel a { display: block; padding: 8px 12px; border-radius: 10px; font: 400 15px/1.35 var(--sans); color: var(--ink); background: none; transition: background-color .2s, color .2s; }
