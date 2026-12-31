@@ -2524,3 +2524,49 @@ a:hover .ab-go .n-round { transform: rotate(45deg); }
   .page-sc .sc-ctasec .td-cta__doc { min-height: 480px; }
   .page-sc .sc-ctasec .td-cta__doc img { object-position: 50% 10%; }
 }
+
+/* Header dropdowns: Skin, Hair and Laser --------------------------------- */
+/* Desktop: the menu word opens a white panel of service pages under it */
+.site-nav__item { position: relative; display: flex; }
+.site-nav__trigger {
+  display: inline-flex; align-items: center; gap: 6px; padding: 8px 0; border: 0; border-radius: 0; color: inherit; cursor: pointer;
+  font: 500 16px/1.2 var(--sans);
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size .4s var(--ease);
+}
+.site-nav__trigger:hover, .site-nav__trigger.is-current, .site-nav__item.is-open .site-nav__trigger { background-size: 100% 1px; }
+.site-nav__chev { width: 14px; height: 14px; transition: transform .3s var(--ease); }
+.site-nav__item.is-open .site-nav__chev { transform: rotate(180deg); }
+.nav-drop {
+  position: absolute; top: 100%; left: -28px; z-index: 5; padding-top: 22px;
+  opacity: 0; visibility: hidden; transform: translateY(8px);
+  transition: opacity .25s var(--ease), transform .25s var(--ease), visibility 0s linear .25s;
+}
+.site-nav__item.is-open > .nav-drop { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+.nav-drop__panel {
+  margin: 0; padding: 20px 28px; list-style: none; color: var(--ink); background: var(--cream);
+  border: 1px solid var(--line); border-radius: var(--r); box-shadow: 0 24px 48px -20px rgba(154, 36, 100, .35);
+  column-gap: 36px;
+}
+.nav-drop__panel--cols-1 { width: 300px; }
+.nav-drop__panel--cols-2 { width: 540px; columns: 2; }
+.nav-drop__panel--cols-3 { width: 820px; columns: 3; }
+.nav-drop__panel li { break-inside: avoid; }
+.site-nav .nav-drop__panel a { display: block; padding: 8px 0; font: 400 15px/1.35 var(--sans); color: var(--ink); background: none; transition: color .2s; }
+.site-nav .nav-drop__panel a:hover, .site-nav .nav-drop__panel a:focus-visible, .site-nav .nav-drop__panel a[aria-current="page"] { color: var(--rose-deep); background: none; }
+
+/* Phones, tablets and small laptops: Skin, Hair and Laser open a list inside the menu */
+.mm-group__toggle {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px; width: 100%;
+  padding: 0; border: 0; background: none; color: inherit; cursor: pointer; text-align: left;
+  font-family: var(--serif); font-weight: 300; font-size: clamp(2rem, 7.5vw, 2.8rem); line-height: 1.15; letter-spacing: -.02em;
+}
+@media (hover: hover) { .mm-group__toggle:hover { color: var(--gold); } }
+.mm-group__icon { flex: none; width: 40px; height: 40px; display: grid; place-items: center; border-radius: 50%; border: 1px solid var(--line-dark); color: var(--cream); }
+.mm-group__icon .icon { grid-area: 1 / 1; width: 18px; height: 18px; }
+.mm-group__minus, .mm-group__toggle[aria-expanded="true"] .mm-group__plus { display: none; }
+.mm-group__toggle[aria-expanded="true"] .mm-group__minus { display: block; }
+.mm-group__list { list-style: none; margin: 8px 0 16px 4px; padding: 0 0 0 16px; border-left: 1px solid var(--line-dark); }
+.mm-group__list[hidden] { display: none; }
+.mobile-menu__nav .mm-group__list a { display: flex; align-items: center; min-height: 44px; padding: 8px 0; font: 400 16px/1.35 var(--sans); letter-spacing: 0; color: rgba(245, 239, 238, .85); }
+@media (hover: hover) { .mobile-menu__nav .mm-group__list a:hover { color: var(--gold); } }
+.mobile-menu__nav .mm-group__list a:active { color: var(--gold); }

@@ -45,6 +45,48 @@
     scrollTo(el);
   }));
 
+  /* ---------- Header dropdowns (Skin, Hair, Laser) ---------- */
+  // Mouse: opens on hover. Touch and keyboard: opens on tap or Enter.
+  // Closes on mouse leave, Esc, a click outside, or when focus leaves it.
+  const drops = $$('[data-drop]');
+  const setDrop = (d, open) => {
+    d.classList.toggle('is-open', open);
+    const b = $('[data-drop-toggle]', d);
+    b && b.setAttribute('aria-expanded', String(open));
+    if (!open) delete d.dataset.hover;
+  };
+  const closeDrops = (except) => drops.forEach((d) => { if (d !== except && d.classList.contains('is-open')) setDrop(d, false); });
+  drops.forEach((d) => {
+    const btn = $('[data-drop-toggle]', d);
+    let timer;
+    d.addEventListener('pointerenter', (e) => {
+      if (e.pointerType !== 'mouse') return;
+      clearTimeout(timer);
+      closeDrops(d);
+      d.dataset.hover = '1';
+      setDrop(d, true);
+    });
+    d.addEventListener('pointerleave', (e) => {
+      if (e.pointerType !== 'mouse') return;
+      timer = setTimeout(() => setDrop(d, false), 180);
+    });
+    btn && btn.addEventListener('click', () => {
+      if (d.dataset.hover && d.classList.contains('is-open')) return; // already open from the mouse
+      const open = !d.classList.contains('is-open');
+      closeDrops(d);
+      setDrop(d, open);
+    });
+    d.addEventListener('focusout', (e) => { if (!d.contains(e.relatedTarget)) setDrop(d, false); });
+  });
+  if (drops.length) {
+    document.addEventListener('click', (e) => { if (!e.target.closest('[data-drop]')) closeDrops(); });
+    addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape') return;
+      const open = drops.find((d) => d.classList.contains('is-open'));
+      if (open) { setDrop(open, false); $('[data-drop-toggle]', open).focus(); }
+    });
+  }
+
   /* ---------- Header ---------- */
   const header = $('[data-header]');
   const toTop = $('[data-to-top]');
@@ -56,7 +98,7 @@
       const goingDown = y > lastY + 2 && y > 320;
       const goingUp = y < lastY - 2;
       if (!document.body.classList.contains('menu-open')) {
-        if (goingDown) header.classList.add('is-hidden');
+        if (goingDown) { header.classList.add('is-hidden'); closeDrops(); }
         else if (goingUp || y < 320) header.classList.remove('is-hidden');
       }
     }
@@ -81,13 +123,13 @@
       lenis && lenis.stop();
       if (hasGsap && !calm) {
         gsap.fromTo(menu, { clipPath: 'circle(0% at 100% 0%)' }, { clipPath: 'circle(150% at 100% 0%)', duration: 0.7, ease: 'power3.inOut' });
-        gsap.from($$('.mobile-menu__nav a, .mobile-menu__foot > *', menu), { y: 40, opacity: 0, stagger: 0.05, duration: 0.6, delay: 0.2, ease: 'power3.out' });
+        gsap.from($$('.mobile-menu__nav > a, .mm-group__toggle, .mobile-menu__foot > *', menu), { y: 40, opacity: 0, stagger: 0.05, duration: 0.6, delay: 0.2, ease: 'power3.out' });
       }
-      const first = $('a', menu);
+      const first = $('.mobile-menu__nav a, .mobile-menu__nav button', menu);
       first && setTimeout(() => first.focus(), 50);
     } else {
       lenis && lenis.start();
-      const done = () => { menu.hidden = true; };
+      const done = () => { menu.hidden = true; mmGroups.forEach((g) => setGroup(g, false)); };
       if (hasGsap && !calm) gsap.to(menu, { clipPath: 'circle(0% at 100% 0%)', duration: 0.5, ease: 'power3.inOut', onComplete: done });
       else done();
     }
@@ -95,6 +137,34 @@
   if (toggle) toggle.addEventListener('click', () => setMenu(toggle.getAttribute('aria-expanded') !== 'true'));
   addEventListener('keydown', (e) => { if (e.key === 'Escape' && document.body.classList.contains('menu-open')) { setMenu(false); toggle.focus(); } });
   menu && $$('a', menu).forEach((a) => a.addEventListener('click', () => setMenu(false)));
+
+  /* Mobile menu: Skin, Hair and Laser open their list of pages, one at a time */
+  function setGroup(g, open) {
+    const b = $('[data-mm-toggle]', g);
+    const list = $('[data-mm-list]', g);
+    b && b.setAttribute('aria-expanded', String(open));
+    if (list) list.hidden = !open;
+  }
+  const mmGroups = $$('[data-mm-group]');
+  mmGroups.forEach((g) => {
+    const b = $('[data-mm-toggle]', g);
+    b && b.addEventListener('click', () => {
+      const open = b.getAttribute('aria-expanded') !== 'true';
+      const switching = mmGroups.some((o) => o !== g && $('[data-mm-toggle]', o).getAttribute('aria-expanded') === 'true');
+      mmGroups.forEach((o) => { if (o !== g) setGroup(o, false); });
+      setGroup(g, open);
+      if (!open || !menu) return;
+      // Scroll the menu only as far as needed, keeping the title below the logo bar
+      if (switching) menu.scrollTop = 0;
+      const line = parseFloat(getComputedStyle(menu).paddingTop) || 0;
+      const box = g.getBoundingClientRect();
+      const over = box.bottom - (innerHeight - 16);
+      let by = 0;
+      if (box.top < line) by = box.top - line;
+      else if (over > 0) by = Math.min(over, box.top - line);
+      if (by) menu.scrollBy({ top: by, behavior: calm ? 'auto' : 'smooth' });
+    });
+  });
 
   /* ---------- Split headings into words ---------- */
   const splitWords = (el) => {
