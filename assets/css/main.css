@@ -2543,16 +2543,17 @@ a:hover .ab-go .n-round { transform: rotate(45deg); }
 }
 .site-nav__item.is-open > .nav-drop { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
 .nav-drop__panel {
-  margin: 0; padding: 20px 28px; list-style: none; color: var(--ink); background: var(--cream);
+  margin: 0; padding: 16px; list-style: none; color: var(--ink); background: var(--cream);
   border: 1px solid var(--line); border-radius: var(--r); box-shadow: 0 24px 48px -20px rgba(154, 36, 100, .35);
-  column-gap: 36px;
+  column-gap: 12px;
 }
 .nav-drop__panel--cols-1 { width: 300px; }
 .nav-drop__panel--cols-2 { width: 540px; columns: 2; }
 .nav-drop__panel--cols-3 { width: 820px; columns: 3; }
 .nav-drop__panel li { break-inside: avoid; }
-.site-nav .nav-drop__panel a { display: block; padding: 8px 0; font: 400 15px/1.35 var(--sans); color: var(--ink); background: none; transition: color .2s; }
-.site-nav .nav-drop__panel a:hover, .site-nav .nav-drop__panel a:focus-visible, .site-nav .nav-drop__panel a[aria-current="page"] { color: var(--rose-deep); background: none; }
+/* Hover, keyboard focus and the page you are on: plum background, white text (like Book a visit) */
+.site-nav .nav-drop__panel a { display: block; padding: 8px 12px; border-radius: 10px; font: 400 15px/1.35 var(--sans); color: var(--ink); background: none; transition: background-color .2s, color .2s; }
+.site-nav .nav-drop__panel a:hover, .site-nav .nav-drop__panel a:focus-visible, .site-nav .nav-drop__panel a[aria-current="page"] { color: var(--cream); background: var(--cocoa); outline: none; }
 
 /* Phones, tablets and small laptops: Skin, Hair and Laser open a list inside the menu */
 .mm-group__toggle {
